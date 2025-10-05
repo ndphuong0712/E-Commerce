@@ -1,9 +1,9 @@
+import { validateEnv } from '@common/config/env.config'
 import { Module } from '@nestjs/common'
-import { AppController } from './app.controller'
-import { AppService } from './app.service'
 import { ConfigModule } from '@nestjs/config'
-import { validateEnv } from './common/config/env.config'
-import { SharedModule } from './shared/shared.module';
+import { SharedModule } from '@shared/shared.module'
+import { AppController } from 'src/app.controller'
+import { AppService } from 'src/app.service'
 
 @Module({
   imports: [

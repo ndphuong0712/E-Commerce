@@ -17,6 +17,11 @@
     "strictBindCallApply": false,
     "noFallthroughCasesInSwitch": false,
     "strictNullChecks": true,
-    "esModuleInterop": true
+    "esModuleInterop": true,
+    "paths": {
+      "@common/*": ["src/common/*"],
+      "@shared/*": ["src/shared/*"],
+      "src/*": ["src/*"]
+    }
   }
 }
