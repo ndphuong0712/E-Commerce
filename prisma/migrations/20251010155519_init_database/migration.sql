@@ -29,7 +29,6 @@ CREATE TABLE "public"."VerificationCode" (
     "email" TEXT NOT NULL,
     "type" "public"."VerificationCodeType" NOT NULL,
     "expiresAt" TIMESTAMP(3) NOT NULL,
-    "usedAt" TIMESTAMP(3),
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     CONSTRAINT "VerificationCode_pkey" PRIMARY KEY ("id")
@@ -411,6 +410,9 @@ CREATE TABLE "public"."_SKUToVariantOption" (
 
     CONSTRAINT "_SKUToVariantOption_AB_pkey" PRIMARY KEY ("A","B")
 );
+
+-- CreateIndex
+CREATE UNIQUE INDEX "VerificationCode_email_type_key" ON "public"."VerificationCode"("email", "type");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "Language_code_key" ON "public"."Language"("code");

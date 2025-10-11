@@ -21,8 +21,9 @@ model VerificationCode {
   email String
   type VerificationCodeType
   expiresAt DateTime
-  usedAt DateTime?
   createdAt DateTime @default(now())
+
+  @@unique([email, type])
 }
 
 enum VerificationCodeType {

@@ -4316,7 +4316,6 @@ export namespace Prisma {
     email: string | null
     type: $Enums.VerificationCodeType | null
     expiresAt: Date | null
-    usedAt: Date | null
     createdAt: Date | null
   }
 
@@ -4326,7 +4325,6 @@ export namespace Prisma {
     email: string | null
     type: $Enums.VerificationCodeType | null
     expiresAt: Date | null
-    usedAt: Date | null
     createdAt: Date | null
   }
 
@@ -4336,7 +4334,6 @@ export namespace Prisma {
     email: number
     type: number
     expiresAt: number
-    usedAt: number
     createdAt: number
     _all: number
   }
@@ -4356,7 +4353,6 @@ export namespace Prisma {
     email?: true
     type?: true
     expiresAt?: true
-    usedAt?: true
     createdAt?: true
   }
 
@@ -4366,7 +4362,6 @@ export namespace Prisma {
     email?: true
     type?: true
     expiresAt?: true
-    usedAt?: true
     createdAt?: true
   }
 
@@ -4376,7 +4371,6 @@ export namespace Prisma {
     email?: true
     type?: true
     expiresAt?: true
-    usedAt?: true
     createdAt?: true
     _all?: true
   }
@@ -4473,7 +4467,6 @@ export namespace Prisma {
     email: string
     type: $Enums.VerificationCodeType
     expiresAt: Date
-    usedAt: Date | null
     createdAt: Date
     _count: VerificationCodeCountAggregateOutputType | null
     _avg: VerificationCodeAvgAggregateOutputType | null
@@ -4502,7 +4495,6 @@ export namespace Prisma {
     email?: boolean
     type?: boolean
     expiresAt?: boolean
-    usedAt?: boolean
     createdAt?: boolean
   }, ExtArgs["result"]["verificationCode"]>
 
@@ -4512,7 +4504,6 @@ export namespace Prisma {
     email?: boolean
     type?: boolean
     expiresAt?: boolean
-    usedAt?: boolean
     createdAt?: boolean
   }, ExtArgs["result"]["verificationCode"]>
 
@@ -4522,7 +4513,6 @@ export namespace Prisma {
     email?: boolean
     type?: boolean
     expiresAt?: boolean
-    usedAt?: boolean
     createdAt?: boolean
   }, ExtArgs["result"]["verificationCode"]>
 
@@ -4532,11 +4522,10 @@ export namespace Prisma {
     email?: boolean
     type?: boolean
     expiresAt?: boolean
-    usedAt?: boolean
     createdAt?: boolean
   }
 
-  export type VerificationCodeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "code" | "email" | "type" | "expiresAt" | "usedAt" | "createdAt", ExtArgs["result"]["verificationCode"]>
+  export type VerificationCodeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "code" | "email" | "type" | "expiresAt" | "createdAt", ExtArgs["result"]["verificationCode"]>
 
   export type $VerificationCodePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "VerificationCode"
@@ -4547,7 +4536,6 @@ export namespace Prisma {
       email: string
       type: $Enums.VerificationCodeType
       expiresAt: Date
-      usedAt: Date | null
       createdAt: Date
     }, ExtArgs["result"]["verificationCode"]>
     composites: {}
@@ -4977,7 +4965,6 @@ export namespace Prisma {
     readonly email: FieldRef<"VerificationCode", 'String'>
     readonly type: FieldRef<"VerificationCode", 'VerificationCodeType'>
     readonly expiresAt: FieldRef<"VerificationCode", 'DateTime'>
-    readonly usedAt: FieldRef<"VerificationCode", 'DateTime'>
     readonly createdAt: FieldRef<"VerificationCode", 'DateTime'>
   }
     
@@ -38370,7 +38357,6 @@ export namespace Prisma {
     email: 'email',
     type: 'type',
     expiresAt: 'expiresAt',
-    usedAt: 'usedAt',
     createdAt: 'createdAt'
   };
 
@@ -38946,7 +38932,6 @@ export namespace Prisma {
     email?: StringFilter<"VerificationCode"> | string
     type?: EnumVerificationCodeTypeFilter<"VerificationCode"> | $Enums.VerificationCodeType
     expiresAt?: DateTimeFilter<"VerificationCode"> | Date | string
-    usedAt?: DateTimeNullableFilter<"VerificationCode"> | Date | string | null
     createdAt?: DateTimeFilter<"VerificationCode"> | Date | string
   }
 
@@ -38956,12 +38941,12 @@ export namespace Prisma {
     email?: SortOrder
     type?: SortOrder
     expiresAt?: SortOrder
-    usedAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
   }
 
   export type VerificationCodeWhereUniqueInput = Prisma.AtLeast<{
     id?: number
+    email_type?: VerificationCodeEmailTypeCompoundUniqueInput
     AND?: VerificationCodeWhereInput | VerificationCodeWhereInput[]
     OR?: VerificationCodeWhereInput[]
     NOT?: VerificationCodeWhereInput | VerificationCodeWhereInput[]
@@ -38969,9 +38954,8 @@ export namespace Prisma {
     email?: StringFilter<"VerificationCode"> | string
     type?: EnumVerificationCodeTypeFilter<"VerificationCode"> | $Enums.VerificationCodeType
     expiresAt?: DateTimeFilter<"VerificationCode"> | Date | string
-    usedAt?: DateTimeNullableFilter<"VerificationCode"> | Date | string | null
     createdAt?: DateTimeFilter<"VerificationCode"> | Date | string
-  }, "id">
+  }, "id" | "email_type">
 
   export type VerificationCodeOrderByWithAggregationInput = {
     id?: SortOrder
@@ -38979,7 +38963,6 @@ export namespace Prisma {
     email?: SortOrder
     type?: SortOrder
     expiresAt?: SortOrder
-    usedAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     _count?: VerificationCodeCountOrderByAggregateInput
     _avg?: VerificationCodeAvgOrderByAggregateInput
@@ -38997,7 +38980,6 @@ export namespace Prisma {
     email?: StringWithAggregatesFilter<"VerificationCode"> | string
     type?: EnumVerificationCodeTypeWithAggregatesFilter<"VerificationCode"> | $Enums.VerificationCodeType
     expiresAt?: DateTimeWithAggregatesFilter<"VerificationCode"> | Date | string
-    usedAt?: DateTimeNullableWithAggregatesFilter<"VerificationCode"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"VerificationCode"> | Date | string
   }
 
@@ -41045,7 +41027,6 @@ export namespace Prisma {
     email: string
     type: $Enums.VerificationCodeType
     expiresAt: Date | string
-    usedAt?: Date | string | null
     createdAt?: Date | string
   }
 
@@ -41055,7 +41036,6 @@ export namespace Prisma {
     email: string
     type: $Enums.VerificationCodeType
     expiresAt: Date | string
-    usedAt?: Date | string | null
     createdAt?: Date | string
   }
 
@@ -41064,7 +41044,6 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     type?: EnumVerificationCodeTypeFieldUpdateOperationsInput | $Enums.VerificationCodeType
     expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    usedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -41074,7 +41053,6 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     type?: EnumVerificationCodeTypeFieldUpdateOperationsInput | $Enums.VerificationCodeType
     expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    usedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -41084,7 +41062,6 @@ export namespace Prisma {
     email: string
     type: $Enums.VerificationCodeType
     expiresAt: Date | string
-    usedAt?: Date | string | null
     createdAt?: Date | string
   }
 
@@ -41093,7 +41070,6 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     type?: EnumVerificationCodeTypeFieldUpdateOperationsInput | $Enums.VerificationCodeType
     expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    usedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -41103,7 +41079,6 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     type?: EnumVerificationCodeTypeFieldUpdateOperationsInput | $Enums.VerificationCodeType
     expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    usedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -43112,20 +43087,9 @@ export namespace Prisma {
     not?: NestedDateTimeFilter<$PrismaModel> | Date | string
   }
 
-  export type DateTimeNullableFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
-  }
-
-  export type SortOrderInput = {
-    sort: SortOrder
-    nulls?: NullsOrder
+  export type VerificationCodeEmailTypeCompoundUniqueInput = {
+    email: string
+    type: $Enums.VerificationCodeType
   }
 
   export type VerificationCodeCountOrderByAggregateInput = {
@@ -43134,7 +43098,6 @@ export namespace Prisma {
     email?: SortOrder
     type?: SortOrder
     expiresAt?: SortOrder
-    usedAt?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -43148,7 +43111,6 @@ export namespace Prisma {
     email?: SortOrder
     type?: SortOrder
     expiresAt?: SortOrder
-    usedAt?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -43158,7 +43120,6 @@ export namespace Prisma {
     email?: SortOrder
     type?: SortOrder
     expiresAt?: SortOrder
-    usedAt?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -43222,20 +43183,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedDateTimeFilter<$PrismaModel>
     _max?: NestedDateTimeFilter<$PrismaModel>
-  }
-
-  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedDateTimeNullableFilter<$PrismaModel>
-    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type ShopTranslationListRelationFilter = {
@@ -43323,6 +43270,17 @@ export namespace Prisma {
     not?: NestedEnumUserRoleFilter<$PrismaModel> | $Enums.UserRole
   }
 
+  export type DateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
   export type RefreshTokenListRelationFilter = {
     every?: RefreshTokenWhereInput
     some?: RefreshTokenWhereInput
@@ -43393,6 +43351,11 @@ export namespace Prisma {
     every?: MessageWhereInput
     some?: MessageWhereInput
     none?: MessageWhereInput
+  }
+
+  export type SortOrderInput = {
+    sort: SortOrder
+    nulls?: NullsOrder
   }
 
   export type RefreshTokenOrderByRelationAggregateInput = {
@@ -43532,6 +43495,20 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumUserRoleFilter<$PrismaModel>
     _max?: NestedEnumUserRoleFilter<$PrismaModel>
+  }
+
+  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type UserScalarRelationFilter = {
@@ -45015,10 +44992,6 @@ export namespace Prisma {
     set?: Date | string
   }
 
-  export type NullableDateTimeFieldUpdateOperationsInput = {
-    set?: Date | string | null
-  }
-
   export type IntFieldUpdateOperationsInput = {
     set?: number
     increment?: number
@@ -45415,6 +45388,10 @@ export namespace Prisma {
 
   export type EnumUserRoleFieldUpdateOperationsInput = {
     set?: $Enums.UserRole
+  }
+
+  export type NullableDateTimeFieldUpdateOperationsInput = {
+    set?: Date | string | null
   }
 
   export type RefreshTokenUpdateManyWithoutUserNestedInput = {
@@ -47882,17 +47859,6 @@ export namespace Prisma {
     not?: NestedDateTimeFilter<$PrismaModel> | Date | string
   }
 
-  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
-  }
-
   export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[] | ListIntFieldRefInput<$PrismaModel>
@@ -47961,31 +47927,6 @@ export namespace Prisma {
     _max?: NestedDateTimeFilter<$PrismaModel>
   }
 
-  export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedDateTimeNullableFilter<$PrismaModel>
-    _max?: NestedDateTimeNullableFilter<$PrismaModel>
-  }
-
-  export type NestedIntNullableFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableFilter<$PrismaModel> | number | null
-  }
-
   export type NestedStringNullableFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel> | null
     in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
@@ -48014,6 +47955,17 @@ export namespace Prisma {
     not?: NestedEnumUserRoleFilter<$PrismaModel> | $Enums.UserRole
   }
 
+  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
   export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel> | null
     in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
@@ -48029,6 +47981,17 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedStringNullableFilter<$PrismaModel>
     _max?: NestedStringNullableFilter<$PrismaModel>
+  }
+
+  export type NestedIntNullableFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableFilter<$PrismaModel> | number | null
   }
 
   export type NestedEnumUserStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -48049,6 +48012,20 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumUserRoleFilter<$PrismaModel>
     _max?: NestedEnumUserRoleFilter<$PrismaModel>
+  }
+
+  export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type NestedBoolFilter<$PrismaModel = never> = {

@@ -126,7 +126,6 @@ exports.Prisma.VerificationCodeScalarFieldEnum = {
   email: 'email',
   type: 'type',
   expiresAt: 'expiresAt',
-  usedAt: 'usedAt',
   createdAt: 'createdAt'
 };
 
