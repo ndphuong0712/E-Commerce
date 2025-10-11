@@ -29,7 +29,7 @@ CREATE TABLE "public"."VerificationCode" (
     "email" TEXT NOT NULL,
     "type" "public"."VerificationCodeType" NOT NULL,
     "expiresAt" TIMESTAMP(3) NOT NULL,
-    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "createdAt" TIMESTAMP(3) NOT NULL,
 
     CONSTRAINT "VerificationCode_pkey" PRIMARY KEY ("id")
 );

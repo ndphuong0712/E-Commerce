@@ -21,6 +21,7 @@
     "paths": {
       "@common/*": ["src/common/*"],
       "@shared/*": ["src/shared/*"],
+      "@module/*": ["src/module/*"],
       "src/*": ["src/*"]
     }
   }

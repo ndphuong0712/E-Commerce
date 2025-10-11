@@ -1,7 +1,9 @@
 import z from 'zod'
 
 const envSchema = z.object({
-  PORT: z.coerce.number()
+  PORT: z.coerce.number(),
+  DATABASE_URL: z.string(),
+  VERIFY_EMAIL_OTP_EXPIRES_IN_MINUTES: z.coerce.number()
 })
 
 export type Env = z.infer<typeof envSchema>

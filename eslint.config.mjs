@@ -20,7 +20,8 @@ export default tseslint.config(
       sourceType: 'commonjs',
       parserOptions: {
         projectService: true,
-        tsconfigRootDir: import.meta.dirname
+        tsconfigRootDir: import.meta.dirname,
+        project: './tsconfig.json'
       }
     }
   },
@@ -32,6 +33,18 @@ export default tseslint.config(
       'prettier/prettier': 'off',
       '@typescript-eslint/only-throw-error': 'off',
       '@typescript-eslint/no-unsafe-assignment': 'off'
+    }
+  },
+  {
+    plugins: {
+      import: require('eslint-plugin-import')
+    },
+    settings: {
+      'import/resolver': {
+        typescript: {
+          project: './tsconfig.json'
+        }
+      }
     }
   }
 )

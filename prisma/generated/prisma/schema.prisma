@@ -20,7 +20,7 @@ model VerificationCode {
   email     String
   type      VerificationCodeType
   expiresAt DateTime
-  createdAt DateTime             @default(now())
+  createdAt DateTime             @updatedAt
 
   @@unique([email, type])
 }
