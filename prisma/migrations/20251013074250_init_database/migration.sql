@@ -46,7 +46,6 @@ CREATE TABLE "public"."Language" (
 -- CreateTable
 CREATE TABLE "public"."User" (
     "id" SERIAL NOT NULL,
-    "username" TEXT NOT NULL,
     "email" TEXT NOT NULL,
     "name" TEXT NOT NULL,
     "password" TEXT NOT NULL,
@@ -416,9 +415,6 @@ CREATE UNIQUE INDEX "VerificationCode_email_type_key" ON "public"."VerificationC
 
 -- CreateIndex
 CREATE UNIQUE INDEX "Language_code_key" ON "public"."Language"("code");
-
--- CreateIndex
-CREATE UNIQUE INDEX "User_username_key" ON "public"."User"("username");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "User_email_key" ON "public"."User"("email");

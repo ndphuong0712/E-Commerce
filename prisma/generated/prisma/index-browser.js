@@ -137,7 +137,6 @@ exports.Prisma.LanguageScalarFieldEnum = {
 
 exports.Prisma.UserScalarFieldEnum = {
   id: 'id',
-  username: 'username',
   email: 'email',
   name: 'name',
   password: 'password',

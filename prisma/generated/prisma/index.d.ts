@@ -6488,7 +6488,6 @@ export namespace Prisma {
 
   export type UserMinAggregateOutputType = {
     id: number | null
-    username: string | null
     email: string | null
     name: string | null
     password: string | null
@@ -6503,7 +6502,6 @@ export namespace Prisma {
 
   export type UserMaxAggregateOutputType = {
     id: number | null
-    username: string | null
     email: string | null
     name: string | null
     password: string | null
@@ -6518,7 +6516,6 @@ export namespace Prisma {
 
   export type UserCountAggregateOutputType = {
     id: number
-    username: number
     email: number
     name: number
     password: number
@@ -6543,7 +6540,6 @@ export namespace Prisma {
 
   export type UserMinAggregateInputType = {
     id?: true
-    username?: true
     email?: true
     name?: true
     password?: true
@@ -6558,7 +6554,6 @@ export namespace Prisma {
 
   export type UserMaxAggregateInputType = {
     id?: true
-    username?: true
     email?: true
     name?: true
     password?: true
@@ -6573,7 +6568,6 @@ export namespace Prisma {
 
   export type UserCountAggregateInputType = {
     id?: true
-    username?: true
     email?: true
     name?: true
     password?: true
@@ -6675,7 +6669,6 @@ export namespace Prisma {
 
   export type UserGroupByOutputType = {
     id: number
-    username: string
     email: string
     name: string
     password: string
@@ -6709,7 +6702,6 @@ export namespace Prisma {
 
   export type UserSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    username?: boolean
     email?: boolean
     name?: boolean
     password?: boolean
@@ -6743,7 +6735,6 @@ export namespace Prisma {
 
   export type UserSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    username?: boolean
     email?: boolean
     name?: boolean
     password?: boolean
@@ -6758,7 +6749,6 @@ export namespace Prisma {
 
   export type UserSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    username?: boolean
     email?: boolean
     name?: boolean
     password?: boolean
@@ -6773,7 +6763,6 @@ export namespace Prisma {
 
   export type UserSelectScalar = {
     id?: boolean
-    username?: boolean
     email?: boolean
     name?: boolean
     password?: boolean
@@ -6786,7 +6775,7 @@ export namespace Prisma {
     deletedAt?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "username" | "email" | "name" | "password" | "phoneNumber" | "avatar" | "status" | "role" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "name" | "password" | "phoneNumber" | "avatar" | "status" | "role" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     refreshTokens?: boolean | User$refreshTokensArgs<ExtArgs>
     addresses?: boolean | User$addressesArgs<ExtArgs>
@@ -6835,7 +6824,6 @@ export namespace Prisma {
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
-      username: string
       email: string
       name: string
       password: string
@@ -7288,7 +7276,6 @@ export namespace Prisma {
    */
   interface UserFieldRefs {
     readonly id: FieldRef<"User", 'Int'>
-    readonly username: FieldRef<"User", 'String'>
     readonly email: FieldRef<"User", 'String'>
     readonly name: FieldRef<"User", 'String'>
     readonly password: FieldRef<"User", 'String'>
@@ -38374,7 +38361,6 @@ export namespace Prisma {
 
   export const UserScalarFieldEnum: {
     id: 'id',
-    username: 'username',
     email: 'email',
     name: 'name',
     password: 'password',
@@ -39041,7 +39027,6 @@ export namespace Prisma {
     OR?: UserWhereInput[]
     NOT?: UserWhereInput | UserWhereInput[]
     id?: IntFilter<"User"> | number
-    username?: StringFilter<"User"> | string
     email?: StringFilter<"User"> | string
     name?: StringFilter<"User"> | string
     password?: StringFilter<"User"> | string
@@ -39074,7 +39059,6 @@ export namespace Prisma {
 
   export type UserOrderByWithRelationInput = {
     id?: SortOrder
-    username?: SortOrder
     email?: SortOrder
     name?: SortOrder
     password?: SortOrder
@@ -39107,7 +39091,6 @@ export namespace Prisma {
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
     id?: number
-    username?: string
     email?: string
     AND?: UserWhereInput | UserWhereInput[]
     OR?: UserWhereInput[]
@@ -39139,11 +39122,10 @@ export namespace Prisma {
     reviews?: ReviewListRelationFilter
     conversations?: ConversationListRelationFilter
     messages?: MessageListRelationFilter
-  }, "id" | "username" | "email">
+  }, "id" | "email">
 
   export type UserOrderByWithAggregationInput = {
     id?: SortOrder
-    username?: SortOrder
     email?: SortOrder
     name?: SortOrder
     password?: SortOrder
@@ -39166,7 +39148,6 @@ export namespace Prisma {
     OR?: UserScalarWhereWithAggregatesInput[]
     NOT?: UserScalarWhereWithAggregatesInput | UserScalarWhereWithAggregatesInput[]
     id?: IntWithAggregatesFilter<"User"> | number
-    username?: StringWithAggregatesFilter<"User"> | string
     email?: StringWithAggregatesFilter<"User"> | string
     name?: StringWithAggregatesFilter<"User"> | string
     password?: StringWithAggregatesFilter<"User"> | string
@@ -41134,7 +41115,6 @@ export namespace Prisma {
   }
 
   export type UserCreateInput = {
-    username: string
     email: string
     name: string
     password: string
@@ -41167,7 +41147,6 @@ export namespace Prisma {
 
   export type UserUncheckedCreateInput = {
     id?: number
-    username: string
     email: string
     name: string
     password: string
@@ -41199,7 +41178,6 @@ export namespace Prisma {
   }
 
   export type UserUpdateInput = {
-    username?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -41232,7 +41210,6 @@ export namespace Prisma {
 
   export type UserUncheckedUpdateInput = {
     id?: IntFieldUpdateOperationsInput | number
-    username?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -41265,7 +41242,6 @@ export namespace Prisma {
 
   export type UserCreateManyInput = {
     id?: number
-    username: string
     email: string
     name: string
     password: string
@@ -41279,7 +41255,6 @@ export namespace Prisma {
   }
 
   export type UserUpdateManyMutationInput = {
-    username?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -41294,7 +41269,6 @@ export namespace Prisma {
 
   export type UserUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
-    username?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -43408,7 +43382,6 @@ export namespace Prisma {
 
   export type UserCountOrderByAggregateInput = {
     id?: SortOrder
-    username?: SortOrder
     email?: SortOrder
     name?: SortOrder
     password?: SortOrder
@@ -43427,7 +43400,6 @@ export namespace Prisma {
 
   export type UserMaxOrderByAggregateInput = {
     id?: SortOrder
-    username?: SortOrder
     email?: SortOrder
     name?: SortOrder
     password?: SortOrder
@@ -43442,7 +43414,6 @@ export namespace Prisma {
 
   export type UserMinOrderByAggregateInput = {
     id?: SortOrder
-    username?: SortOrder
     email?: SortOrder
     name?: SortOrder
     password?: SortOrder
@@ -49371,7 +49342,6 @@ export namespace Prisma {
   }
 
   export type UserCreateWithoutRefreshTokensInput = {
-    username: string
     email: string
     name: string
     password: string
@@ -49403,7 +49373,6 @@ export namespace Prisma {
 
   export type UserUncheckedCreateWithoutRefreshTokensInput = {
     id?: number
-    username: string
     email: string
     name: string
     password: string
@@ -49450,7 +49419,6 @@ export namespace Prisma {
   }
 
   export type UserUpdateWithoutRefreshTokensInput = {
-    username?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -49482,7 +49450,6 @@ export namespace Prisma {
 
   export type UserUncheckedUpdateWithoutRefreshTokensInput = {
     id?: IntFieldUpdateOperationsInput | number
-    username?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -49513,7 +49480,6 @@ export namespace Prisma {
   }
 
   export type UserCreateWithoutAddressesInput = {
-    username: string
     email: string
     name: string
     password: string
@@ -49545,7 +49511,6 @@ export namespace Prisma {
 
   export type UserUncheckedCreateWithoutAddressesInput = {
     id?: number
-    username: string
     email: string
     name: string
     password: string
@@ -49592,7 +49557,6 @@ export namespace Prisma {
   }
 
   export type UserUpdateWithoutAddressesInput = {
-    username?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -49624,7 +49588,6 @@ export namespace Prisma {
 
   export type UserUncheckedUpdateWithoutAddressesInput = {
     id?: IntFieldUpdateOperationsInput | number
-    username?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -49655,7 +49618,6 @@ export namespace Prisma {
   }
 
   export type UserCreateWithoutShopsInput = {
-    username: string
     email: string
     name: string
     password: string
@@ -49687,7 +49649,6 @@ export namespace Prisma {
 
   export type UserUncheckedCreateWithoutShopsInput = {
     id?: number
-    username: string
     email: string
     name: string
     password: string
@@ -49860,7 +49821,6 @@ export namespace Prisma {
   }
 
   export type UserUpdateWithoutShopsInput = {
-    username?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -49892,7 +49852,6 @@ export namespace Prisma {
 
   export type UserUncheckedUpdateWithoutShopsInput = {
     id?: IntFieldUpdateOperationsInput | number
-    username?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -50039,7 +49998,6 @@ export namespace Prisma {
   }
 
   export type UserCreateWithoutCreatedShopTranslationsInput = {
-    username: string
     email: string
     name: string
     password: string
@@ -50071,7 +50029,6 @@ export namespace Prisma {
 
   export type UserUncheckedCreateWithoutCreatedShopTranslationsInput = {
     id?: number
-    username: string
     email: string
     name: string
     password: string
@@ -50107,7 +50064,6 @@ export namespace Prisma {
   }
 
   export type UserCreateWithoutUpdatedShopTranslationsInput = {
-    username: string
     email: string
     name: string
     password: string
@@ -50139,7 +50095,6 @@ export namespace Prisma {
 
   export type UserUncheckedCreateWithoutUpdatedShopTranslationsInput = {
     id?: number
-    username: string
     email: string
     name: string
     password: string
@@ -50250,7 +50205,6 @@ export namespace Prisma {
   }
 
   export type UserUpdateWithoutCreatedShopTranslationsInput = {
-    username?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -50282,7 +50236,6 @@ export namespace Prisma {
 
   export type UserUncheckedUpdateWithoutCreatedShopTranslationsInput = {
     id?: IntFieldUpdateOperationsInput | number
-    username?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -50324,7 +50277,6 @@ export namespace Prisma {
   }
 
   export type UserUpdateWithoutUpdatedShopTranslationsInput = {
-    username?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -50356,7 +50308,6 @@ export namespace Prisma {
 
   export type UserUncheckedUpdateWithoutUpdatedShopTranslationsInput = {
     id?: IntFieldUpdateOperationsInput | number
-    username?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -50550,7 +50501,6 @@ export namespace Prisma {
   }
 
   export type UserCreateWithoutShopEmployeesInput = {
-    username: string
     email: string
     name: string
     password: string
@@ -50582,7 +50532,6 @@ export namespace Prisma {
 
   export type UserUncheckedCreateWithoutShopEmployeesInput = {
     id?: number
-    username: string
     email: string
     name: string
     password: string
@@ -50685,7 +50634,6 @@ export namespace Prisma {
   }
 
   export type UserUpdateWithoutShopEmployeesInput = {
-    username?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -50717,7 +50665,6 @@ export namespace Prisma {
 
   export type UserUncheckedUpdateWithoutShopEmployeesInput = {
     id?: IntFieldUpdateOperationsInput | number
-    username?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -51341,7 +51288,6 @@ export namespace Prisma {
   }
 
   export type UserCreateWithoutCreatedProductsInput = {
-    username: string
     email: string
     name: string
     password: string
@@ -51373,7 +51319,6 @@ export namespace Prisma {
 
   export type UserUncheckedCreateWithoutCreatedProductsInput = {
     id?: number
-    username: string
     email: string
     name: string
     password: string
@@ -51409,7 +51354,6 @@ export namespace Prisma {
   }
 
   export type UserCreateWithoutUpdatedProductsInput = {
-    username: string
     email: string
     name: string
     password: string
@@ -51441,7 +51385,6 @@ export namespace Prisma {
 
   export type UserUncheckedCreateWithoutUpdatedProductsInput = {
     id?: number
-    username: string
     email: string
     name: string
     password: string
@@ -51669,7 +51612,6 @@ export namespace Prisma {
   }
 
   export type UserUpdateWithoutCreatedProductsInput = {
-    username?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -51701,7 +51643,6 @@ export namespace Prisma {
 
   export type UserUncheckedUpdateWithoutCreatedProductsInput = {
     id?: IntFieldUpdateOperationsInput | number
-    username?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -51743,7 +51684,6 @@ export namespace Prisma {
   }
 
   export type UserUpdateWithoutUpdatedProductsInput = {
-    username?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -51775,7 +51715,6 @@ export namespace Prisma {
 
   export type UserUncheckedUpdateWithoutUpdatedProductsInput = {
     id?: IntFieldUpdateOperationsInput | number
-    username?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -51935,7 +51874,6 @@ export namespace Prisma {
   }
 
   export type UserCreateWithoutCreatedVariantsInput = {
-    username: string
     email: string
     name: string
     password: string
@@ -51967,7 +51905,6 @@ export namespace Prisma {
 
   export type UserUncheckedCreateWithoutCreatedVariantsInput = {
     id?: number
-    username: string
     email: string
     name: string
     password: string
@@ -52003,7 +51940,6 @@ export namespace Prisma {
   }
 
   export type UserCreateWithoutUpdatedVariantsInput = {
-    username: string
     email: string
     name: string
     password: string
@@ -52035,7 +51971,6 @@ export namespace Prisma {
 
   export type UserUncheckedCreateWithoutUpdatedVariantsInput = {
     id?: number
-    username: string
     email: string
     name: string
     password: string
@@ -52159,7 +52094,6 @@ export namespace Prisma {
   }
 
   export type UserUpdateWithoutCreatedVariantsInput = {
-    username?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -52191,7 +52125,6 @@ export namespace Prisma {
 
   export type UserUncheckedUpdateWithoutCreatedVariantsInput = {
     id?: IntFieldUpdateOperationsInput | number
-    username?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -52233,7 +52166,6 @@ export namespace Prisma {
   }
 
   export type UserUpdateWithoutUpdatedVariantsInput = {
-    username?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -52265,7 +52197,6 @@ export namespace Prisma {
 
   export type UserUncheckedUpdateWithoutUpdatedVariantsInput = {
     id?: IntFieldUpdateOperationsInput | number
-    username?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -52338,7 +52269,6 @@ export namespace Prisma {
   }
 
   export type UserCreateWithoutCreatedVariantOptionsInput = {
-    username: string
     email: string
     name: string
     password: string
@@ -52370,7 +52300,6 @@ export namespace Prisma {
 
   export type UserUncheckedCreateWithoutCreatedVariantOptionsInput = {
     id?: number
-    username: string
     email: string
     name: string
     password: string
@@ -52406,7 +52335,6 @@ export namespace Prisma {
   }
 
   export type UserCreateWithoutUpdatedVariantOptionsInput = {
-    username: string
     email: string
     name: string
     password: string
@@ -52438,7 +52366,6 @@ export namespace Prisma {
 
   export type UserUncheckedCreateWithoutUpdatedVariantOptionsInput = {
     id?: number
-    username: string
     email: string
     name: string
     password: string
@@ -52549,7 +52476,6 @@ export namespace Prisma {
   }
 
   export type UserUpdateWithoutCreatedVariantOptionsInput = {
-    username?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -52581,7 +52507,6 @@ export namespace Prisma {
 
   export type UserUncheckedUpdateWithoutCreatedVariantOptionsInput = {
     id?: IntFieldUpdateOperationsInput | number
-    username?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -52623,7 +52548,6 @@ export namespace Prisma {
   }
 
   export type UserUpdateWithoutUpdatedVariantOptionsInput = {
-    username?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -52655,7 +52579,6 @@ export namespace Prisma {
 
   export type UserUncheckedUpdateWithoutUpdatedVariantOptionsInput = {
     id?: IntFieldUpdateOperationsInput | number
-    username?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -53054,7 +52977,6 @@ export namespace Prisma {
   }
 
   export type UserCreateWithoutOrdersInput = {
-    username: string
     email: string
     name: string
     password: string
@@ -53086,7 +53008,6 @@ export namespace Prisma {
 
   export type UserUncheckedCreateWithoutOrdersInput = {
     id?: number
-    username: string
     email: string
     name: string
     password: string
@@ -53122,7 +53043,6 @@ export namespace Prisma {
   }
 
   export type UserCreateWithoutUpdatedOrdersInput = {
-    username: string
     email: string
     name: string
     password: string
@@ -53154,7 +53074,6 @@ export namespace Prisma {
 
   export type UserUncheckedCreateWithoutUpdatedOrdersInput = {
     id?: number
-    username: string
     email: string
     name: string
     password: string
@@ -53226,7 +53145,6 @@ export namespace Prisma {
   }
 
   export type UserUpdateWithoutOrdersInput = {
-    username?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -53258,7 +53176,6 @@ export namespace Prisma {
 
   export type UserUncheckedUpdateWithoutOrdersInput = {
     id?: IntFieldUpdateOperationsInput | number
-    username?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -53300,7 +53217,6 @@ export namespace Prisma {
   }
 
   export type UserUpdateWithoutUpdatedOrdersInput = {
-    username?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -53332,7 +53248,6 @@ export namespace Prisma {
 
   export type UserUncheckedUpdateWithoutUpdatedOrdersInput = {
     id?: IntFieldUpdateOperationsInput | number
-    username?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -53601,7 +53516,6 @@ export namespace Prisma {
   }
 
   export type UserCreateWithoutCartItemsInput = {
-    username: string
     email: string
     name: string
     password: string
@@ -53633,7 +53547,6 @@ export namespace Prisma {
 
   export type UserUncheckedCreateWithoutCartItemsInput = {
     id?: number
-    username: string
     email: string
     name: string
     password: string
@@ -53718,7 +53631,6 @@ export namespace Prisma {
   }
 
   export type UserUpdateWithoutCartItemsInput = {
-    username?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -53750,7 +53662,6 @@ export namespace Prisma {
 
   export type UserUncheckedUpdateWithoutCartItemsInput = {
     id?: IntFieldUpdateOperationsInput | number
-    username?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -53781,7 +53692,6 @@ export namespace Prisma {
   }
 
   export type UserCreateWithoutReviewsInput = {
-    username: string
     email: string
     name: string
     password: string
@@ -53813,7 +53723,6 @@ export namespace Prisma {
 
   export type UserUncheckedCreateWithoutReviewsInput = {
     id?: number
-    username: string
     email: string
     name: string
     password: string
@@ -53901,7 +53810,6 @@ export namespace Prisma {
   }
 
   export type UserUpdateWithoutReviewsInput = {
-    username?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -53933,7 +53841,6 @@ export namespace Prisma {
 
   export type UserUncheckedUpdateWithoutReviewsInput = {
     id?: IntFieldUpdateOperationsInput | number
-    username?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -54048,7 +53955,6 @@ export namespace Prisma {
   }
 
   export type UserCreateWithoutConversationsInput = {
-    username: string
     email: string
     name: string
     password: string
@@ -54080,7 +53986,6 @@ export namespace Prisma {
 
   export type UserUncheckedCreateWithoutConversationsInput = {
     id?: number
-    username: string
     email: string
     name: string
     password: string
@@ -54218,7 +54123,6 @@ export namespace Prisma {
   }
 
   export type UserUpdateWithoutConversationsInput = {
-    username?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -54250,7 +54154,6 @@ export namespace Prisma {
 
   export type UserUncheckedUpdateWithoutConversationsInput = {
     id?: IntFieldUpdateOperationsInput | number
-    username?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -54347,7 +54250,6 @@ export namespace Prisma {
   }
 
   export type UserCreateWithoutMessagesInput = {
-    username: string
     email: string
     name: string
     password: string
@@ -54379,7 +54281,6 @@ export namespace Prisma {
 
   export type UserUncheckedCreateWithoutMessagesInput = {
     id?: number
-    username: string
     email: string
     name: string
     password: string
@@ -54493,7 +54394,6 @@ export namespace Prisma {
   }
 
   export type UserUpdateWithoutMessagesInput = {
-    username?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -54525,7 +54425,6 @@ export namespace Prisma {
 
   export type UserUncheckedUpdateWithoutMessagesInput = {
     id?: IntFieldUpdateOperationsInput | number
-    username?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
