@@ -1,0 +1,27 @@
+import { ConfigService } from '@nestjs/config'
+import { BadRequestException, Injectable } from '@nestjs/common'
+import { Resend } from 'resend'
+import { EnvType } from '@common/config/env.config'
+import OtpEmail from '@common/email-template/otp-email'
+
+@Injectable()
+export class EmailService {
+  private resend: Resend
+
+  constructor(private readonly configService: ConfigService<EnvType>) {
+    this.resend = new Resend(this.configService.get('RESEND_API_KEY'))
+  }
+
+  async sendOtp(email: string, code: string) {
+    const { error } = await this.resend.emails.send({
+      from: 'DOPU MAll <onboarding@resend.dev>',
+      to: email,
+      subject: 'Mã OTP',
+      react: <OtpEmail code={code} />
+    })
+    if (error) {
+      console.log(error)
+      throw new BadRequestException({ error: 'Email sending failed' })
+    }
+  }
+}

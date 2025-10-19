@@ -4,7 +4,8 @@ const envSchema = z.object({
   PORT: z.coerce.number().int(),
   DATABASE_URL: z.string(),
   VERIFY_EMAIL_OTP_EXPIRES_IN_MINUTES: z.coerce.number().int(),
-  BCRYPT_SALT: z.coerce.number().int()
+  BCRYPT_SALT: z.coerce.number().int(),
+  RESEND_API_KEY: z.string()
 })
 
 export type EnvType = z.infer<typeof envSchema>

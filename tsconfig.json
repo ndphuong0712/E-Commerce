@@ -18,11 +18,14 @@
     "noFallthroughCasesInSwitch": false,
     "strictNullChecks": true,
     "esModuleInterop": true,
+    "jsx": "react-jsx",
     "paths": {
       "@common/*": ["src/common/*"],
       "@shared/*": ["src/shared/*"],
       "@module/*": ["src/module/*"],
-      "src/*": ["src/*"]
+      "src/*": ["src/*"],
+      "prisma/*": ["prisma/*"]
     }
-  }
+  },
+  "include": ["src"]
 }
