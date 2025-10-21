@@ -5,7 +5,6 @@ import { UserModule } from '@module/user/user.module'
 import { AuthRepository } from '@module/auth/auth.repository'
 
 @Module({
-  imports: [UserModule],
   controllers: [AuthController],
   providers: [AuthService, AuthRepository]
 })

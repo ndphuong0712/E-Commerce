@@ -22,3 +22,8 @@ const RegisterBodySchema = UserSchema.pick({ email: true, password: true, name: 
 
 export type RegisterBodyType = z.infer<typeof RegisterBodySchema>
 export class RegisterBodyDto extends createZodDto(RegisterBodySchema) {}
+
+const LoginBodySchema = UserSchema.pick({ email: true, password: true })
+
+export type LoginBodyType = z.infer<typeof LoginBodySchema>
+export class LoginBodyDto extends createZodDto(LoginBodySchema) {}

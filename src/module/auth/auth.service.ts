@@ -1,27 +1,27 @@
 import generateOtp from '@common/utils/generate-otp'
-import { RegisterBodyType, SendOtpBodyType } from '@module/auth/auth.dto'
+import { LoginBodyType, RegisterBodyType, SendOtpBodyType } from '@module/auth/auth.dto'
 import { AuthRepository } from '@module/auth/auth.repository'
-import { UserService } from '@module/user/user.service'
-import { Injectable, UnprocessableEntityException } from '@nestjs/common'
+import { ForbiddenException, Injectable, UnauthorizedException, UnprocessableEntityException } from '@nestjs/common'
 import { EmailService } from '@shared/service/email.service'
 import { PasswordService } from '@shared/service/password.service'
+import { TokenService } from '@shared/service/token.service'
 
 @Injectable()
 export class AuthService {
   constructor(
-    private readonly userService: UserService,
     private readonly authRepository: AuthRepository,
     private readonly passwordService: PasswordService,
-    private readonly emailService: EmailService
+    private readonly emailService: EmailService,
+    private readonly tokenService: TokenService
   ) {}
 
   async sendOtp(body: SendOtpBodyType) {
-    const user = await this.userService.findUserByEmail(body.email)
-    if (user) throw new UnprocessableEntityException({ email: 'Email already exists' })
+    const user = await this.authRepository.findUserByEmail(body.email)
+    if (user) throw new UnprocessableEntityException({ error: { email: 'Email already exists' } })
     const code = generateOtp()
     await this.authRepository.createVerificationCode({ ...body, code })
-    await this.emailService.sendOtp(body.email, code)
     console.log('Mã OTP:', code)
+    await this.emailService.sendOtp(body.email, code)
   }
 
   async register(body: RegisterBodyType) {
@@ -31,10 +31,10 @@ export class AuthService {
       code: body.code
     })
     if (!verificationCode) {
-      throw new UnprocessableEntityException({ code: 'Invalid code' })
+      throw new UnprocessableEntityException({ error: { code: 'Invalid code' } })
     }
     if (verificationCode.expiresAt < new Date()) {
-      throw new UnprocessableEntityException({ code: 'Code has expired' })
+      throw new UnprocessableEntityException({ error: { code: 'Code has expired' } })
     }
     const hash = this.passwordService.hash(body.password)
     body.password = hash
@@ -46,8 +46,30 @@ export class AuthService {
       return user
     } catch (err) {
       if (err.code === 'P2002') {
-        throw new UnprocessableEntityException({ email: 'Email already exists' })
+        throw new UnprocessableEntityException({ error: { email: 'Email already exists' } })
       }
     }
+  }
+
+  async login(body: LoginBodyType & { userAgent: string; ip: string }) {
+    const user = await this.authRepository.findUserByEmail(body.email)
+    if (user === null || !this.passwordService.compare(body.password, user.password)) {
+      throw new UnauthorizedException({ error: 'Invalid email or password' })
+    }
+    if (user.status === 'BANNED') {
+      throw new ForbiddenException({ error: 'User has been banned' })
+    }
+    const refreshToken = await this.tokenService.generateRefreshToken({ userId: user.id })
+    const refreshTokenPayload = this.tokenService.decodeRefreshToken(refreshToken)
+    const device = await this.authRepository.createDeviceAndRefreshToken({
+      device: { userId: user.id, userAgent: body.userAgent, ip: body.ip },
+      refreshToken: { token: refreshToken, expiresAt: new Date(refreshTokenPayload.exp * 1000) }
+    })
+    const accessToken = await this.tokenService.generateAccessToken({
+      deviceId: device.id,
+      role: user.role,
+      userId: user.id
+    })
+    return { accessToken, refreshToken }
   }
 }

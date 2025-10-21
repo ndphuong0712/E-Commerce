@@ -63,12 +63,25 @@ CREATE TABLE "public"."User" (
 -- CreateTable
 CREATE TABLE "public"."RefreshToken" (
     "id" SERIAL NOT NULL,
+    "deviceId" INTEGER NOT NULL,
     "token" TEXT NOT NULL,
-    "userId" INTEGER NOT NULL,
     "expiresAt" TIMESTAMP(3) NOT NULL,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     CONSTRAINT "RefreshToken_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "public"."Device" (
+    "id" SERIAL NOT NULL,
+    "userId" INTEGER NOT NULL,
+    "userAgent" TEXT NOT NULL,
+    "ip" TEXT NOT NULL,
+    "isActive" BOOLEAN NOT NULL DEFAULT true,
+    "lastActivityAt" TIMESTAMP(3) NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "Device_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
@@ -420,6 +433,9 @@ CREATE UNIQUE INDEX "Language_code_key" ON "public"."Language"("code");
 CREATE UNIQUE INDEX "User_email_key" ON "public"."User"("email");
 
 -- CreateIndex
+CREATE UNIQUE INDEX "RefreshToken_deviceId_key" ON "public"."RefreshToken"("deviceId");
+
+-- CreateIndex
 CREATE UNIQUE INDEX "RefreshToken_token_key" ON "public"."RefreshToken"("token");
 
 -- CreateIndex
@@ -477,7 +493,10 @@ CREATE INDEX "_CategoryToProduct_B_index" ON "public"."_CategoryToProduct"("B");
 CREATE INDEX "_SKUToVariantOption_B_index" ON "public"."_SKUToVariantOption"("B");
 
 -- AddForeignKey
-ALTER TABLE "public"."RefreshToken" ADD CONSTRAINT "RefreshToken_userId_fkey" FOREIGN KEY ("userId") REFERENCES "public"."User"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "public"."RefreshToken" ADD CONSTRAINT "RefreshToken_deviceId_fkey" FOREIGN KEY ("deviceId") REFERENCES "public"."Device"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "public"."Device" ADD CONSTRAINT "Device_userId_fkey" FOREIGN KEY ("userId") REFERENCES "public"."User"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "public"."Address" ADD CONSTRAINT "Address_userId_fkey" FOREIGN KEY ("userId") REFERENCES "public"."User"("id") ON DELETE RESTRICT ON UPDATE CASCADE;

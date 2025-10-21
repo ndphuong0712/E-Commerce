@@ -54,7 +54,7 @@ model User {
   updatedAt DateTime @updatedAt
   deletedAt DateTime?
 
-  refreshTokens RefreshToken[]
+  devices Device[]
   addresses Address[]
   shops Shop[]
   createdShopTranslations ShopTranslation[] @relation("User_ShopTranslation_Create")
@@ -86,11 +86,24 @@ enum UserRole {
 
 model RefreshToken {
   id Int @id @default(autoincrement())
+  deviceId Int @unique
   token String @unique
-  userId Int
   expiresAt DateTime
   createdAt DateTime @default(now())
 
+  device Device @relation(fields: [deviceId], references: [id])
+}
+
+model Device {
+  id Int @id @default(autoincrement())
+  userId Int 
+  userAgent String
+  ip String
+  isActive Boolean @default(true)
+  lastActivityAt DateTime @updatedAt
+  createdAt DateTime @default(now())
+
+  refreshToken RefreshToken?
   user User @relation(fields: [userId], references: [id])
 }
 

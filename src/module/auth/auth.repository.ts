@@ -4,7 +4,7 @@ import { Injectable } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
 import { PrismaService } from '@shared/service/prisma.service'
 import { addMinutes } from 'date-fns'
-import { VerificationCode } from 'prisma/generated/prisma'
+import { Device, RefreshToken, VerificationCode } from 'prisma/generated/prisma'
 
 @Injectable()
 export class AuthRepository {
@@ -12,6 +12,10 @@ export class AuthRepository {
     private readonly prismaService: PrismaService,
     private readonly configService: ConfigService<EnvType>
   ) {}
+
+  findUserByEmail(email: string) {
+    return this.prismaService.user.findUnique({ where: { email } })
+  }
 
   createVerificationCode(data: SendOtpBodyType & { code: string }) {
     const expiresAt = addMinutes(new Date(), this.configService.get('VERIFY_EMAIL_OTP_EXPIRES_IN_MINUTES') as number)
@@ -46,6 +50,20 @@ export class AuthRepository {
     return this.prismaService.user.create({
       data: { email: data.email, password: data.password, name: data.name },
       omit: { password: true }
+    })
+  }
+
+  createDeviceAndRefreshToken(data: {
+    device: Pick<Device, 'userId' | 'userAgent' | 'ip'>
+    refreshToken: Pick<RefreshToken, 'token' | 'expiresAt'>
+  }) {
+    return this.prismaService.device.create({
+      data: {
+        userId: data.device.userId,
+        userAgent: data.device.userAgent,
+        ip: data.device.ip,
+        refreshToken: { create: { token: data.refreshToken.token, expiresAt: data.refreshToken.expiresAt } }
+      }
     })
   }
 }

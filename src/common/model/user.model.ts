@@ -1,15 +1,3 @@
-// id Int @id @default(autoincrement())
-//   email String @unique
-//   name String
-//   password String
-//   phoneNumber String?
-//   avatar String?
-//   status UserStatus @default(ACTIVE)
-//   role UserRole @default(USER)
-//   createdAt DateTime @default(now())
-//   updatedAt DateTime @updatedAt
-//   deletedAt DateTime?
-
 import { UserRole, UserStatus } from 'prisma/generated/prisma'
 import z from 'zod'
 

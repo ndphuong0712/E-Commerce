@@ -151,9 +151,19 @@ exports.Prisma.UserScalarFieldEnum = {
 
 exports.Prisma.RefreshTokenScalarFieldEnum = {
   id: 'id',
+  deviceId: 'deviceId',
   token: 'token',
-  userId: 'userId',
   expiresAt: 'expiresAt',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.DeviceScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  userAgent: 'userAgent',
+  ip: 'ip',
+  isActive: 'isActive',
+  lastActivityAt: 'lastActivityAt',
   createdAt: 'createdAt'
 };
 
@@ -463,6 +473,7 @@ exports.Prisma.ModelName = {
   Language: 'Language',
   User: 'User',
   RefreshToken: 'RefreshToken',
+  Device: 'Device',
   Address: 'Address',
   Shop: 'Shop',
   ShopTranslation: 'ShopTranslation',
