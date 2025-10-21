@@ -2,9 +2,11 @@ import { EnvType } from '@common/config/env.config'
 import { RegisterBodyType, SendOtpBodyType } from '@module/auth/auth.dto'
 import { Injectable } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
+
 import { PrismaService } from '@shared/service/prisma.service'
 import { addMinutes } from 'date-fns'
-import { Device, RefreshToken, VerificationCode } from 'prisma/generated/prisma'
+import { Device, Prisma, PrismaClient, RefreshToken, VerificationCode } from 'prisma/generated/prisma'
+import { DefaultArgs } from 'prisma/generated/prisma/runtime/library'
 
 @Injectable()
 export class AuthRepository {
@@ -65,5 +67,37 @@ export class AuthRepository {
         refreshToken: { create: { token: data.refreshToken.token, expiresAt: data.refreshToken.expiresAt } }
       }
     })
+  }
+
+  findRefreshToken(refreshToken: string) {
+    return this.prismaService.refreshToken.findUnique({ where: { token: refreshToken } })
+  }
+
+  updateDevice(
+    deviceId: number,
+    data: Partial<Pick<Device, 'userAgent' | 'ip' | 'isActive'>>,
+    tx?: Omit<
+      PrismaClient<Prisma.PrismaClientOptions, never, DefaultArgs>,
+      '$connect' | '$disconnect' | '$on' | '$transaction' | '$extends'
+    >
+  ) {
+    if (!tx) {
+      tx = this.prismaService
+    }
+    return tx.device.update({ where: { id: deviceId }, data })
+  }
+
+  async updateRefreshToken(
+    refreshTokenId: number,
+    data: Pick<RefreshToken, 'expiresAt' | 'token'>,
+    tx?: Omit<
+      PrismaClient<Prisma.PrismaClientOptions, never, DefaultArgs>,
+      '$connect' | '$disconnect' | '$on' | '$transaction' | '$extends'
+    >
+  ) {
+    if (!tx) {
+      tx = this.prismaService
+    }
+    return tx.refreshToken.update({ where: { id: refreshTokenId }, data: data })
   }
 }

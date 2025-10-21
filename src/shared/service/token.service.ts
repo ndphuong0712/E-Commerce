@@ -22,7 +22,7 @@ export class TokenService {
     )
   }
 
-  generateRefreshToken(payload: Pick<RefreshTokenPayloadType, 'userId'>) {
+  generateRefreshToken(payload: Pick<RefreshTokenPayloadType, 'userId' | 'role'>) {
     return this.jwtService.signAsync(
       { ...payload, uuid: uuid() },
       {

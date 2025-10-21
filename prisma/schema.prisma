@@ -89,7 +89,7 @@ model RefreshToken {
   deviceId Int @unique
   token String @unique
   expiresAt DateTime
-  createdAt DateTime @default(now())
+  createdAt DateTime @updatedAt
 
   device Device @relation(fields: [deviceId], references: [id])
 }

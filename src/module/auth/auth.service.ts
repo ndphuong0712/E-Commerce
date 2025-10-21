@@ -1,9 +1,10 @@
 import generateOtp from '@common/utils/generate-otp'
-import { LoginBodyType, RegisterBodyType, SendOtpBodyType } from '@module/auth/auth.dto'
+import { LoginBodyType, RefreshTokenBodyType, RegisterBodyType, SendOtpBodyType } from '@module/auth/auth.dto'
 import { AuthRepository } from '@module/auth/auth.repository'
 import { ForbiddenException, Injectable, UnauthorizedException, UnprocessableEntityException } from '@nestjs/common'
 import { EmailService } from '@shared/service/email.service'
 import { PasswordService } from '@shared/service/password.service'
+import { PrismaService } from '@shared/service/prisma.service'
 import { TokenService } from '@shared/service/token.service'
 
 @Injectable()
@@ -12,7 +13,8 @@ export class AuthService {
     private readonly authRepository: AuthRepository,
     private readonly passwordService: PasswordService,
     private readonly emailService: EmailService,
-    private readonly tokenService: TokenService
+    private readonly tokenService: TokenService,
+    private readonly prismaService: PrismaService
   ) {}
 
   async sendOtp(body: SendOtpBodyType) {
@@ -59,7 +61,7 @@ export class AuthService {
     if (user.status === 'BANNED') {
       throw new ForbiddenException({ error: 'User has been banned' })
     }
-    const refreshToken = await this.tokenService.generateRefreshToken({ userId: user.id })
+    const refreshToken = await this.tokenService.generateRefreshToken({ userId: user.id, role: user.role })
     const refreshTokenPayload = this.tokenService.decodeRefreshToken(refreshToken)
     const device = await this.authRepository.createDeviceAndRefreshToken({
       device: { userId: user.id, userAgent: body.userAgent, ip: body.ip },
@@ -71,5 +73,29 @@ export class AuthService {
       userId: user.id
     })
     return { accessToken, refreshToken }
+  }
+
+  async refreshToken(body: RefreshTokenBodyType & { userAgent: string; ip: string }) {
+    const [{ userId, role }, refreshTokenDb] = await Promise.all([
+      this.tokenService.verifyRefreshToken(body.refreshToken),
+      this.authRepository.findRefreshToken(body.refreshToken)
+    ])
+    if (refreshTokenDb === null) {
+      throw new UnauthorizedException({ error: 'Invalid refresh token' })
+    }
+    const data = await this.prismaService.$transaction(async (tx) => {
+      const [accessToken, refreshToken] = await Promise.all([
+        this.tokenService.generateAccessToken({ deviceId: refreshTokenDb.deviceId, role, userId }),
+        this.tokenService.generateRefreshToken({ userId, role }),
+        this.authRepository.updateDevice(refreshTokenDb.deviceId, { ip: body.ip, userAgent: body.userAgent }, tx)
+      ])
+      const refreshTokenPayload = this.tokenService.decodeRefreshToken(refreshToken)
+      await this.authRepository.updateRefreshToken(refreshTokenDb.id, {
+        token: refreshToken,
+        expiresAt: new Date(refreshTokenPayload.exp * 1000)
+      })
+      return { accessToken, refreshToken }
+    })
+    return data
   }
 }

@@ -8,6 +8,7 @@ export type AccessTokenPayloadType = {
 
 export type RefreshTokenPayloadType = {
   userId: number
+  role: string
   exp: number
   iat: number
 }
