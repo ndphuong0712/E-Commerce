@@ -10,6 +10,7 @@ import { ZodSerializerInterceptor, ZodValidationPipe } from 'nestjs-zod'
 import { ZodValidationFilter } from '@common/exception-filter/zod-validation.filter'
 import { UserModule } from '@module/user/user.module'
 import { ResponseInterceptor } from '@common/interceptor/response.interceptor'
+import { AllExceptionsFilter } from '@common/exception-filter/all-exceptions.filter'
 
 @Module({
   imports: [
@@ -27,7 +28,8 @@ import { ResponseInterceptor } from '@common/interceptor/response.interceptor'
     { provide: APP_PIPE, useClass: ZodValidationPipe },
     { provide: APP_FILTER, useClass: ZodValidationFilter },
     { provide: APP_INTERCEPTOR, useClass: ResponseInterceptor },
-    { provide: APP_INTERCEPTOR, useClass: ZodSerializerInterceptor }
+    { provide: APP_INTERCEPTOR, useClass: ZodSerializerInterceptor },
+    { provide: APP_FILTER, useClass: AllExceptionsFilter }
   ]
 })
 export class AppModule {}

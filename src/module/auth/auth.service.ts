@@ -24,6 +24,7 @@ export class AuthService {
     await this.authRepository.createVerificationCode({ ...body, code })
     console.log('Mã OTP:', code)
     await this.emailService.sendOtp(body.email, code)
+    return { message: 'Send Otp successfully' }
   }
 
   async register(body: RegisterBodyType) {
@@ -40,17 +41,15 @@ export class AuthService {
     }
     const hash = this.passwordService.hash(body.password)
     body.password = hash
-    try {
-      const [user] = await Promise.all([
-        this.authRepository.createUser(body),
-        this.authRepository.deleteVerificationCode(verificationCode.id)
-      ])
-      return user
-    } catch (err) {
-      if (err.code === 'P2002') {
-        throw new UnprocessableEntityException({ error: { email: 'Email already exists' } })
-      }
+
+    const [user] = await Promise.all([
+      this.authRepository.createUser(body),
+      this.authRepository.deleteVerificationCode(verificationCode.id)
+    ])
+    if (user === null) {
+      throw new UnprocessableEntityException({ error: { email: 'Email already exists' } })
     }
+    return user
   }
 
   async login(body: LoginBodyType & { userAgent: string; ip: string }) {
@@ -83,19 +82,32 @@ export class AuthService {
     if (refreshTokenDb === null) {
       throw new UnauthorizedException({ error: 'Invalid refresh token' })
     }
-    const data = await this.prismaService.$transaction(async (tx) => {
-      const [accessToken, refreshToken] = await Promise.all([
-        this.tokenService.generateAccessToken({ deviceId: refreshTokenDb.deviceId, role, userId }),
-        this.tokenService.generateRefreshToken({ userId, role }),
-        this.authRepository.updateDevice(refreshTokenDb.deviceId, { ip: body.ip, userAgent: body.userAgent }, tx)
+    const [accessToken, refreshToken] = await Promise.all([
+      this.tokenService.generateAccessToken({ deviceId: refreshTokenDb.deviceId, role, userId }),
+      this.tokenService.generateRefreshToken({ userId, role })
+    ])
+    const refreshTokenPayload = this.tokenService.decodeRefreshToken(refreshToken)
+    await this.prismaService.$transaction(async (tx) => {
+      await Promise.all([
+        this.authRepository.updateDevice(refreshTokenDb.deviceId, { ip: body.ip, userAgent: body.userAgent }, tx),
+        this.authRepository.updateRefreshToken(refreshTokenDb.id, {
+          token: refreshToken,
+          expiresAt: new Date(refreshTokenPayload.exp * 1000)
+        })
       ])
-      const refreshTokenPayload = this.tokenService.decodeRefreshToken(refreshToken)
-      await this.authRepository.updateRefreshToken(refreshTokenDb.id, {
-        token: refreshToken,
-        expiresAt: new Date(refreshTokenPayload.exp * 1000)
-      })
-      return { accessToken, refreshToken }
     })
-    return data
+    return { accessToken, refreshToken }
+  }
+
+  async logout(refreshToken: string) {
+    await this.tokenService.verifyRefreshToken(refreshToken)
+    await this.prismaService.$transaction(async (tx) => {
+      const refreshTokenDb = await this.authRepository.deleteRefreshToken(refreshToken, tx)
+      if (refreshTokenDb === null) {
+        throw new UnauthorizedException({ error: 'Invalid refresh token' })
+      }
+      await this.authRepository.updateDevice(refreshTokenDb.deviceId, { isActive: false }, tx)
+    })
+    return { message: 'Logout successfully' }
   }
 }

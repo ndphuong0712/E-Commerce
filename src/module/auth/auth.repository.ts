@@ -45,14 +45,25 @@ export class AuthRepository {
   }
 
   async deleteVerificationCode(id: number) {
-    await this.prismaService.verificationCode.delete({ where: { id } })
+    try {
+      return await this.prismaService.verificationCode.delete({ where: { id } })
+    } catch (err) {
+      return null
+    }
   }
 
-  createUser(data: RegisterBodyType) {
-    return this.prismaService.user.create({
-      data: { email: data.email, password: data.password, name: data.name },
-      omit: { password: true }
-    })
+  async createUser(data: RegisterBodyType) {
+    try {
+      return await this.prismaService.user.create({
+        data: { email: data.email, password: data.password, name: data.name },
+        omit: { password: true }
+      })
+    } catch (err) {
+      if (err.code === 'P2002') {
+        return null
+      }
+      throw err
+    }
   }
 
   createDeviceAndRefreshToken(data: {
@@ -87,7 +98,7 @@ export class AuthRepository {
     return tx.device.update({ where: { id: deviceId }, data })
   }
 
-  async updateRefreshToken(
+  updateRefreshToken(
     refreshTokenId: number,
     data: Pick<RefreshToken, 'expiresAt' | 'token'>,
     tx?: Omit<
@@ -99,5 +110,25 @@ export class AuthRepository {
       tx = this.prismaService
     }
     return tx.refreshToken.update({ where: { id: refreshTokenId }, data: data })
+  }
+
+  async deleteRefreshToken(
+    refreshToken: string,
+    tx?: Omit<
+      PrismaClient<Prisma.PrismaClientOptions, never, DefaultArgs>,
+      '$connect' | '$disconnect' | '$on' | '$transaction' | '$extends'
+    >
+  ) {
+    if (!tx) {
+      tx = this.prismaService
+    }
+    try {
+      return await tx.refreshToken.delete({ where: { token: refreshToken } })
+    } catch (err) {
+      if (err.code === 'P2025') {
+        return null
+      }
+      throw err
+    }
   }
 }

@@ -27,3 +27,4 @@ export class SendOtpBodyDto extends createZodDto(SendOtpBodySchema) {}
 export class RegisterBodyDto extends createZodDto(RegisterBodySchema) {}
 export class LoginBodyDto extends createZodDto(LoginBodySchema) {}
 export class RefreshTokenBodyDto extends createZodDto(RefreshTokenBodySchema) {}
+export class LogoutBodyDto extends createZodDto(RefreshTokenBodySchema) {}

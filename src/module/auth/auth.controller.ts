@@ -1,6 +1,12 @@
 import { Body, Controller, Ip, Post } from '@nestjs/common'
 import { AuthService } from '@module/auth/auth.service'
-import { LoginBodyDto, RefreshTokenBodyDto, RegisterBodyDto, SendOtpBodyDto } from '@module/auth/auth.dto'
+import {
+  LoginBodyDto,
+  LogoutBodyDto,
+  RefreshTokenBodyDto,
+  RegisterBodyDto,
+  SendOtpBodyDto
+} from '@module/auth/auth.dto'
 import customResponse from '@common/utils/custom-response'
 import UserAgent from '@common/decorator/user-agent.decorator'
 
@@ -29,6 +35,12 @@ export class AuthController {
   @Post('refresh-token')
   async refreshToken(@Body() body: RefreshTokenBodyDto, @UserAgent() userAgent: string, @Ip() ip: string) {
     const data = await this.authService.refreshToken({ ...body, userAgent, ip })
+    return customResponse(data)
+  }
+
+  @Post('logout')
+  async logout(@Body() body: LogoutBodyDto) {
+    const data = await this.authService.logout(body.refreshToken)
     return customResponse(data)
   }
 }
