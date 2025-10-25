@@ -39,7 +39,12 @@ export class AuthService {
 
   async sendOtp(body: SendOtpBodyType) {
     const user = await this.authRepository.findUserByEmail(body.email)
-    if (user) throw new UnprocessableEntityException({ error: { email: 'Email already exists' } })
+    if (body.type === 'VERIFY_EMAIL' && user) {
+      throw new UnprocessableEntityException({ error: { email: 'Email already exists' } })
+    }
+    if (body.type === 'FORGOT_PASSWORD' && user === null) {
+      throw new UnprocessableEntityException({ error: { email: 'Email not found' } })
+    }
     const code = generateOtp()
     await this.authRepository.createVerificationCode({ ...body, code })
     console.log('Mã OTP:', code)
@@ -129,6 +134,22 @@ export class AuthService {
       await this.authRepository.updateDevice(refreshTokenDb.deviceId, { isActive: false }, tx)
     })
     return { message: 'Logout successfully' }
+  }
+
+  async logoutAll(refreshToken: string) {
+    const [{ userId }, refreshTokenDb] = await Promise.all([
+      this.tokenService.verifyRefreshToken(refreshToken),
+      this.authRepository.findRefreshToken(refreshToken)
+    ])
+    if (refreshTokenDb === null) {
+      throw new UnauthorizedException({ error: 'Invalid refresh token' })
+    }
+    await this.prismaService.$transaction(async (tx) => {
+      const devices = await this.authRepository.deactivateAllDevicesByUserId(userId, tx)
+      const deviceIds = devices.map((device) => device.id)
+      await this.authRepository.deleteRefreshTokensByDeviceIds(deviceIds, tx)
+    })
+    return { message: 'Logout all successfully' }
   }
 
   getGoogleUri() {

@@ -20,7 +20,7 @@ export class AuthRepository {
   }
 
   createVerificationCode(data: SendOtpBodyType & { code: string }) {
-    const expiresAt = addMinutes(new Date(), this.configService.get('VERIFY_EMAIL_OTP_EXPIRES_IN_MINUTES') as number)
+    const expiresAt = addMinutes(new Date(), this.configService.get('OTP_EXPIRES_IN_MINUTES') as number)
     return this.prismaService.verificationCode.upsert({
       where: {
         email_type: {
@@ -130,5 +130,34 @@ export class AuthRepository {
       }
       throw err
     }
+  }
+
+  deactivateAllDevicesByUserId(
+    userId: number,
+    tx?: Omit<
+      PrismaClient<Prisma.PrismaClientOptions, never, DefaultArgs>,
+      '$connect' | '$disconnect' | '$on' | '$transaction' | '$extends'
+    >
+  ) {
+    if (!tx) {
+      tx = this.prismaService
+    }
+    return this.prismaService.device.updateManyAndReturn({
+      where: { userId },
+      data: { isActive: false }
+    })
+  }
+
+  deleteRefreshTokensByDeviceIds(
+    deviceIds: number[],
+    tx?: Omit<
+      PrismaClient<Prisma.PrismaClientOptions, never, DefaultArgs>,
+      '$connect' | '$disconnect' | '$on' | '$transaction' | '$extends'
+    >
+  ) {
+    if (!tx) {
+      tx = this.prismaService
+    }
+    return this.prismaService.refreshToken.deleteMany({ where: { deviceId: { in: deviceIds } } })
   }
 }

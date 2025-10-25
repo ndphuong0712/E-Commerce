@@ -3,6 +3,7 @@ import { AuthService } from '@module/auth/auth.service'
 import {
   GoogleCallbackQueryType,
   LoginBodyDto,
+  LogoutAllBodyDto,
   LogoutBodyDto,
   RefreshTokenBodyDto,
   RegisterBodyDto,
@@ -42,6 +43,12 @@ export class AuthController {
   @Post('logout')
   async logout(@Body() body: LogoutBodyDto) {
     const data = await this.authService.logout(body.refreshToken)
+    return customResponse(data)
+  }
+
+  @Post('logout-all')
+  async logoutAll(@Body() body: LogoutAllBodyDto) {
+    const data = await this.authService.logoutAll(body.refreshToken)
     return customResponse(data)
   }
 

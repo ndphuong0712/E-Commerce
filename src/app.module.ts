@@ -26,10 +26,10 @@ import { AllExceptionsFilter } from '@common/exception-filter/all-exceptions.fil
   providers: [
     AppService,
     { provide: APP_PIPE, useClass: ZodValidationPipe },
-    { provide: APP_FILTER, useClass: ZodValidationFilter },
     { provide: APP_INTERCEPTOR, useClass: ResponseInterceptor },
     { provide: APP_INTERCEPTOR, useClass: ZodSerializerInterceptor },
-    { provide: APP_FILTER, useClass: AllExceptionsFilter }
+    { provide: APP_FILTER, useClass: AllExceptionsFilter },
+    { provide: APP_FILTER, useClass: ZodValidationFilter }
   ]
 })
 export class AppModule {}

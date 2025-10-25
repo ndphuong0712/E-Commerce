@@ -29,7 +29,6 @@
     "@nestjs/platform-express": "^11.0.1",
     "@prisma/client": "^6.16.2",
     "@react-email/components": "^0.5.7",
-    "axios": "^1.12.2",
     "bcryptjs": "^3.0.2",
     "date-fns": "^4.1.0",
     "googleapis": "^164.1.0",
