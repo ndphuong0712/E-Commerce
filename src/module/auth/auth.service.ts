@@ -1,6 +1,7 @@
 import { EnvType } from '@common/config/env.config'
 import generateOtp from '@common/utils/generate-otp'
 import {
+  ForgotPasswordBodyType,
   GoogleCallbackQueryType,
   LoginBodyType,
   RefreshTokenBodyType,
@@ -150,6 +151,22 @@ export class AuthService {
       await this.authRepository.deleteRefreshTokensByDeviceIds(deviceIds, tx)
     })
     return { message: 'Logout all successfully' }
+  }
+
+  async forgotPassword(body: ForgotPasswordBodyType) {
+    const verificationCode = await this.authRepository.findVerificationCode({ ...body, type: 'FORGOT_PASSWORD' })
+    if (!verificationCode) {
+      throw new UnprocessableEntityException({ error: { code: 'Invalid code' } })
+    }
+    if (verificationCode.expiresAt < new Date()) {
+      throw new UnprocessableEntityException({ error: { code: 'Code has expired' } })
+    }
+    const hash = this.passwordService.hash(body.newPassword)
+    await Promise.all([
+      this.authRepository.updatePassword(body.email, hash),
+      this.authRepository.deleteVerificationCode(verificationCode.id)
+    ])
+    return { message: 'Update password successfully' }
   }
 
   getGoogleUri() {

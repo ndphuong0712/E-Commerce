@@ -84,7 +84,7 @@ export class AuthRepository {
     return this.prismaService.refreshToken.findUnique({ where: { token: refreshToken } })
   }
 
-  updateDevice(
+  async updateDevice(
     deviceId: number,
     data: Partial<Pick<Device, 'userAgent' | 'ip' | 'isActive'>>,
     tx?: Omit<
@@ -95,10 +95,14 @@ export class AuthRepository {
     if (!tx) {
       tx = this.prismaService
     }
-    return tx.device.update({ where: { id: deviceId }, data })
+    try {
+      return await tx.device.update({ where: { id: deviceId }, data })
+    } catch (err) {
+      return null
+    }
   }
 
-  updateRefreshToken(
+  async updateRefreshToken(
     refreshTokenId: number,
     data: Pick<RefreshToken, 'expiresAt' | 'token'>,
     tx?: Omit<
@@ -109,7 +113,11 @@ export class AuthRepository {
     if (!tx) {
       tx = this.prismaService
     }
-    return tx.refreshToken.update({ where: { id: refreshTokenId }, data: data })
+    try {
+      return await tx.refreshToken.update({ where: { id: refreshTokenId }, data: data })
+    } catch (err) {
+      return null
+    }
   }
 
   async deleteRefreshToken(
@@ -159,5 +167,13 @@ export class AuthRepository {
       tx = this.prismaService
     }
     return this.prismaService.refreshToken.deleteMany({ where: { deviceId: { in: deviceIds } } })
+  }
+
+  async updatePassword(email: string, password: string) {
+    try {
+      return await this.prismaService.user.update({ where: { email }, data: { password } })
+    } catch {
+      return null
+    }
   }
 }

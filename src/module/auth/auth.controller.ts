@@ -1,6 +1,7 @@
 import { Body, Controller, Get, Ip, Post, Query, Redirect } from '@nestjs/common'
 import { AuthService } from '@module/auth/auth.service'
 import {
+  ForgotPasswordBodyDto,
   GoogleCallbackQueryType,
   LoginBodyDto,
   LogoutAllBodyDto,
@@ -49,6 +50,12 @@ export class AuthController {
   @Post('logout-all')
   async logoutAll(@Body() body: LogoutAllBodyDto) {
     const data = await this.authService.logoutAll(body.refreshToken)
+    return customResponse(data)
+  }
+
+  @Post('forgot-password')
+  async forgotPassword(@Body() body: ForgotPasswordBodyDto) {
+    const data = await this.authService.forgotPassword(body)
     return customResponse(data)
   }
 
