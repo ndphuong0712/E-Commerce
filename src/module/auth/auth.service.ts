@@ -1,21 +1,41 @@
+import { EnvType } from '@common/config/env.config'
 import generateOtp from '@common/utils/generate-otp'
-import { LoginBodyType, RefreshTokenBodyType, RegisterBodyType, SendOtpBodyType } from '@module/auth/auth.dto'
+import {
+  GoogleCallbackQueryType,
+  LoginBodyType,
+  RefreshTokenBodyType,
+  RegisterBodyType,
+  SendOtpBodyType
+} from '@module/auth/auth.dto'
 import { AuthRepository } from '@module/auth/auth.repository'
 import { ForbiddenException, Injectable, UnauthorizedException, UnprocessableEntityException } from '@nestjs/common'
+import { ConfigService } from '@nestjs/config'
 import { EmailService } from '@shared/service/email.service'
 import { PasswordService } from '@shared/service/password.service'
 import { PrismaService } from '@shared/service/prisma.service'
 import { TokenService } from '@shared/service/token.service'
+import { OAuth2Client } from 'google-auth-library'
+import { google } from 'googleapis'
+import { User } from 'prisma/generated/prisma'
 
 @Injectable()
 export class AuthService {
+  private oauth2Client: OAuth2Client
+
   constructor(
     private readonly authRepository: AuthRepository,
     private readonly passwordService: PasswordService,
     private readonly emailService: EmailService,
     private readonly tokenService: TokenService,
-    private readonly prismaService: PrismaService
-  ) {}
+    private readonly prismaService: PrismaService,
+    private readonly configService: ConfigService<EnvType>
+  ) {
+    this.oauth2Client = new google.auth.OAuth2(
+      configService.get('GOOGLE_CLIENT_ID'),
+      configService.get('GOOGLE_CLIENT_SECRET'),
+      configService.get('GOOGLE_REDIRECT_URI')
+    )
+  }
 
   async sendOtp(body: SendOtpBodyType) {
     const user = await this.authRepository.findUserByEmail(body.email)
@@ -109,5 +129,48 @@ export class AuthService {
       await this.authRepository.updateDevice(refreshTokenDb.deviceId, { isActive: false }, tx)
     })
     return { message: 'Logout successfully' }
+  }
+
+  getGoogleUri() {
+    return this.oauth2Client.generateAuthUrl({
+      prompt: 'consent',
+      scope: ['openid', 'email', 'profile']
+    })
+  }
+
+  async googleCallback(query: GoogleCallbackQueryType, userAgent: string, ip: string) {
+    if (query.error) {
+      return this.configService.get('FRONTEND_REDIRECT_URL')
+    }
+    const { tokens } = await this.oauth2Client.getToken(query.code)
+    this.oauth2Client.setCredentials(tokens)
+    const oauth2 = google.oauth2({ version: 'v2', auth: this.oauth2Client })
+    const { data } = await oauth2.userinfo.get()
+    let user: User | null | Omit<User, 'password'> = await this.authRepository.findUserByEmail(data.email!)
+    if (user === null) {
+      user = await this.authRepository.createUser({ name: data.name!, email: data.email!, password: '' })
+      if (user === null) {
+        user = await this.authRepository.findUserByEmail(data.email!)
+      }
+    }
+    if (user === null) {
+      throw new UnauthorizedException({ error: 'Google login was canceled or is invalid. Please try again' })
+    }
+    if (user.status === 'BANNED') {
+      throw new ForbiddenException({ error: 'User has been banned' })
+    }
+
+    const refreshToken = await this.tokenService.generateRefreshToken({ userId: user.id, role: user.role })
+    const refreshTokenPayload = this.tokenService.decodeRefreshToken(refreshToken)
+    const device = await this.authRepository.createDeviceAndRefreshToken({
+      device: { userAgent, ip, userId: user.id },
+      refreshToken: { token: refreshToken, expiresAt: new Date(refreshTokenPayload.exp * 1000) }
+    })
+    const accessToken = await this.tokenService.generateAccessToken({
+      deviceId: device.id,
+      role: user.role,
+      userId: user.id
+    })
+    return `${this.configService.get('FRONTEND_REDIRECT_URL')}?accessToken=${accessToken}&refreshToken=${refreshToken}`
   }
 }

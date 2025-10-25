@@ -52,7 +52,7 @@ export class AuthRepository {
     }
   }
 
-  async createUser(data: RegisterBodyType) {
+  async createUser(data: Pick<RegisterBodyType, 'name' | 'email' | 'password'>) {
     try {
       return await this.prismaService.user.create({
         data: { email: data.email, password: data.password, name: data.name },

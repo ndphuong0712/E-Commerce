@@ -1,6 +1,7 @@
-import { Body, Controller, Ip, Post } from '@nestjs/common'
+import { Body, Controller, Get, Ip, Post, Query, Redirect } from '@nestjs/common'
 import { AuthService } from '@module/auth/auth.service'
 import {
+  GoogleCallbackQueryType,
   LoginBodyDto,
   LogoutBodyDto,
   RefreshTokenBodyDto,
@@ -42,5 +43,19 @@ export class AuthController {
   async logout(@Body() body: LogoutBodyDto) {
     const data = await this.authService.logout(body.refreshToken)
     return customResponse(data)
+  }
+
+  @Get('google')
+  @Redirect()
+  redirectToGoogle() {
+    const url = this.authService.getGoogleUri()
+    return { url }
+  }
+
+  @Get('google/callback')
+  @Redirect()
+  async googleCallback(@Query() query: GoogleCallbackQueryType, @UserAgent() userAgent: string, @Ip() ip: string) {
+    const url = await this.authService.googleCallback(query, userAgent, ip)
+    return { url }
   }
 }

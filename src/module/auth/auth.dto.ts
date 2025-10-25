@@ -22,6 +22,10 @@ export type SendOtpBodyType = z.infer<typeof SendOtpBodySchema>
 export type RegisterBodyType = z.infer<typeof RegisterBodySchema>
 export type LoginBodyType = z.infer<typeof LoginBodySchema>
 export type RefreshTokenBodyType = z.infer<typeof RefreshTokenBodySchema>
+export type GoogleCallbackQueryType = {
+  code: any
+  error: any
+}
 
 export class SendOtpBodyDto extends createZodDto(SendOtpBodySchema) {}
 export class RegisterBodyDto extends createZodDto(RegisterBodySchema) {}
