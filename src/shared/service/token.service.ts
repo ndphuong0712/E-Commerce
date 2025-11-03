@@ -12,7 +12,7 @@ export class TokenService {
     private readonly configService: ConfigService<EnvType>
   ) {}
 
-  generateAccessToken(payload: Pick<AccessTokenPayloadType, 'deviceId' | 'userId' | 'role'>) {
+  generateAccessToken(payload: Pick<AccessTokenPayloadType, 'userId' | 'role'>) {
     return this.jwtService.signAsync(
       { ...payload, uuid: uuid() },
       {
@@ -22,7 +22,7 @@ export class TokenService {
     )
   }
 
-  generateRefreshToken(payload: Pick<RefreshTokenPayloadType, 'userId' | 'role'>) {
+  generateRefreshToken(payload: Pick<RefreshTokenPayloadType, 'userId'>) {
     return this.jwtService.signAsync(
       { ...payload, uuid: uuid() },
       {

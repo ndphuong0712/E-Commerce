@@ -86,31 +86,36 @@ export class AuthService {
     if (user.status === 'BANNED') {
       throw new ForbiddenException({ error: 'User has been banned' })
     }
-    const refreshToken = await this.tokenService.generateRefreshToken({ userId: user.id, role: user.role })
+    const [accessToken, refreshToken] = await Promise.all([
+      this.tokenService.generateAccessToken({ userId: user.id, role: user.role }),
+      this.tokenService.generateRefreshToken({ userId: user.id })
+    ])
     const refreshTokenPayload = this.tokenService.decodeRefreshToken(refreshToken)
-    const device = await this.authRepository.createDeviceAndRefreshToken({
+    await this.authRepository.createDeviceAndRefreshToken({
       device: { userId: user.id, userAgent: body.userAgent, ip: body.ip },
       refreshToken: { token: refreshToken, expiresAt: new Date(refreshTokenPayload.exp * 1000) }
-    })
-    const accessToken = await this.tokenService.generateAccessToken({
-      deviceId: device.id,
-      role: user.role,
-      userId: user.id
     })
     return { accessToken, refreshToken }
   }
 
   async refreshToken(body: RefreshTokenBodyType & { userAgent: string; ip: string }) {
-    const [{ userId, role }, refreshTokenDb] = await Promise.all([
+    const [{ userId }, refreshTokenDb] = await Promise.all([
       this.tokenService.verifyRefreshToken(body.refreshToken),
       this.authRepository.findRefreshToken(body.refreshToken)
     ])
     if (refreshTokenDb === null) {
       throw new UnauthorizedException({ error: 'Invalid refresh token' })
     }
+    const user = await this.authRepository.findUserById(userId)
+    if (user === null) {
+      throw new UnauthorizedException({ error: 'User not found' })
+    }
+    if (user.status === 'BANNED') {
+      throw new ForbiddenException({ error: 'User has been banned' })
+    }
     const [accessToken, refreshToken] = await Promise.all([
-      this.tokenService.generateAccessToken({ deviceId: refreshTokenDb.deviceId, role, userId }),
-      this.tokenService.generateRefreshToken({ userId, role })
+      this.tokenService.generateAccessToken({ role: user.role, userId }),
+      this.tokenService.generateRefreshToken({ userId })
     ])
     const refreshTokenPayload = this.tokenService.decodeRefreshToken(refreshToken)
     await this.prismaService.$transaction(async (tx) => {
@@ -198,16 +203,14 @@ export class AuthService {
       throw new ForbiddenException({ error: 'User has been banned' })
     }
 
-    const refreshToken = await this.tokenService.generateRefreshToken({ userId: user.id, role: user.role })
+    const [accessToken, refreshToken] = await Promise.all([
+      this.tokenService.generateAccessToken({ role: user.role, userId: user.id }),
+      this.tokenService.generateRefreshToken({ userId: user.id })
+    ])
     const refreshTokenPayload = this.tokenService.decodeRefreshToken(refreshToken)
-    const device = await this.authRepository.createDeviceAndRefreshToken({
+    await this.authRepository.createDeviceAndRefreshToken({
       device: { userAgent, ip, userId: user.id },
       refreshToken: { token: refreshToken, expiresAt: new Date(refreshTokenPayload.exp * 1000) }
-    })
-    const accessToken = await this.tokenService.generateAccessToken({
-      deviceId: device.id,
-      role: user.role,
-      userId: user.id
     })
     return `${this.configService.get('FRONTEND_REDIRECT_URL')}?accessToken=${accessToken}&refreshToken=${refreshToken}`
   }

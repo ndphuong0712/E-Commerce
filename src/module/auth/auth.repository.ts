@@ -176,4 +176,8 @@ export class AuthRepository {
       return null
     }
   }
+
+  findUserById(id: number) {
+    return this.prismaService.user.findUnique({ where: { id } })
+  }
 }
