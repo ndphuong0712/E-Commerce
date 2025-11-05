@@ -1,16 +1,26 @@
 import { EnvType } from '@common/config/env.config'
 import generateOtp from '@common/utils/generate-otp'
 import {
+  Disable2FABodyType,
   ForgotPasswordBodyType,
   GoogleCallbackQueryType,
+  Login2FABodyType,
   LoginBodyType,
   RefreshTokenBodyType,
   RegisterBodyType,
-  SendOtpBodyType
+  SendOtpBodyType,
+  Verify2FABodyType
 } from '@module/auth/auth.dto'
 import { AuthRepository } from '@module/auth/auth.repository'
-import { ForbiddenException, Injectable, UnauthorizedException, UnprocessableEntityException } from '@nestjs/common'
+import {
+  BadRequestException,
+  ForbiddenException,
+  Injectable,
+  UnauthorizedException,
+  UnprocessableEntityException
+} from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
+import { TwoFactorAuthenticationService } from '@shared/service/2fa.service'
 import { EmailService } from '@shared/service/email.service'
 import { PasswordService } from '@shared/service/password.service'
 import { PrismaService } from '@shared/service/prisma.service'
@@ -29,7 +39,8 @@ export class AuthService {
     private readonly emailService: EmailService,
     private readonly tokenService: TokenService,
     private readonly prismaService: PrismaService,
-    private readonly configService: ConfigService<EnvType>
+    private readonly configService: ConfigService<EnvType>,
+    private readonly twoFactorAuthenticationService: TwoFactorAuthenticationService
   ) {
     this.oauth2Client = new google.auth.OAuth2(
       configService.get('GOOGLE_CLIENT_ID'),
@@ -85,6 +96,10 @@ export class AuthService {
     }
     if (user.status === 'BANNED') {
       throw new ForbiddenException({ error: 'User has been banned' })
+    }
+    if (user.totpSecret) {
+      const token = await this.tokenService.generateLogin2FAToken({ userId: user.id })
+      return { message: '2FA required', token }
     }
     const [accessToken, refreshToken] = await Promise.all([
       this.tokenService.generateAccessToken({ userId: user.id, role: user.role }),
@@ -213,5 +228,134 @@ export class AuthService {
       refreshToken: { token: refreshToken, expiresAt: new Date(refreshTokenPayload.exp * 1000) }
     })
     return `${this.configService.get('FRONTEND_REDIRECT_URL')}?accessToken=${accessToken}&refreshToken=${refreshToken}`
+  }
+
+  async enable2FA(userId: number) {
+    const user = await this.authRepository.findUserById(userId)
+    if (user === null) {
+      throw new UnauthorizedException({ error: 'User not found' })
+    }
+    if (user.status === 'BANNED') {
+      throw new ForbiddenException({ error: 'User has been banned' })
+    }
+    if (user.totpSecret) {
+      throw new BadRequestException({ error: '2FA is already enabled' })
+    }
+    const { totpSecret, totpUrl } = this.twoFactorAuthenticationService.generateTotpSecret(user.email)
+    const token = await this.tokenService.generateSetup2FAToken({ userId: user.id, totpSecret })
+    return { token, totpUrl }
+  }
+
+  async verify2FA(body: Verify2FABodyType & { userId: number }) {
+    const payload = await this.tokenService.verifySetup2FAToken(body.token)
+    if (payload.userId !== body.userId) {
+      throw new ForbiddenException({ error: 'UserId mismatch between tokens' })
+    }
+    const user = await this.authRepository.findUserById(body.userId)
+    if (user === null) {
+      throw new UnauthorizedException({ error: 'User not found' })
+    }
+    if (user.status === 'BANNED') {
+      throw new ForbiddenException({ error: 'User has been banned' })
+    }
+    if (user.totpSecret) {
+      throw new BadRequestException({ error: '2FA is already enabled' })
+    }
+    console.log('>>>>>>>>>', payload.totpSecret)
+    const isValid = this.twoFactorAuthenticationService.verifyTotp({
+      email: user.email,
+      totpSecret: payload.totpSecret,
+      totpCode: body.totpCode
+    })
+    if (!isValid) {
+      throw new UnprocessableEntityException({ error: { totpCode: 'Invalid totpCode' } })
+    }
+    await this.authRepository.updateTotpSecret(user.id, payload.totpSecret)
+    return { message: '2FA has been enabled successfully' }
+  }
+
+  async login2FA(body: Login2FABodyType & { userAgent: string; ip: string }) {
+    const payload = await this.tokenService.verifyLogin2FAToken(body.token)
+    const user = await this.authRepository.findUserById(payload.userId)
+    if (user === null) {
+      throw new UnauthorizedException({ error: 'User not found' })
+    }
+    if (user.status === 'BANNED') {
+      throw new ForbiddenException({ error: 'User has been banned' })
+    }
+    if (!user.totpSecret) {
+      throw new BadRequestException({ error: '2FA is not enabled' })
+    }
+    if (body.totpCode) {
+      const isValid = this.twoFactorAuthenticationService.verifyTotp({
+        email: user.email,
+        totpSecret: user.totpSecret,
+        totpCode: body.totpCode
+      })
+      if (!isValid) {
+        throw new UnprocessableEntityException({ error: { totpCode: 'Invalid totpCode' } })
+      }
+    } else if (body.code) {
+      const verificationCode = await this.authRepository.findVerificationCode({
+        email: user.email,
+        code: body.code,
+        type: 'LOGIN_2FA'
+      })
+      if (!verificationCode) {
+        throw new UnprocessableEntityException({ error: { code: 'Invalid code' } })
+      }
+      if (verificationCode.expiresAt < new Date()) {
+        throw new UnprocessableEntityException({ error: { code: 'Code has expired' } })
+      }
+      await this.authRepository.deleteVerificationCode(verificationCode.id)
+    }
+    const [accessToken, refreshToken] = await Promise.all([
+      this.tokenService.generateAccessToken({ userId: user.id, role: user.role }),
+      this.tokenService.generateRefreshToken({ userId: user.id })
+    ])
+    const refreshTokenPayload = this.tokenService.decodeRefreshToken(refreshToken)
+    await this.authRepository.createDeviceAndRefreshToken({
+      device: { ip: body.ip, userAgent: body.userAgent, userId: user.id },
+      refreshToken: { token: refreshToken, expiresAt: new Date(refreshTokenPayload.exp * 1000) }
+    })
+    return { accessToken, refreshToken }
+  }
+
+  async disable2FA(body: Disable2FABodyType & { userId: number }) {
+    const user = await this.authRepository.findUserById(body.userId)
+    if (user === null) {
+      throw new UnauthorizedException({ error: 'User not found' })
+    }
+    if (user.status === 'BANNED') {
+      throw new ForbiddenException({ error: 'User has been banned' })
+    }
+    if (!user.totpSecret) {
+      throw new BadRequestException({ error: '2FA is not enabled' })
+    }
+    if (body.totpCode) {
+      const isValid = this.twoFactorAuthenticationService.verifyTotp({
+        email: user.email,
+        totpSecret: user.totpSecret,
+        totpCode: body.totpCode
+      })
+      if (!isValid) {
+        throw new UnprocessableEntityException({ error: { totpCode: 'Invalid totpCode' } })
+      }
+    } else if (body.code) {
+      const verificationCode = await this.authRepository.findVerificationCode({
+        email: user.email,
+        type: 'DISABLE_2FA',
+        code: body.code
+      })
+      if (!verificationCode) {
+        throw new UnprocessableEntityException({ error: { code: 'Invalid code' } })
+      }
+      if (verificationCode.expiresAt < new Date()) {
+        throw new UnprocessableEntityException({ error: { code: 'Code has expired' } })
+      }
+      await this.authRepository.deleteVerificationCode(verificationCode.id)
+    }
+    await this.authRepository.updateTotpSecret(user.id, null)
+    return { message: '2FA disabled successfully' }
   }
 }

@@ -1,17 +1,22 @@
 import { Body, Controller, Get, Ip, Post, Query, Redirect } from '@nestjs/common'
 import { AuthService } from '@module/auth/auth.service'
 import {
+  Disable2FABodyDto,
   ForgotPasswordBodyDto,
   GoogleCallbackQueryType,
+  Login2FABodyDto,
   LoginBodyDto,
   LogoutAllBodyDto,
   LogoutBodyDto,
   RefreshTokenBodyDto,
   RegisterBodyDto,
-  SendOtpBodyDto
+  SendOtpBodyDto,
+  Verify2FABodyDto
 } from '@module/auth/auth.dto'
 import customResponse from '@common/utils/custom-response'
 import UserAgent from '@common/decorator/user-agent.decorator'
+import EnableGuards from '@common/decorator/enable-guards.decorator'
+import User from '@common/decorator/user.decorator'
 
 @Controller('auth')
 export class AuthController {
@@ -71,5 +76,32 @@ export class AuthController {
   async googleCallback(@Query() query: GoogleCallbackQueryType, @UserAgent() userAgent: string, @Ip() ip: string) {
     const url = await this.authService.googleCallback(query, userAgent, ip)
     return { url }
+  }
+
+  @EnableGuards(['BearerToken'])
+  @Post('/2fa/enable')
+  async enable2FA(@User('userId') userId: number) {
+    const data = await this.authService.enable2FA(userId)
+    return customResponse(data)
+  }
+
+  @EnableGuards(['BearerToken'])
+  @Post('/2fa/verify')
+  async verify2FA(@User('userId') userId: number, @Body() body: Verify2FABodyDto) {
+    const data = await this.authService.verify2FA({ userId, ...body })
+    return customResponse(data)
+  }
+
+  @Post('/login/2fa')
+  async login2FA(@Body() body: Login2FABodyDto, @UserAgent() userAgent: string, @Ip() ip: string) {
+    const data = await this.authService.login2FA({ ...body, userAgent, ip })
+    return customResponse(data)
+  }
+
+  @EnableGuards(['BearerToken'])
+  @Post('/2fa/disable')
+  async disable2FA(@User('userId') userId: number, @Body() body: Disable2FABodyDto) {
+    const data = await this.authService.disable2FA({ ...body, userId })
+    return customResponse(data)
   }
 }

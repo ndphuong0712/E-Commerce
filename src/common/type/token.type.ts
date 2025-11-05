@@ -1,12 +1,20 @@
+type JwtBasePayloadType = {
+  iat: number
+  exp: number
+}
+
 export type AccessTokenPayloadType = {
   userId: number
   role: string
-  exp: number
-  iat: number
-}
+} & JwtBasePayloadType
 
 export type RefreshTokenPayloadType = {
   userId: number
-  exp: number
-  iat: number
-}
+} & JwtBasePayloadType
+
+export type Setup2FATokenPayloadType = {
+  userId: number
+  totpSecret: string
+} & JwtBasePayloadType
+
+export type Login2FATokenPayloadType = Omit<Setup2FATokenPayloadType, 'totpSecret'>

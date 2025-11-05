@@ -5,12 +5,14 @@ import { SharedModule } from '@shared/shared.module'
 import { AppController } from 'src/app.controller'
 import { AppService } from 'src/app.service'
 import { AuthModule } from '@module/auth/auth.module'
-import { APP_FILTER, APP_INTERCEPTOR, APP_PIPE } from '@nestjs/core'
+import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR, APP_PIPE } from '@nestjs/core'
 import { ZodSerializerInterceptor, ZodValidationPipe } from 'nestjs-zod'
 import { ZodValidationFilter } from '@common/exception-filter/zod-validation.filter'
 import { UserModule } from '@module/user/user.module'
 import { ResponseInterceptor } from '@common/interceptor/response.interceptor'
 import { AllExceptionsFilter } from '@common/exception-filter/all-exceptions.filter'
+import { AppGuard } from '@common/guard/app.guard'
+import { AccessTokenGuard } from '@common/guard/access-token.guard'
 
 @Module({
   imports: [
@@ -25,11 +27,13 @@ import { AllExceptionsFilter } from '@common/exception-filter/all-exceptions.fil
   controllers: [AppController],
   providers: [
     AppService,
+    AccessTokenGuard,
     { provide: APP_PIPE, useClass: ZodValidationPipe },
     { provide: APP_INTERCEPTOR, useClass: ResponseInterceptor },
     { provide: APP_INTERCEPTOR, useClass: ZodSerializerInterceptor },
     { provide: APP_FILTER, useClass: AllExceptionsFilter },
-    { provide: APP_FILTER, useClass: ZodValidationFilter }
+    { provide: APP_FILTER, useClass: ZodValidationFilter },
+    { provide: APP_GUARD, useClass: AppGuard }
   ]
 })
 export class AppModule {}

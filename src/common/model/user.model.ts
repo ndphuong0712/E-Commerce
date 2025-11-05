@@ -11,6 +11,7 @@ const UserSchema = z.object({
     .regex(/^0\d{9}$/)
     .nullish(),
   avatar: z.string().nullish(),
+  totpSecret: z.string(),
   status: z.enum([UserStatus.ACTIVE, UserStatus.BANNED]),
   role: z.enum([UserRole.ADMIN, UserRole.USER]),
   createdAt: z.date(),

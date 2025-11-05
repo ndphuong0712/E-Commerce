@@ -170,7 +170,9 @@ export type MessageMedia = $Result.DefaultSelection<Prisma.$MessageMediaPayload>
 export namespace $Enums {
   export const VerificationCodeType: {
   VERIFY_EMAIL: 'VERIFY_EMAIL',
-  FORGOT_PASSWORD: 'FORGOT_PASSWORD'
+  FORGOT_PASSWORD: 'FORGOT_PASSWORD',
+  LOGIN_2FA: 'LOGIN_2FA',
+  DISABLE_2FA: 'DISABLE_2FA'
 };
 
 export type VerificationCodeType = (typeof VerificationCodeType)[keyof typeof VerificationCodeType]
@@ -6584,6 +6586,7 @@ export namespace Prisma {
     password: string | null
     phoneNumber: string | null
     avatar: string | null
+    totpSecret: string | null
     status: $Enums.UserStatus | null
     role: $Enums.UserRole | null
     createdAt: Date | null
@@ -6598,6 +6601,7 @@ export namespace Prisma {
     password: string | null
     phoneNumber: string | null
     avatar: string | null
+    totpSecret: string | null
     status: $Enums.UserStatus | null
     role: $Enums.UserRole | null
     createdAt: Date | null
@@ -6612,6 +6616,7 @@ export namespace Prisma {
     password: number
     phoneNumber: number
     avatar: number
+    totpSecret: number
     status: number
     role: number
     createdAt: number
@@ -6636,6 +6641,7 @@ export namespace Prisma {
     password?: true
     phoneNumber?: true
     avatar?: true
+    totpSecret?: true
     status?: true
     role?: true
     createdAt?: true
@@ -6650,6 +6656,7 @@ export namespace Prisma {
     password?: true
     phoneNumber?: true
     avatar?: true
+    totpSecret?: true
     status?: true
     role?: true
     createdAt?: true
@@ -6664,6 +6671,7 @@ export namespace Prisma {
     password?: true
     phoneNumber?: true
     avatar?: true
+    totpSecret?: true
     status?: true
     role?: true
     createdAt?: true
@@ -6765,6 +6773,7 @@ export namespace Prisma {
     password: string
     phoneNumber: string | null
     avatar: string | null
+    totpSecret: string | null
     status: $Enums.UserStatus
     role: $Enums.UserRole
     createdAt: Date
@@ -6798,6 +6807,7 @@ export namespace Prisma {
     password?: boolean
     phoneNumber?: boolean
     avatar?: boolean
+    totpSecret?: boolean
     status?: boolean
     role?: boolean
     createdAt?: boolean
@@ -6831,6 +6841,7 @@ export namespace Prisma {
     password?: boolean
     phoneNumber?: boolean
     avatar?: boolean
+    totpSecret?: boolean
     status?: boolean
     role?: boolean
     createdAt?: boolean
@@ -6845,6 +6856,7 @@ export namespace Prisma {
     password?: boolean
     phoneNumber?: boolean
     avatar?: boolean
+    totpSecret?: boolean
     status?: boolean
     role?: boolean
     createdAt?: boolean
@@ -6859,6 +6871,7 @@ export namespace Prisma {
     password?: boolean
     phoneNumber?: boolean
     avatar?: boolean
+    totpSecret?: boolean
     status?: boolean
     role?: boolean
     createdAt?: boolean
@@ -6866,7 +6879,7 @@ export namespace Prisma {
     deletedAt?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "name" | "password" | "phoneNumber" | "avatar" | "status" | "role" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "name" | "password" | "phoneNumber" | "avatar" | "totpSecret" | "status" | "role" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     devices?: boolean | User$devicesArgs<ExtArgs>
     addresses?: boolean | User$addressesArgs<ExtArgs>
@@ -6920,6 +6933,7 @@ export namespace Prisma {
       password: string
       phoneNumber: string | null
       avatar: string | null
+      totpSecret: string | null
       status: $Enums.UserStatus
       role: $Enums.UserRole
       createdAt: Date
@@ -7372,6 +7386,7 @@ export namespace Prisma {
     readonly password: FieldRef<"User", 'String'>
     readonly phoneNumber: FieldRef<"User", 'String'>
     readonly avatar: FieldRef<"User", 'String'>
+    readonly totpSecret: FieldRef<"User", 'String'>
     readonly status: FieldRef<"User", 'UserStatus'>
     readonly role: FieldRef<"User", 'UserRole'>
     readonly createdAt: FieldRef<"User", 'DateTime'>
@@ -39602,6 +39617,7 @@ export namespace Prisma {
     password: 'password',
     phoneNumber: 'phoneNumber',
     avatar: 'avatar',
+    totpSecret: 'totpSecret',
     status: 'status',
     role: 'role',
     createdAt: 'createdAt',
@@ -40281,6 +40297,7 @@ export namespace Prisma {
     password?: StringFilter<"User"> | string
     phoneNumber?: StringNullableFilter<"User"> | string | null
     avatar?: StringNullableFilter<"User"> | string | null
+    totpSecret?: StringNullableFilter<"User"> | string | null
     status?: EnumUserStatusFilter<"User"> | $Enums.UserStatus
     role?: EnumUserRoleFilter<"User"> | $Enums.UserRole
     createdAt?: DateTimeFilter<"User"> | Date | string
@@ -40313,6 +40330,7 @@ export namespace Prisma {
     password?: SortOrder
     phoneNumber?: SortOrderInput | SortOrder
     avatar?: SortOrderInput | SortOrder
+    totpSecret?: SortOrderInput | SortOrder
     status?: SortOrder
     role?: SortOrder
     createdAt?: SortOrder
@@ -40348,6 +40366,7 @@ export namespace Prisma {
     password?: StringFilter<"User"> | string
     phoneNumber?: StringNullableFilter<"User"> | string | null
     avatar?: StringNullableFilter<"User"> | string | null
+    totpSecret?: StringNullableFilter<"User"> | string | null
     status?: EnumUserStatusFilter<"User"> | $Enums.UserStatus
     role?: EnumUserRoleFilter<"User"> | $Enums.UserRole
     createdAt?: DateTimeFilter<"User"> | Date | string
@@ -40380,6 +40399,7 @@ export namespace Prisma {
     password?: SortOrder
     phoneNumber?: SortOrderInput | SortOrder
     avatar?: SortOrderInput | SortOrder
+    totpSecret?: SortOrderInput | SortOrder
     status?: SortOrder
     role?: SortOrder
     createdAt?: SortOrder
@@ -40402,6 +40422,7 @@ export namespace Prisma {
     password?: StringWithAggregatesFilter<"User"> | string
     phoneNumber?: StringNullableWithAggregatesFilter<"User"> | string | null
     avatar?: StringNullableWithAggregatesFilter<"User"> | string | null
+    totpSecret?: StringNullableWithAggregatesFilter<"User"> | string | null
     status?: EnumUserStatusWithAggregatesFilter<"User"> | $Enums.UserStatus
     role?: EnumUserRoleWithAggregatesFilter<"User"> | $Enums.UserRole
     createdAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
@@ -42439,6 +42460,7 @@ export namespace Prisma {
     password: string
     phoneNumber?: string | null
     avatar?: string | null
+    totpSecret?: string | null
     status?: $Enums.UserStatus
     role?: $Enums.UserRole
     createdAt?: Date | string
@@ -42471,6 +42493,7 @@ export namespace Prisma {
     password: string
     phoneNumber?: string | null
     avatar?: string | null
+    totpSecret?: string | null
     status?: $Enums.UserStatus
     role?: $Enums.UserRole
     createdAt?: Date | string
@@ -42502,6 +42525,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    totpSecret?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -42534,6 +42558,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    totpSecret?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -42566,6 +42591,7 @@ export namespace Prisma {
     password: string
     phoneNumber?: string | null
     avatar?: string | null
+    totpSecret?: string | null
     status?: $Enums.UserStatus
     role?: $Enums.UserRole
     createdAt?: Date | string
@@ -42579,6 +42605,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    totpSecret?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -42593,6 +42620,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    totpSecret?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -44776,6 +44804,7 @@ export namespace Prisma {
     password?: SortOrder
     phoneNumber?: SortOrder
     avatar?: SortOrder
+    totpSecret?: SortOrder
     status?: SortOrder
     role?: SortOrder
     createdAt?: SortOrder
@@ -44794,6 +44823,7 @@ export namespace Prisma {
     password?: SortOrder
     phoneNumber?: SortOrder
     avatar?: SortOrder
+    totpSecret?: SortOrder
     status?: SortOrder
     role?: SortOrder
     createdAt?: SortOrder
@@ -44808,6 +44838,7 @@ export namespace Prisma {
     password?: SortOrder
     phoneNumber?: SortOrder
     avatar?: SortOrder
+    totpSecret?: SortOrder
     status?: SortOrder
     role?: SortOrder
     createdAt?: SortOrder
@@ -50912,6 +50943,7 @@ export namespace Prisma {
     password: string
     phoneNumber?: string | null
     avatar?: string | null
+    totpSecret?: string | null
     status?: $Enums.UserStatus
     role?: $Enums.UserRole
     createdAt?: Date | string
@@ -50943,6 +50975,7 @@ export namespace Prisma {
     password: string
     phoneNumber?: string | null
     avatar?: string | null
+    totpSecret?: string | null
     status?: $Enums.UserStatus
     role?: $Enums.UserRole
     createdAt?: Date | string
@@ -51013,6 +51046,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    totpSecret?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -51044,6 +51078,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    totpSecret?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -51074,6 +51109,7 @@ export namespace Prisma {
     password: string
     phoneNumber?: string | null
     avatar?: string | null
+    totpSecret?: string | null
     status?: $Enums.UserStatus
     role?: $Enums.UserRole
     createdAt?: Date | string
@@ -51105,6 +51141,7 @@ export namespace Prisma {
     password: string
     phoneNumber?: string | null
     avatar?: string | null
+    totpSecret?: string | null
     status?: $Enums.UserStatus
     role?: $Enums.UserRole
     createdAt?: Date | string
@@ -51151,6 +51188,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    totpSecret?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -51182,6 +51220,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    totpSecret?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -51212,6 +51251,7 @@ export namespace Prisma {
     password: string
     phoneNumber?: string | null
     avatar?: string | null
+    totpSecret?: string | null
     status?: $Enums.UserStatus
     role?: $Enums.UserRole
     createdAt?: Date | string
@@ -51243,6 +51283,7 @@ export namespace Prisma {
     password: string
     phoneNumber?: string | null
     avatar?: string | null
+    totpSecret?: string | null
     status?: $Enums.UserStatus
     role?: $Enums.UserRole
     createdAt?: Date | string
@@ -51415,6 +51456,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    totpSecret?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -51446,6 +51488,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    totpSecret?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -51592,6 +51635,7 @@ export namespace Prisma {
     password: string
     phoneNumber?: string | null
     avatar?: string | null
+    totpSecret?: string | null
     status?: $Enums.UserStatus
     role?: $Enums.UserRole
     createdAt?: Date | string
@@ -51623,6 +51667,7 @@ export namespace Prisma {
     password: string
     phoneNumber?: string | null
     avatar?: string | null
+    totpSecret?: string | null
     status?: $Enums.UserStatus
     role?: $Enums.UserRole
     createdAt?: Date | string
@@ -51658,6 +51703,7 @@ export namespace Prisma {
     password: string
     phoneNumber?: string | null
     avatar?: string | null
+    totpSecret?: string | null
     status?: $Enums.UserStatus
     role?: $Enums.UserRole
     createdAt?: Date | string
@@ -51689,6 +51735,7 @@ export namespace Prisma {
     password: string
     phoneNumber?: string | null
     avatar?: string | null
+    totpSecret?: string | null
     status?: $Enums.UserStatus
     role?: $Enums.UserRole
     createdAt?: Date | string
@@ -51799,6 +51846,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    totpSecret?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -51830,6 +51878,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    totpSecret?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -51871,6 +51920,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    totpSecret?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -51902,6 +51952,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    totpSecret?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -52095,6 +52146,7 @@ export namespace Prisma {
     password: string
     phoneNumber?: string | null
     avatar?: string | null
+    totpSecret?: string | null
     status?: $Enums.UserStatus
     role?: $Enums.UserRole
     createdAt?: Date | string
@@ -52126,6 +52178,7 @@ export namespace Prisma {
     password: string
     phoneNumber?: string | null
     avatar?: string | null
+    totpSecret?: string | null
     status?: $Enums.UserStatus
     role?: $Enums.UserRole
     createdAt?: Date | string
@@ -52228,6 +52281,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    totpSecret?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -52259,6 +52313,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    totpSecret?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -52882,6 +52937,7 @@ export namespace Prisma {
     password: string
     phoneNumber?: string | null
     avatar?: string | null
+    totpSecret?: string | null
     status?: $Enums.UserStatus
     role?: $Enums.UserRole
     createdAt?: Date | string
@@ -52913,6 +52969,7 @@ export namespace Prisma {
     password: string
     phoneNumber?: string | null
     avatar?: string | null
+    totpSecret?: string | null
     status?: $Enums.UserStatus
     role?: $Enums.UserRole
     createdAt?: Date | string
@@ -52948,6 +53005,7 @@ export namespace Prisma {
     password: string
     phoneNumber?: string | null
     avatar?: string | null
+    totpSecret?: string | null
     status?: $Enums.UserStatus
     role?: $Enums.UserRole
     createdAt?: Date | string
@@ -52979,6 +53037,7 @@ export namespace Prisma {
     password: string
     phoneNumber?: string | null
     avatar?: string | null
+    totpSecret?: string | null
     status?: $Enums.UserStatus
     role?: $Enums.UserRole
     createdAt?: Date | string
@@ -53206,6 +53265,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    totpSecret?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -53237,6 +53297,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    totpSecret?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -53278,6 +53339,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    totpSecret?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -53309,6 +53371,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    totpSecret?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -53468,6 +53531,7 @@ export namespace Prisma {
     password: string
     phoneNumber?: string | null
     avatar?: string | null
+    totpSecret?: string | null
     status?: $Enums.UserStatus
     role?: $Enums.UserRole
     createdAt?: Date | string
@@ -53499,6 +53563,7 @@ export namespace Prisma {
     password: string
     phoneNumber?: string | null
     avatar?: string | null
+    totpSecret?: string | null
     status?: $Enums.UserStatus
     role?: $Enums.UserRole
     createdAt?: Date | string
@@ -53534,6 +53599,7 @@ export namespace Prisma {
     password: string
     phoneNumber?: string | null
     avatar?: string | null
+    totpSecret?: string | null
     status?: $Enums.UserStatus
     role?: $Enums.UserRole
     createdAt?: Date | string
@@ -53565,6 +53631,7 @@ export namespace Prisma {
     password: string
     phoneNumber?: string | null
     avatar?: string | null
+    totpSecret?: string | null
     status?: $Enums.UserStatus
     role?: $Enums.UserRole
     createdAt?: Date | string
@@ -53688,6 +53755,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    totpSecret?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -53719,6 +53787,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    totpSecret?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -53760,6 +53829,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    totpSecret?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -53791,6 +53861,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    totpSecret?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -53863,6 +53934,7 @@ export namespace Prisma {
     password: string
     phoneNumber?: string | null
     avatar?: string | null
+    totpSecret?: string | null
     status?: $Enums.UserStatus
     role?: $Enums.UserRole
     createdAt?: Date | string
@@ -53894,6 +53966,7 @@ export namespace Prisma {
     password: string
     phoneNumber?: string | null
     avatar?: string | null
+    totpSecret?: string | null
     status?: $Enums.UserStatus
     role?: $Enums.UserRole
     createdAt?: Date | string
@@ -53929,6 +54002,7 @@ export namespace Prisma {
     password: string
     phoneNumber?: string | null
     avatar?: string | null
+    totpSecret?: string | null
     status?: $Enums.UserStatus
     role?: $Enums.UserRole
     createdAt?: Date | string
@@ -53960,6 +54034,7 @@ export namespace Prisma {
     password: string
     phoneNumber?: string | null
     avatar?: string | null
+    totpSecret?: string | null
     status?: $Enums.UserStatus
     role?: $Enums.UserRole
     createdAt?: Date | string
@@ -54070,6 +54145,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    totpSecret?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -54101,6 +54177,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    totpSecret?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -54142,6 +54219,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    totpSecret?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -54173,6 +54251,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    totpSecret?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -54571,6 +54650,7 @@ export namespace Prisma {
     password: string
     phoneNumber?: string | null
     avatar?: string | null
+    totpSecret?: string | null
     status?: $Enums.UserStatus
     role?: $Enums.UserRole
     createdAt?: Date | string
@@ -54602,6 +54682,7 @@ export namespace Prisma {
     password: string
     phoneNumber?: string | null
     avatar?: string | null
+    totpSecret?: string | null
     status?: $Enums.UserStatus
     role?: $Enums.UserRole
     createdAt?: Date | string
@@ -54637,6 +54718,7 @@ export namespace Prisma {
     password: string
     phoneNumber?: string | null
     avatar?: string | null
+    totpSecret?: string | null
     status?: $Enums.UserStatus
     role?: $Enums.UserRole
     createdAt?: Date | string
@@ -54668,6 +54750,7 @@ export namespace Prisma {
     password: string
     phoneNumber?: string | null
     avatar?: string | null
+    totpSecret?: string | null
     status?: $Enums.UserStatus
     role?: $Enums.UserRole
     createdAt?: Date | string
@@ -54739,6 +54822,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    totpSecret?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -54770,6 +54854,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    totpSecret?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -54811,6 +54896,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    totpSecret?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -54842,6 +54928,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    totpSecret?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -55110,6 +55197,7 @@ export namespace Prisma {
     password: string
     phoneNumber?: string | null
     avatar?: string | null
+    totpSecret?: string | null
     status?: $Enums.UserStatus
     role?: $Enums.UserRole
     createdAt?: Date | string
@@ -55141,6 +55229,7 @@ export namespace Prisma {
     password: string
     phoneNumber?: string | null
     avatar?: string | null
+    totpSecret?: string | null
     status?: $Enums.UserStatus
     role?: $Enums.UserRole
     createdAt?: Date | string
@@ -55225,6 +55314,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    totpSecret?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -55256,6 +55346,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    totpSecret?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -55286,6 +55377,7 @@ export namespace Prisma {
     password: string
     phoneNumber?: string | null
     avatar?: string | null
+    totpSecret?: string | null
     status?: $Enums.UserStatus
     role?: $Enums.UserRole
     createdAt?: Date | string
@@ -55317,6 +55409,7 @@ export namespace Prisma {
     password: string
     phoneNumber?: string | null
     avatar?: string | null
+    totpSecret?: string | null
     status?: $Enums.UserStatus
     role?: $Enums.UserRole
     createdAt?: Date | string
@@ -55404,6 +55497,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    totpSecret?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -55435,6 +55529,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    totpSecret?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -55549,6 +55644,7 @@ export namespace Prisma {
     password: string
     phoneNumber?: string | null
     avatar?: string | null
+    totpSecret?: string | null
     status?: $Enums.UserStatus
     role?: $Enums.UserRole
     createdAt?: Date | string
@@ -55580,6 +55676,7 @@ export namespace Prisma {
     password: string
     phoneNumber?: string | null
     avatar?: string | null
+    totpSecret?: string | null
     status?: $Enums.UserStatus
     role?: $Enums.UserRole
     createdAt?: Date | string
@@ -55717,6 +55814,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    totpSecret?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -55748,6 +55846,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    totpSecret?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -55844,6 +55943,7 @@ export namespace Prisma {
     password: string
     phoneNumber?: string | null
     avatar?: string | null
+    totpSecret?: string | null
     status?: $Enums.UserStatus
     role?: $Enums.UserRole
     createdAt?: Date | string
@@ -55875,6 +55975,7 @@ export namespace Prisma {
     password: string
     phoneNumber?: string | null
     avatar?: string | null
+    totpSecret?: string | null
     status?: $Enums.UserStatus
     role?: $Enums.UserRole
     createdAt?: Date | string
@@ -55988,6 +56089,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    totpSecret?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -56019,6 +56121,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    totpSecret?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string

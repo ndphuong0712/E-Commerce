@@ -8,12 +8,19 @@ const envSchema = z.object({
   RESEND_API_KEY: z.string(),
   ACCESS_TOKEN_SECRET: z.string(),
   REFRESH_TOKEN_SECRET: z.string(),
+  SETUP_2FA_TOKEN_SECRET: z.string(),
+  LOGIN_2FA_TOKEN_SECRET: z.string(),
   ACCESS_TOKEN_EXPIRES_IN: z.string(),
   REFRESH_TOKEN_EXPIRES_IN: z.string(),
+  SETUP_2FA_TOKEN_EXPIRES_IN: z.string(),
+  LOGIN_2FA_TOKEN_EXPIRES_IN: z.string(),
   GOOGLE_CLIENT_ID: z.string(),
   GOOGLE_CLIENT_SECRET: z.string(),
   GOOGLE_REDIRECT_URI: z.string(),
-  FRONTEND_REDIRECT_URL: z.string()
+  FRONTEND_REDIRECT_URL: z.string(),
+  APP_NAME: z.string(),
+  TOTP_DIGITS: z.coerce.number().int().min(4).max(8),
+  TOTP_PERIOD: z.coerce.number().int().min(15).max(60)
 })
 
 export type EnvType = z.infer<typeof envSchema>

@@ -1,5 +1,5 @@
 -- CreateEnum
-CREATE TYPE "public"."VerificationCodeType" AS ENUM ('VERIFY_EMAIL', 'FORGOT_PASSWORD');
+CREATE TYPE "public"."VerificationCodeType" AS ENUM ('VERIFY_EMAIL', 'FORGOT_PASSWORD', 'LOGIN_2FA', 'DISABLE_2FA');
 
 -- CreateEnum
 CREATE TYPE "public"."UserStatus" AS ENUM ('ACTIVE', 'BANNED');
@@ -51,6 +51,7 @@ CREATE TABLE "public"."User" (
     "password" TEXT NOT NULL,
     "phoneNumber" TEXT,
     "avatar" TEXT,
+    "totpSecret" TEXT,
     "status" "public"."UserStatus" NOT NULL DEFAULT 'ACTIVE',
     "role" "public"."UserRole" NOT NULL DEFAULT 'USER',
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,

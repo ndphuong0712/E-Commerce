@@ -180,4 +180,12 @@ export class AuthRepository {
   findUserById(id: number) {
     return this.prismaService.user.findUnique({ where: { id } })
   }
+
+  async updateTotpSecret(userId: number, totpSecret: string | null) {
+    try {
+      return await this.prismaService.user.update({ where: { id: userId }, data: { totpSecret } })
+    } catch {
+      return null
+    }
+  }
 }

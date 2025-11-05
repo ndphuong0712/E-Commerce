@@ -29,6 +29,8 @@ model VerificationCode {
 enum VerificationCodeType {
   VERIFY_EMAIL
   FORGOT_PASSWORD
+  LOGIN_2FA
+  DISABLE_2FA
 }
 
 model Language {
@@ -48,6 +50,7 @@ model User {
   password String
   phoneNumber String?
   avatar String?
+  totpSecret String?
   status UserStatus @default(ACTIVE)
   role UserRole @default(USER)
   createdAt DateTime @default(now())

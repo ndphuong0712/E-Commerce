@@ -142,6 +142,7 @@ exports.Prisma.UserScalarFieldEnum = {
   password: 'password',
   phoneNumber: 'phoneNumber',
   avatar: 'avatar',
+  totpSecret: 'totpSecret',
   status: 'status',
   role: 'role',
   createdAt: 'createdAt',
@@ -423,7 +424,9 @@ exports.Prisma.NullsOrder = {
 };
 exports.VerificationCodeType = exports.$Enums.VerificationCodeType = {
   VERIFY_EMAIL: 'VERIFY_EMAIL',
-  FORGOT_PASSWORD: 'FORGOT_PASSWORD'
+  FORGOT_PASSWORD: 'FORGOT_PASSWORD',
+  LOGIN_2FA: 'LOGIN_2FA',
+  DISABLE_2FA: 'DISABLE_2FA'
 };
 
 exports.UserStatus = exports.$Enums.UserStatus = {
