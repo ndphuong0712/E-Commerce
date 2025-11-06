@@ -1,20 +1,13 @@
 import UserSchema from '@common/model/user.model'
 import VerificationCodeSchema from '@common/model/verification-code.model'
+import { exclusiveFields, matchFields } from '@common/utils/zod-helper'
 import { createZodDto } from 'nestjs-zod'
 import z from 'zod'
 
 const SendOtpBodySchema = VerificationCodeSchema.pick({ email: true, type: true })
 const RegisterBodySchema = UserSchema.pick({ email: true, password: true, name: true })
   .extend({ confirmPassword: z.string(), code: z.string() })
-  .superRefine((val, ctx) => {
-    if (val.password !== val.confirmPassword) {
-      ctx.addIssue({
-        path: ['confirmPassword'],
-        message: 'Passwords do not match',
-        code: 'custom'
-      })
-    }
-  })
+  .superRefine(matchFields('password', 'confirmPassword', 'Passwords do not match'))
 const LoginBodySchema = UserSchema.pick({ email: true, password: true })
 const RefreshTokenBodySchema = z.object({ refreshToken: z.string() })
 const ForgotPasswordBodySchema = UserSchema.pick({ email: true })
@@ -23,69 +16,13 @@ const ForgotPasswordBodySchema = UserSchema.pick({ email: true })
     newPassword: z.string().min(6),
     confirmNewPassword: z.string()
   })
-  .superRefine((val, ctx) => {
-    if (val.newPassword !== val.confirmNewPassword) {
-      ctx.addIssue({
-        path: ['confirmPassword'],
-        message: 'Passwords do not match',
-        code: 'custom'
-      })
-    }
-  })
+  .superRefine(matchFields('newPassword', 'confirmNewPassword', 'Passwords do not match'))
 const Verify2FABodySchema = z.object({ token: z.string(), totpCode: z.string() })
 const Login2FABodySchema = z
   .object({ token: z.string(), totpCode: z.string().optional(), code: z.string().optional() })
-  .superRefine(({ totpCode, code }, ctx) => {
-    if (totpCode && code) {
-      ctx.addIssue({
-        code: 'custom',
-        path: ['totpCode'],
-        message: "Only one verification code is required (either 'totpCode' or 'code')"
-      })
-      ctx.addIssue({
-        code: 'custom',
-        path: ['code'],
-        message: "Only one verification code is required (either 'totpCode' or 'code')"
-      })
-    } else if (!totpCode && !code) {
-      ctx.addIssue({
-        code: 'custom',
-        path: ['totpCode'],
-        message: "A verification code is required (either 'totpCode' or 'code')"
-      })
-      ctx.addIssue({
-        code: 'custom',
-        path: ['code'],
-        message: "A verification code is required (either 'totpCode' or 'code')"
-      })
-    }
-  })
+  .superRefine(exclusiveFields('totpCode', 'code'))
 const Disable2FABodySchema = Login2FABodySchema.pick({ totpCode: true, code: true }).superRefine(
-  ({ totpCode, code }, ctx) => {
-    if (totpCode && code) {
-      ctx.addIssue({
-        code: 'custom',
-        path: ['totpCode'],
-        message: "Only one verification code is required (either 'totpCode' or 'code')"
-      })
-      ctx.addIssue({
-        code: 'custom',
-        path: ['code'],
-        message: "Only one verification code is required (either 'totpCode' or 'code')"
-      })
-    } else if (!totpCode && !code) {
-      ctx.addIssue({
-        code: 'custom',
-        path: ['totpCode'],
-        message: "A verification code is required (either 'totpCode' or 'code')"
-      })
-      ctx.addIssue({
-        code: 'custom',
-        path: ['code'],
-        message: "A verification code is required (either 'totpCode' or 'code')"
-      })
-    }
-  }
+  exclusiveFields('totpCode', 'code')
 )
 
 export type SendOtpBodyType = z.infer<typeof SendOtpBodySchema>
@@ -105,8 +42,8 @@ export class SendOtpBodyDto extends createZodDto(SendOtpBodySchema) {}
 export class RegisterBodyDto extends createZodDto(RegisterBodySchema) {}
 export class LoginBodyDto extends createZodDto(LoginBodySchema) {}
 export class RefreshTokenBodyDto extends createZodDto(RefreshTokenBodySchema) {}
-export class LogoutBodyDto extends createZodDto(RefreshTokenBodySchema) {}
-export class LogoutAllBodyDto extends createZodDto(RefreshTokenBodySchema) {}
+export class LogoutBodyDto extends RefreshTokenBodyDto {}
+export class LogoutAllBodyDto extends RefreshTokenBodyDto {}
 export class ForgotPasswordBodyDto extends createZodDto(ForgotPasswordBodySchema) {}
 export class Verify2FABodyDto extends createZodDto(Verify2FABodySchema) {}
 export class Login2FABodyDto extends createZodDto(Login2FABodySchema) {}

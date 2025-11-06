@@ -15,8 +15,17 @@ export class AuthRepository {
     private readonly configService: ConfigService<EnvType>
   ) {}
 
-  findUserByEmail(email: string) {
-    return this.prismaService.user.findUnique({ where: { email } })
+  findUserByEmail(
+    email: string,
+    tx?: Omit<
+      PrismaClient<Prisma.PrismaClientOptions, never, DefaultArgs>,
+      '$connect' | '$disconnect' | '$on' | '$transaction' | '$extends'
+    >
+  ) {
+    if (!tx) {
+      tx = this.prismaService
+    }
+    return tx.user.findUnique({ where: { email } })
   }
 
   createVerificationCode(data: SendOtpBodyType & { code: string }) {
@@ -44,17 +53,35 @@ export class AuthRepository {
     })
   }
 
-  async deleteVerificationCode(id: number) {
+  async deleteVerificationCode(
+    id: number,
+    tx?: Omit<
+      PrismaClient<Prisma.PrismaClientOptions, never, DefaultArgs>,
+      '$connect' | '$disconnect' | '$on' | '$transaction' | '$extends'
+    >
+  ) {
     try {
-      return await this.prismaService.verificationCode.delete({ where: { id } })
-    } catch (err) {
+      if (!tx) {
+        tx = this.prismaService
+      }
+      return await tx.verificationCode.delete({ where: { id } })
+    } catch {
       return null
     }
   }
 
-  async createUser(data: Pick<RegisterBodyType, 'name' | 'email' | 'password'>) {
+  async createUser(
+    data: Pick<RegisterBodyType, 'name' | 'email' | 'password'>,
+    tx?: Omit<
+      PrismaClient<Prisma.PrismaClientOptions, never, DefaultArgs>,
+      '$connect' | '$disconnect' | '$on' | '$transaction' | '$extends'
+    >
+  ) {
     try {
-      return await this.prismaService.user.create({
+      if (!tx) {
+        tx = this.prismaService
+      }
+      return await tx.user.create({
         data: { email: data.email, password: data.password, name: data.name },
         omit: { password: true }
       })
@@ -66,11 +93,20 @@ export class AuthRepository {
     }
   }
 
-  createDeviceAndRefreshToken(data: {
-    device: Pick<Device, 'userId' | 'userAgent' | 'ip'>
-    refreshToken: Pick<RefreshToken, 'token' | 'expiresAt'>
-  }) {
-    return this.prismaService.device.create({
+  createDeviceAndRefreshToken(
+    data: {
+      device: Pick<Device, 'userId' | 'userAgent' | 'ip'>
+      refreshToken: Pick<RefreshToken, 'token' | 'expiresAt'>
+    },
+    tx?: Omit<
+      PrismaClient<Prisma.PrismaClientOptions, never, DefaultArgs>,
+      '$connect' | '$disconnect' | '$on' | '$transaction' | '$extends'
+    >
+  ) {
+    if (!tx) {
+      tx = this.prismaService
+    }
+    return tx.device.create({
       data: {
         userId: data.device.userId,
         userAgent: data.device.userAgent,
@@ -169,9 +205,19 @@ export class AuthRepository {
     return this.prismaService.refreshToken.deleteMany({ where: { deviceId: { in: deviceIds } } })
   }
 
-  async updatePassword(email: string, password: string) {
+  async updatePassword(
+    email: string,
+    password: string,
+    tx?: Omit<
+      PrismaClient<Prisma.PrismaClientOptions, never, DefaultArgs>,
+      '$connect' | '$disconnect' | '$on' | '$transaction' | '$extends'
+    >
+  ) {
     try {
-      return await this.prismaService.user.update({ where: { email }, data: { password } })
+      if (!tx) {
+        tx = this.prismaService
+      }
+      return await tx.user.update({ where: { email }, data: { password } })
     } catch {
       return null
     }
@@ -181,8 +227,18 @@ export class AuthRepository {
     return this.prismaService.user.findUnique({ where: { id } })
   }
 
-  async updateTotpSecret(userId: number, totpSecret: string | null) {
+  async updateTotpSecret(
+    userId: number,
+    totpSecret: string | null,
+    tx?: Omit<
+      PrismaClient<Prisma.PrismaClientOptions, never, DefaultArgs>,
+      '$connect' | '$disconnect' | '$on' | '$transaction' | '$extends'
+    >
+  ) {
     try {
+      if (!tx) {
+        tx = this.prismaService
+      }
       return await this.prismaService.user.update({ where: { id: userId }, data: { totpSecret } })
     } catch {
       return null

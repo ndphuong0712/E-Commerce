@@ -21,13 +21,14 @@ import {
 } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
 import { TwoFactorAuthenticationService } from '@shared/service/2fa.service'
+import { DatabaseService } from '@shared/service/database.service'
 import { EmailService } from '@shared/service/email.service'
 import { PasswordService } from '@shared/service/password.service'
 import { PrismaService } from '@shared/service/prisma.service'
 import { TokenService } from '@shared/service/token.service'
 import { OAuth2Client } from 'google-auth-library'
 import { google } from 'googleapis'
-import { User } from 'prisma/generated/prisma'
+import { User, VerificationCode } from 'prisma/generated/prisma'
 
 @Injectable()
 export class AuthService {
@@ -40,7 +41,8 @@ export class AuthService {
     private readonly tokenService: TokenService,
     private readonly prismaService: PrismaService,
     private readonly configService: ConfigService<EnvType>,
-    private readonly twoFactorAuthenticationService: TwoFactorAuthenticationService
+    private readonly twoFactorAuthenticationService: TwoFactorAuthenticationService,
+    private readonly databaseService: DatabaseService
   ) {
     this.oauth2Client = new google.auth.OAuth2(
       configService.get('GOOGLE_CLIENT_ID'),
@@ -65,28 +67,28 @@ export class AuthService {
   }
 
   async register(body: RegisterBodyType) {
-    const verificationCode = await this.authRepository.findVerificationCode({
+    const verificationCode = await this.validateVerificationCodeOrThrow({
       email: body.email,
       type: 'VERIFY_EMAIL',
       code: body.code
     })
-    if (!verificationCode) {
-      throw new UnprocessableEntityException({ error: { code: 'Invalid code' } })
-    }
-    if (verificationCode.expiresAt < new Date()) {
-      throw new UnprocessableEntityException({ error: { code: 'Code has expired' } })
-    }
     const hash = this.passwordService.hash(body.password)
     body.password = hash
 
-    const [user] = await Promise.all([
-      this.authRepository.createUser(body),
-      this.authRepository.deleteVerificationCode(verificationCode.id)
-    ])
-    if (user === null) {
-      throw new UnprocessableEntityException({ error: { email: 'Email already exists' } })
-    }
-    return user
+    const data = await this.prismaService.$transaction(async (tx) => {
+      const [user, deletedverificationCode] = await Promise.all([
+        this.authRepository.createUser(body, tx),
+        this.authRepository.deleteVerificationCode(verificationCode.id)
+      ])
+      if (!user) {
+        throw new UnprocessableEntityException({ error: { email: 'Email already exists' } })
+      }
+      if (!deletedverificationCode) {
+        throw new UnprocessableEntityException({ error: { code: 'Invalid code' } })
+      }
+      return user
+    })
+    return data
   }
 
   async login(body: LoginBodyType & { userAgent: string; ip: string }) {
@@ -121,26 +123,24 @@ export class AuthService {
     if (refreshTokenDb === null) {
       throw new UnauthorizedException({ error: 'Invalid refresh token' })
     }
-    const user = await this.authRepository.findUserById(userId)
-    if (user === null) {
-      throw new UnauthorizedException({ error: 'User not found' })
-    }
-    if (user.status === 'BANNED') {
-      throw new ForbiddenException({ error: 'User has been banned' })
-    }
+    const user = await this.databaseService.validateActiveUserOrThrow(userId)
     const [accessToken, refreshToken] = await Promise.all([
       this.tokenService.generateAccessToken({ role: user.role, userId }),
       this.tokenService.generateRefreshToken({ userId })
     ])
     const refreshTokenPayload = this.tokenService.decodeRefreshToken(refreshToken)
     await this.prismaService.$transaction(async (tx) => {
-      await Promise.all([
+      const [updatedDevice, updatedRefreshToken] = await Promise.all([
         this.authRepository.updateDevice(refreshTokenDb.deviceId, { ip: body.ip, userAgent: body.userAgent }, tx),
-        this.authRepository.updateRefreshToken(refreshTokenDb.id, {
-          token: refreshToken,
-          expiresAt: new Date(refreshTokenPayload.exp * 1000)
-        })
+        this.authRepository.updateRefreshToken(
+          refreshTokenDb.id,
+          { token: refreshToken, expiresAt: new Date(refreshTokenPayload.exp * 1000) },
+          tx
+        )
       ])
+      if (!updatedDevice || !updatedRefreshToken) {
+        throw new UnauthorizedException({ error: 'Invalid refresh token' })
+      }
     })
     return { accessToken, refreshToken }
   }
@@ -149,10 +149,13 @@ export class AuthService {
     await this.tokenService.verifyRefreshToken(refreshToken)
     await this.prismaService.$transaction(async (tx) => {
       const refreshTokenDb = await this.authRepository.deleteRefreshToken(refreshToken, tx)
-      if (refreshTokenDb === null) {
+      if (!refreshTokenDb) {
         throw new UnauthorizedException({ error: 'Invalid refresh token' })
       }
-      await this.authRepository.updateDevice(refreshTokenDb.deviceId, { isActive: false }, tx)
+      const device = await this.authRepository.updateDevice(refreshTokenDb.deviceId, { isActive: false }, tx)
+      if (!device) {
+        throw new UnauthorizedException({ error: 'Invalid refresh token' })
+      }
     })
     return { message: 'Logout successfully' }
   }
@@ -174,18 +177,24 @@ export class AuthService {
   }
 
   async forgotPassword(body: ForgotPasswordBodyType) {
-    const verificationCode = await this.authRepository.findVerificationCode({ ...body, type: 'FORGOT_PASSWORD' })
-    if (!verificationCode) {
-      throw new UnprocessableEntityException({ error: { code: 'Invalid code' } })
-    }
-    if (verificationCode.expiresAt < new Date()) {
-      throw new UnprocessableEntityException({ error: { code: 'Code has expired' } })
-    }
+    const verificationCode = await this.validateVerificationCodeOrThrow({
+      email: body.email,
+      type: 'FORGOT_PASSWORD',
+      code: body.code
+    })
     const hash = this.passwordService.hash(body.newPassword)
-    await Promise.all([
-      this.authRepository.updatePassword(body.email, hash),
-      this.authRepository.deleteVerificationCode(verificationCode.id)
-    ])
+    await this.prismaService.$transaction(async (tx) => {
+      const [user, deletedVerificationCode] = await Promise.all([
+        this.authRepository.updatePassword(body.email, hash, tx),
+        this.authRepository.deleteVerificationCode(verificationCode.id, tx)
+      ])
+      if (!user) {
+        throw new UnprocessableEntityException({ error: { email: 'Email not found' } })
+      }
+      if (!deletedVerificationCode) {
+        throw new UnprocessableEntityException({ error: { code: 'Invalid code' } })
+      }
+    })
     return { message: 'Update password successfully' }
   }
 
@@ -204,40 +213,39 @@ export class AuthService {
     this.oauth2Client.setCredentials(tokens)
     const oauth2 = google.oauth2({ version: 'v2', auth: this.oauth2Client })
     const { data } = await oauth2.userinfo.get()
-    let user: User | null | Omit<User, 'password'> = await this.authRepository.findUserByEmail(data.email!)
-    if (user === null) {
-      user = await this.authRepository.createUser({ name: data.name!, email: data.email!, password: '' })
-      if (user === null) {
-        user = await this.authRepository.findUserByEmail(data.email!)
+    const { accessToken, refreshToken } = await this.prismaService.$transaction(async (tx) => {
+      let user: User | null | Omit<User, 'password'> = await this.authRepository.findUserByEmail(data.email!, tx)
+      if (!user) {
+        user = await this.authRepository.createUser({ name: data.name!, email: data.email!, password: '' }, tx)
+        if (!user) {
+          user = await this.authRepository.findUserByEmail(data.email!, tx)
+        }
       }
-    }
-    if (user === null) {
-      throw new UnauthorizedException({ error: 'Google login was canceled or is invalid. Please try again' })
-    }
-    if (user.status === 'BANNED') {
-      throw new ForbiddenException({ error: 'User has been banned' })
-    }
-
-    const [accessToken, refreshToken] = await Promise.all([
-      this.tokenService.generateAccessToken({ role: user.role, userId: user.id }),
-      this.tokenService.generateRefreshToken({ userId: user.id })
-    ])
-    const refreshTokenPayload = this.tokenService.decodeRefreshToken(refreshToken)
-    await this.authRepository.createDeviceAndRefreshToken({
-      device: { userAgent, ip, userId: user.id },
-      refreshToken: { token: refreshToken, expiresAt: new Date(refreshTokenPayload.exp * 1000) }
+      if (!user) {
+        throw new UnauthorizedException({ error: 'Google login was canceled or is invalid. Please try again' })
+      }
+      if (user.status === 'BANNED') {
+        throw new ForbiddenException({ error: 'User has been banned' })
+      }
+      const [accessToken, refreshToken] = await Promise.all([
+        this.tokenService.generateAccessToken({ role: user.role, userId: user.id }),
+        this.tokenService.generateRefreshToken({ userId: user.id })
+      ])
+      const refreshTokenPayload = this.tokenService.decodeRefreshToken(refreshToken)
+      await this.authRepository.createDeviceAndRefreshToken(
+        {
+          device: { userAgent, ip, userId: user.id },
+          refreshToken: { token: refreshToken, expiresAt: new Date(refreshTokenPayload.exp * 1000) }
+        },
+        tx
+      )
+      return { accessToken, refreshToken }
     })
     return `${this.configService.get('FRONTEND_REDIRECT_URL')}?accessToken=${accessToken}&refreshToken=${refreshToken}`
   }
 
   async enable2FA(userId: number) {
-    const user = await this.authRepository.findUserById(userId)
-    if (user === null) {
-      throw new UnauthorizedException({ error: 'User not found' })
-    }
-    if (user.status === 'BANNED') {
-      throw new ForbiddenException({ error: 'User has been banned' })
-    }
+    const user = await this.databaseService.validateActiveUserOrThrow(userId)
     if (user.totpSecret) {
       throw new BadRequestException({ error: '2FA is already enabled' })
     }
@@ -251,111 +259,108 @@ export class AuthService {
     if (payload.userId !== body.userId) {
       throw new ForbiddenException({ error: 'UserId mismatch between tokens' })
     }
-    const user = await this.authRepository.findUserById(body.userId)
-    if (user === null) {
-      throw new UnauthorizedException({ error: 'User not found' })
-    }
-    if (user.status === 'BANNED') {
-      throw new ForbiddenException({ error: 'User has been banned' })
-    }
+    const user = await this.databaseService.validateActiveUserOrThrow(body.userId)
     if (user.totpSecret) {
       throw new BadRequestException({ error: '2FA is already enabled' })
     }
-    console.log('>>>>>>>>>', payload.totpSecret)
-    const isValid = this.twoFactorAuthenticationService.verifyTotp({
-      email: user.email,
-      totpSecret: payload.totpSecret,
-      totpCode: body.totpCode
-    })
-    if (!isValid) {
-      throw new UnprocessableEntityException({ error: { totpCode: 'Invalid totpCode' } })
-    }
+    this.validateTotpCodeOrThrow({ email: user.email, totpSecret: payload.totpSecret, totpCode: body.totpCode })
     await this.authRepository.updateTotpSecret(user.id, payload.totpSecret)
     return { message: '2FA has been enabled successfully' }
   }
 
   async login2FA(body: Login2FABodyType & { userAgent: string; ip: string }) {
     const payload = await this.tokenService.verifyLogin2FAToken(body.token)
-    const user = await this.authRepository.findUserById(payload.userId)
-    if (user === null) {
-      throw new UnauthorizedException({ error: 'User not found' })
-    }
-    if (user.status === 'BANNED') {
-      throw new ForbiddenException({ error: 'User has been banned' })
-    }
+    const user = await this.databaseService.validateActiveUserOrThrow(payload.userId)
+    let verificationCode: VerificationCode
     if (!user.totpSecret) {
       throw new BadRequestException({ error: '2FA is not enabled' })
     }
     if (body.totpCode) {
-      const isValid = this.twoFactorAuthenticationService.verifyTotp({
-        email: user.email,
-        totpSecret: user.totpSecret,
-        totpCode: body.totpCode
-      })
-      if (!isValid) {
-        throw new UnprocessableEntityException({ error: { totpCode: 'Invalid totpCode' } })
-      }
+      this.validateTotpCodeOrThrow({ email: user.email, totpSecret: user.totpSecret, totpCode: body.totpCode })
     } else if (body.code) {
-      const verificationCode = await this.authRepository.findVerificationCode({
+      verificationCode = await this.validateVerificationCodeOrThrow({
         email: user.email,
-        code: body.code,
-        type: 'LOGIN_2FA'
+        type: 'LOGIN_2FA',
+        code: body.code
       })
-      if (!verificationCode) {
-        throw new UnprocessableEntityException({ error: { code: 'Invalid code' } })
-      }
-      if (verificationCode.expiresAt < new Date()) {
-        throw new UnprocessableEntityException({ error: { code: 'Code has expired' } })
-      }
-      await this.authRepository.deleteVerificationCode(verificationCode.id)
     }
     const [accessToken, refreshToken] = await Promise.all([
       this.tokenService.generateAccessToken({ userId: user.id, role: user.role }),
       this.tokenService.generateRefreshToken({ userId: user.id })
     ])
     const refreshTokenPayload = this.tokenService.decodeRefreshToken(refreshToken)
-    await this.authRepository.createDeviceAndRefreshToken({
-      device: { ip: body.ip, userAgent: body.userAgent, userId: user.id },
-      refreshToken: { token: refreshToken, expiresAt: new Date(refreshTokenPayload.exp * 1000) }
+    await this.prismaService.$transaction(async (tx) => {
+      if (body.code) {
+        const deletedVerificationCode = await this.authRepository.deleteVerificationCode(verificationCode.id, tx)
+        if (!deletedVerificationCode) {
+          throw new UnprocessableEntityException({ error: { code: 'Invalid code' } })
+        }
+      }
+      await this.authRepository.createDeviceAndRefreshToken({
+        device: { ip: body.ip, userAgent: body.userAgent, userId: user.id },
+        refreshToken: { token: refreshToken, expiresAt: new Date(refreshTokenPayload.exp * 1000) }
+      })
     })
     return { accessToken, refreshToken }
   }
 
   async disable2FA(body: Disable2FABodyType & { userId: number }) {
-    const user = await this.authRepository.findUserById(body.userId)
-    if (user === null) {
-      throw new UnauthorizedException({ error: 'User not found' })
-    }
-    if (user.status === 'BANNED') {
-      throw new ForbiddenException({ error: 'User has been banned' })
-    }
+    const user = await this.databaseService.validateActiveUserOrThrow(body.userId)
+    let verificationCode: VerificationCode
     if (!user.totpSecret) {
       throw new BadRequestException({ error: '2FA is not enabled' })
     }
     if (body.totpCode) {
-      const isValid = this.twoFactorAuthenticationService.verifyTotp({
-        email: user.email,
-        totpSecret: user.totpSecret,
-        totpCode: body.totpCode
-      })
-      if (!isValid) {
-        throw new UnprocessableEntityException({ error: { totpCode: 'Invalid totpCode' } })
-      }
+      this.validateTotpCodeOrThrow({ email: user.email, totpSecret: user.totpSecret, totpCode: body.totpCode })
     } else if (body.code) {
-      const verificationCode = await this.authRepository.findVerificationCode({
+      verificationCode = await this.validateVerificationCodeOrThrow({
         email: user.email,
         type: 'DISABLE_2FA',
         code: body.code
       })
-      if (!verificationCode) {
-        throw new UnprocessableEntityException({ error: { code: 'Invalid code' } })
-      }
-      if (verificationCode.expiresAt < new Date()) {
-        throw new UnprocessableEntityException({ error: { code: 'Code has expired' } })
-      }
-      await this.authRepository.deleteVerificationCode(verificationCode.id)
     }
-    await this.authRepository.updateTotpSecret(user.id, null)
+    await this.prismaService.$transaction(async (tx) => {
+      if (body.code) {
+        const deletedVerificationCode = await this.authRepository.deleteVerificationCode(verificationCode.id, tx)
+        if (!deletedVerificationCode) {
+          throw new UnprocessableEntityException({ error: { code: 'Invalid code' } })
+        }
+      }
+      const updatedUser = await this.authRepository.updateTotpSecret(user.id, null, tx)
+      if (!updatedUser) {
+        throw new UnauthorizedException({ error: 'User not found' })
+      }
+    })
     return { message: '2FA disabled successfully' }
+  }
+
+  private async validateVerificationCodeOrThrow({
+    email,
+    type,
+    code
+  }: Pick<VerificationCode, 'email' | 'type' | 'code'>) {
+    const verificationCode = await this.authRepository.findVerificationCode({ email, type, code })
+    if (!verificationCode) {
+      throw new UnprocessableEntityException({ error: { code: 'Invalid code' } })
+    }
+    if (verificationCode.expiresAt < new Date()) {
+      throw new UnprocessableEntityException({ error: { code: 'Code has expired' } })
+    }
+    return verificationCode
+  }
+
+  private validateTotpCodeOrThrow({
+    email,
+    totpSecret,
+    totpCode
+  }: {
+    email: string
+    totpSecret: string
+    totpCode: string
+  }) {
+    const isValid = this.twoFactorAuthenticationService.verifyTotp({ email, totpSecret, totpCode })
+    if (!isValid) {
+      throw new UnprocessableEntityException({ error: { totpCode: 'Invalid totpCode' } })
+    }
   }
 }
