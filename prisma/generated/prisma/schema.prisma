@@ -28,12 +28,16 @@ model VerificationCode {
 enum VerificationCodeType {
   VERIFY_EMAIL
   FORGOT_PASSWORD
+  LOGIN_2FA
+  DISABLE_2FA
 }
 
 model Language {
-  id   Int    @id @default(autoincrement())
-  name String
-  code String @unique
+  id        String    @id
+  name      String
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
 
   shopTranslations    ShopTranslation[]
   brandTranslations   BrandTranslation[]
@@ -145,7 +149,7 @@ enum ShopStatus {
 model ShopTranslation {
   id          Int       @id @default(autoincrement())
   shopId      Int
-  languageId  Int
+  languageId  String
   description String
   createdById Int
   updatedById Int
@@ -217,7 +221,7 @@ model Brand {
 model BrandTranslation {
   id          Int       @id @default(autoincrement())
   brandId     Int
-  languageId  Int
+  languageId  String
   description String
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
@@ -245,7 +249,7 @@ model Category {
 model CategoryTranslation {
   id         Int       @id @default(autoincrement())
   categoryId Int
-  languageId Int
+  languageId String
   name       String
   createdAt  DateTime  @default(now())
   updatedAt  DateTime  @updatedAt

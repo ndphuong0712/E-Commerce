@@ -5431,64 +5431,58 @@ export namespace Prisma {
 
   export type AggregateLanguage = {
     _count: LanguageCountAggregateOutputType | null
-    _avg: LanguageAvgAggregateOutputType | null
-    _sum: LanguageSumAggregateOutputType | null
     _min: LanguageMinAggregateOutputType | null
     _max: LanguageMaxAggregateOutputType | null
   }
 
-  export type LanguageAvgAggregateOutputType = {
-    id: number | null
-  }
-
-  export type LanguageSumAggregateOutputType = {
-    id: number | null
-  }
-
   export type LanguageMinAggregateOutputType = {
-    id: number | null
+    id: string | null
     name: string | null
-    code: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+    deletedAt: Date | null
   }
 
   export type LanguageMaxAggregateOutputType = {
-    id: number | null
+    id: string | null
     name: string | null
-    code: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+    deletedAt: Date | null
   }
 
   export type LanguageCountAggregateOutputType = {
     id: number
     name: number
-    code: number
+    createdAt: number
+    updatedAt: number
+    deletedAt: number
     _all: number
   }
 
 
-  export type LanguageAvgAggregateInputType = {
-    id?: true
-  }
-
-  export type LanguageSumAggregateInputType = {
-    id?: true
-  }
-
   export type LanguageMinAggregateInputType = {
     id?: true
     name?: true
-    code?: true
+    createdAt?: true
+    updatedAt?: true
+    deletedAt?: true
   }
 
   export type LanguageMaxAggregateInputType = {
     id?: true
     name?: true
-    code?: true
+    createdAt?: true
+    updatedAt?: true
+    deletedAt?: true
   }
 
   export type LanguageCountAggregateInputType = {
     id?: true
     name?: true
-    code?: true
+    createdAt?: true
+    updatedAt?: true
+    deletedAt?: true
     _all?: true
   }
 
@@ -5530,18 +5524,6 @@ export namespace Prisma {
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
-     * Select which fields to average
-    **/
-    _avg?: LanguageAvgAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to sum
-    **/
-    _sum?: LanguageSumAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
      * Select which fields to find the minimum value
     **/
     _min?: LanguageMinAggregateInputType
@@ -5572,19 +5554,17 @@ export namespace Prisma {
     take?: number
     skip?: number
     _count?: LanguageCountAggregateInputType | true
-    _avg?: LanguageAvgAggregateInputType
-    _sum?: LanguageSumAggregateInputType
     _min?: LanguageMinAggregateInputType
     _max?: LanguageMaxAggregateInputType
   }
 
   export type LanguageGroupByOutputType = {
-    id: number
+    id: string
     name: string
-    code: string
+    createdAt: Date
+    updatedAt: Date
+    deletedAt: Date | null
     _count: LanguageCountAggregateOutputType | null
-    _avg: LanguageAvgAggregateOutputType | null
-    _sum: LanguageSumAggregateOutputType | null
     _min: LanguageMinAggregateOutputType | null
     _max: LanguageMaxAggregateOutputType | null
   }
@@ -5606,7 +5586,9 @@ export namespace Prisma {
   export type LanguageSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     name?: boolean
-    code?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    deletedAt?: boolean
     shopTranslations?: boolean | Language$shopTranslationsArgs<ExtArgs>
     brandTranslations?: boolean | Language$brandTranslationsArgs<ExtArgs>
     categoryTranlations?: boolean | Language$categoryTranlationsArgs<ExtArgs>
@@ -5616,22 +5598,28 @@ export namespace Prisma {
   export type LanguageSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     name?: boolean
-    code?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    deletedAt?: boolean
   }, ExtArgs["result"]["language"]>
 
   export type LanguageSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     name?: boolean
-    code?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    deletedAt?: boolean
   }, ExtArgs["result"]["language"]>
 
   export type LanguageSelectScalar = {
     id?: boolean
     name?: boolean
-    code?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    deletedAt?: boolean
   }
 
-  export type LanguageOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "code", ExtArgs["result"]["language"]>
+  export type LanguageOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["language"]>
   export type LanguageInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     shopTranslations?: boolean | Language$shopTranslationsArgs<ExtArgs>
     brandTranslations?: boolean | Language$brandTranslationsArgs<ExtArgs>
@@ -5649,9 +5637,11 @@ export namespace Prisma {
       categoryTranlations: Prisma.$CategoryTranslationPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
-      id: number
+      id: string
       name: string
-      code: string
+      createdAt: Date
+      updatedAt: Date
+      deletedAt: Date | null
     }, ExtArgs["result"]["language"]>
     composites: {}
   }
@@ -6078,9 +6068,11 @@ export namespace Prisma {
    * Fields of the Language model
    */
   interface LanguageFieldRefs {
-    readonly id: FieldRef<"Language", 'Int'>
+    readonly id: FieldRef<"Language", 'String'>
     readonly name: FieldRef<"Language", 'String'>
-    readonly code: FieldRef<"Language", 'String'>
+    readonly createdAt: FieldRef<"Language", 'DateTime'>
+    readonly updatedAt: FieldRef<"Language", 'DateTime'>
+    readonly deletedAt: FieldRef<"Language", 'DateTime'>
   }
     
 
@@ -12857,7 +12849,6 @@ export namespace Prisma {
   export type ShopTranslationAvgAggregateOutputType = {
     id: number | null
     shopId: number | null
-    languageId: number | null
     createdById: number | null
     updatedById: number | null
   }
@@ -12865,7 +12856,6 @@ export namespace Prisma {
   export type ShopTranslationSumAggregateOutputType = {
     id: number | null
     shopId: number | null
-    languageId: number | null
     createdById: number | null
     updatedById: number | null
   }
@@ -12873,7 +12863,7 @@ export namespace Prisma {
   export type ShopTranslationMinAggregateOutputType = {
     id: number | null
     shopId: number | null
-    languageId: number | null
+    languageId: string | null
     description: string | null
     createdById: number | null
     updatedById: number | null
@@ -12885,7 +12875,7 @@ export namespace Prisma {
   export type ShopTranslationMaxAggregateOutputType = {
     id: number | null
     shopId: number | null
-    languageId: number | null
+    languageId: string | null
     description: string | null
     createdById: number | null
     updatedById: number | null
@@ -12911,7 +12901,6 @@ export namespace Prisma {
   export type ShopTranslationAvgAggregateInputType = {
     id?: true
     shopId?: true
-    languageId?: true
     createdById?: true
     updatedById?: true
   }
@@ -12919,7 +12908,6 @@ export namespace Prisma {
   export type ShopTranslationSumAggregateInputType = {
     id?: true
     shopId?: true
-    languageId?: true
     createdById?: true
     updatedById?: true
   }
@@ -13050,7 +13038,7 @@ export namespace Prisma {
   export type ShopTranslationGroupByOutputType = {
     id: number
     shopId: number
-    languageId: number
+    languageId: string
     description: string
     createdById: number
     updatedById: number
@@ -13169,7 +13157,7 @@ export namespace Prisma {
     scalars: $Extensions.GetPayloadResult<{
       id: number
       shopId: number
-      languageId: number
+      languageId: string
       description: string
       createdById: number
       updatedById: number
@@ -13605,7 +13593,7 @@ export namespace Prisma {
   interface ShopTranslationFieldRefs {
     readonly id: FieldRef<"ShopTranslation", 'Int'>
     readonly shopId: FieldRef<"ShopTranslation", 'Int'>
-    readonly languageId: FieldRef<"ShopTranslation", 'Int'>
+    readonly languageId: FieldRef<"ShopTranslation", 'String'>
     readonly description: FieldRef<"ShopTranslation", 'String'>
     readonly createdById: FieldRef<"ShopTranslation", 'Int'>
     readonly updatedById: FieldRef<"ShopTranslation", 'Int'>
@@ -18548,19 +18536,17 @@ export namespace Prisma {
   export type BrandTranslationAvgAggregateOutputType = {
     id: number | null
     brandId: number | null
-    languageId: number | null
   }
 
   export type BrandTranslationSumAggregateOutputType = {
     id: number | null
     brandId: number | null
-    languageId: number | null
   }
 
   export type BrandTranslationMinAggregateOutputType = {
     id: number | null
     brandId: number | null
-    languageId: number | null
+    languageId: string | null
     description: string | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -18570,7 +18556,7 @@ export namespace Prisma {
   export type BrandTranslationMaxAggregateOutputType = {
     id: number | null
     brandId: number | null
-    languageId: number | null
+    languageId: string | null
     description: string | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -18592,13 +18578,11 @@ export namespace Prisma {
   export type BrandTranslationAvgAggregateInputType = {
     id?: true
     brandId?: true
-    languageId?: true
   }
 
   export type BrandTranslationSumAggregateInputType = {
     id?: true
     brandId?: true
-    languageId?: true
   }
 
   export type BrandTranslationMinAggregateInputType = {
@@ -18721,7 +18705,7 @@ export namespace Prisma {
   export type BrandTranslationGroupByOutputType = {
     id: number
     brandId: number
-    languageId: number
+    languageId: string
     description: string
     createdAt: Date
     updatedAt: Date
@@ -18816,7 +18800,7 @@ export namespace Prisma {
     scalars: $Extensions.GetPayloadResult<{
       id: number
       brandId: number
-      languageId: number
+      languageId: string
       description: string
       createdAt: Date
       updatedAt: Date
@@ -19248,7 +19232,7 @@ export namespace Prisma {
   interface BrandTranslationFieldRefs {
     readonly id: FieldRef<"BrandTranslation", 'Int'>
     readonly brandId: FieldRef<"BrandTranslation", 'Int'>
-    readonly languageId: FieldRef<"BrandTranslation", 'Int'>
+    readonly languageId: FieldRef<"BrandTranslation", 'String'>
     readonly description: FieldRef<"BrandTranslation", 'String'>
     readonly createdAt: FieldRef<"BrandTranslation", 'DateTime'>
     readonly updatedAt: FieldRef<"BrandTranslation", 'DateTime'>
@@ -20883,19 +20867,17 @@ export namespace Prisma {
   export type CategoryTranslationAvgAggregateOutputType = {
     id: number | null
     categoryId: number | null
-    languageId: number | null
   }
 
   export type CategoryTranslationSumAggregateOutputType = {
     id: number | null
     categoryId: number | null
-    languageId: number | null
   }
 
   export type CategoryTranslationMinAggregateOutputType = {
     id: number | null
     categoryId: number | null
-    languageId: number | null
+    languageId: string | null
     name: string | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -20905,7 +20887,7 @@ export namespace Prisma {
   export type CategoryTranslationMaxAggregateOutputType = {
     id: number | null
     categoryId: number | null
-    languageId: number | null
+    languageId: string | null
     name: string | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -20927,13 +20909,11 @@ export namespace Prisma {
   export type CategoryTranslationAvgAggregateInputType = {
     id?: true
     categoryId?: true
-    languageId?: true
   }
 
   export type CategoryTranslationSumAggregateInputType = {
     id?: true
     categoryId?: true
-    languageId?: true
   }
 
   export type CategoryTranslationMinAggregateInputType = {
@@ -21056,7 +21036,7 @@ export namespace Prisma {
   export type CategoryTranslationGroupByOutputType = {
     id: number
     categoryId: number
-    languageId: number
+    languageId: string
     name: string
     createdAt: Date
     updatedAt: Date
@@ -21151,7 +21131,7 @@ export namespace Prisma {
     scalars: $Extensions.GetPayloadResult<{
       id: number
       categoryId: number
-      languageId: number
+      languageId: string
       name: string
       createdAt: Date
       updatedAt: Date
@@ -21583,7 +21563,7 @@ export namespace Prisma {
   interface CategoryTranslationFieldRefs {
     readonly id: FieldRef<"CategoryTranslation", 'Int'>
     readonly categoryId: FieldRef<"CategoryTranslation", 'Int'>
-    readonly languageId: FieldRef<"CategoryTranslation", 'Int'>
+    readonly languageId: FieldRef<"CategoryTranslation", 'String'>
     readonly name: FieldRef<"CategoryTranslation", 'String'>
     readonly createdAt: FieldRef<"CategoryTranslation", 'DateTime'>
     readonly updatedAt: FieldRef<"CategoryTranslation", 'DateTime'>
@@ -39604,7 +39584,9 @@ export namespace Prisma {
   export const LanguageScalarFieldEnum: {
     id: 'id',
     name: 'name',
-    code: 'code'
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt',
+    deletedAt: 'deletedAt'
   };
 
   export type LanguageScalarFieldEnum = (typeof LanguageScalarFieldEnum)[keyof typeof LanguageScalarFieldEnum]
@@ -40238,9 +40220,11 @@ export namespace Prisma {
     AND?: LanguageWhereInput | LanguageWhereInput[]
     OR?: LanguageWhereInput[]
     NOT?: LanguageWhereInput | LanguageWhereInput[]
-    id?: IntFilter<"Language"> | number
+    id?: StringFilter<"Language"> | string
     name?: StringFilter<"Language"> | string
-    code?: StringFilter<"Language"> | string
+    createdAt?: DateTimeFilter<"Language"> | Date | string
+    updatedAt?: DateTimeFilter<"Language"> | Date | string
+    deletedAt?: DateTimeNullableFilter<"Language"> | Date | string | null
     shopTranslations?: ShopTranslationListRelationFilter
     brandTranslations?: BrandTranslationListRelationFilter
     categoryTranlations?: CategoryTranslationListRelationFilter
@@ -40249,42 +40233,48 @@ export namespace Prisma {
   export type LanguageOrderByWithRelationInput = {
     id?: SortOrder
     name?: SortOrder
-    code?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    deletedAt?: SortOrderInput | SortOrder
     shopTranslations?: ShopTranslationOrderByRelationAggregateInput
     brandTranslations?: BrandTranslationOrderByRelationAggregateInput
     categoryTranlations?: CategoryTranslationOrderByRelationAggregateInput
   }
 
   export type LanguageWhereUniqueInput = Prisma.AtLeast<{
-    id?: number
-    code?: string
+    id?: string
     AND?: LanguageWhereInput | LanguageWhereInput[]
     OR?: LanguageWhereInput[]
     NOT?: LanguageWhereInput | LanguageWhereInput[]
     name?: StringFilter<"Language"> | string
+    createdAt?: DateTimeFilter<"Language"> | Date | string
+    updatedAt?: DateTimeFilter<"Language"> | Date | string
+    deletedAt?: DateTimeNullableFilter<"Language"> | Date | string | null
     shopTranslations?: ShopTranslationListRelationFilter
     brandTranslations?: BrandTranslationListRelationFilter
     categoryTranlations?: CategoryTranslationListRelationFilter
-  }, "id" | "code">
+  }, "id">
 
   export type LanguageOrderByWithAggregationInput = {
     id?: SortOrder
     name?: SortOrder
-    code?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    deletedAt?: SortOrderInput | SortOrder
     _count?: LanguageCountOrderByAggregateInput
-    _avg?: LanguageAvgOrderByAggregateInput
     _max?: LanguageMaxOrderByAggregateInput
     _min?: LanguageMinOrderByAggregateInput
-    _sum?: LanguageSumOrderByAggregateInput
   }
 
   export type LanguageScalarWhereWithAggregatesInput = {
     AND?: LanguageScalarWhereWithAggregatesInput | LanguageScalarWhereWithAggregatesInput[]
     OR?: LanguageScalarWhereWithAggregatesInput[]
     NOT?: LanguageScalarWhereWithAggregatesInput | LanguageScalarWhereWithAggregatesInput[]
-    id?: IntWithAggregatesFilter<"Language"> | number
+    id?: StringWithAggregatesFilter<"Language"> | string
     name?: StringWithAggregatesFilter<"Language"> | string
-    code?: StringWithAggregatesFilter<"Language"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"Language"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Language"> | Date | string
+    deletedAt?: DateTimeNullableWithAggregatesFilter<"Language"> | Date | string | null
   }
 
   export type UserWhereInput = {
@@ -40714,7 +40704,7 @@ export namespace Prisma {
     NOT?: ShopTranslationWhereInput | ShopTranslationWhereInput[]
     id?: IntFilter<"ShopTranslation"> | number
     shopId?: IntFilter<"ShopTranslation"> | number
-    languageId?: IntFilter<"ShopTranslation"> | number
+    languageId?: StringFilter<"ShopTranslation"> | string
     description?: StringFilter<"ShopTranslation"> | string
     createdById?: IntFilter<"ShopTranslation"> | number
     updatedById?: IntFilter<"ShopTranslation"> | number
@@ -40750,7 +40740,7 @@ export namespace Prisma {
     OR?: ShopTranslationWhereInput[]
     NOT?: ShopTranslationWhereInput | ShopTranslationWhereInput[]
     shopId?: IntFilter<"ShopTranslation"> | number
-    languageId?: IntFilter<"ShopTranslation"> | number
+    languageId?: StringFilter<"ShopTranslation"> | string
     description?: StringFilter<"ShopTranslation"> | string
     createdById?: IntFilter<"ShopTranslation"> | number
     updatedById?: IntFilter<"ShopTranslation"> | number
@@ -40786,7 +40776,7 @@ export namespace Prisma {
     NOT?: ShopTranslationScalarWhereWithAggregatesInput | ShopTranslationScalarWhereWithAggregatesInput[]
     id?: IntWithAggregatesFilter<"ShopTranslation"> | number
     shopId?: IntWithAggregatesFilter<"ShopTranslation"> | number
-    languageId?: IntWithAggregatesFilter<"ShopTranslation"> | number
+    languageId?: StringWithAggregatesFilter<"ShopTranslation"> | string
     description?: StringWithAggregatesFilter<"ShopTranslation"> | string
     createdById?: IntWithAggregatesFilter<"ShopTranslation"> | number
     updatedById?: IntWithAggregatesFilter<"ShopTranslation"> | number
@@ -41042,7 +41032,7 @@ export namespace Prisma {
     NOT?: BrandTranslationWhereInput | BrandTranslationWhereInput[]
     id?: IntFilter<"BrandTranslation"> | number
     brandId?: IntFilter<"BrandTranslation"> | number
-    languageId?: IntFilter<"BrandTranslation"> | number
+    languageId?: StringFilter<"BrandTranslation"> | string
     description?: StringFilter<"BrandTranslation"> | string
     createdAt?: DateTimeFilter<"BrandTranslation"> | Date | string
     updatedAt?: DateTimeFilter<"BrandTranslation"> | Date | string
@@ -41070,7 +41060,7 @@ export namespace Prisma {
     OR?: BrandTranslationWhereInput[]
     NOT?: BrandTranslationWhereInput | BrandTranslationWhereInput[]
     brandId?: IntFilter<"BrandTranslation"> | number
-    languageId?: IntFilter<"BrandTranslation"> | number
+    languageId?: StringFilter<"BrandTranslation"> | string
     description?: StringFilter<"BrandTranslation"> | string
     createdAt?: DateTimeFilter<"BrandTranslation"> | Date | string
     updatedAt?: DateTimeFilter<"BrandTranslation"> | Date | string
@@ -41100,7 +41090,7 @@ export namespace Prisma {
     NOT?: BrandTranslationScalarWhereWithAggregatesInput | BrandTranslationScalarWhereWithAggregatesInput[]
     id?: IntWithAggregatesFilter<"BrandTranslation"> | number
     brandId?: IntWithAggregatesFilter<"BrandTranslation"> | number
-    languageId?: IntWithAggregatesFilter<"BrandTranslation"> | number
+    languageId?: StringWithAggregatesFilter<"BrandTranslation"> | string
     description?: StringWithAggregatesFilter<"BrandTranslation"> | string
     createdAt?: DateTimeWithAggregatesFilter<"BrandTranslation"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"BrandTranslation"> | Date | string
@@ -41179,7 +41169,7 @@ export namespace Prisma {
     NOT?: CategoryTranslationWhereInput | CategoryTranslationWhereInput[]
     id?: IntFilter<"CategoryTranslation"> | number
     categoryId?: IntFilter<"CategoryTranslation"> | number
-    languageId?: IntFilter<"CategoryTranslation"> | number
+    languageId?: StringFilter<"CategoryTranslation"> | string
     name?: StringFilter<"CategoryTranslation"> | string
     createdAt?: DateTimeFilter<"CategoryTranslation"> | Date | string
     updatedAt?: DateTimeFilter<"CategoryTranslation"> | Date | string
@@ -41207,7 +41197,7 @@ export namespace Prisma {
     OR?: CategoryTranslationWhereInput[]
     NOT?: CategoryTranslationWhereInput | CategoryTranslationWhereInput[]
     categoryId?: IntFilter<"CategoryTranslation"> | number
-    languageId?: IntFilter<"CategoryTranslation"> | number
+    languageId?: StringFilter<"CategoryTranslation"> | string
     name?: StringFilter<"CategoryTranslation"> | string
     createdAt?: DateTimeFilter<"CategoryTranslation"> | Date | string
     updatedAt?: DateTimeFilter<"CategoryTranslation"> | Date | string
@@ -41237,7 +41227,7 @@ export namespace Prisma {
     NOT?: CategoryTranslationScalarWhereWithAggregatesInput | CategoryTranslationScalarWhereWithAggregatesInput[]
     id?: IntWithAggregatesFilter<"CategoryTranslation"> | number
     categoryId?: IntWithAggregatesFilter<"CategoryTranslation"> | number
-    languageId?: IntWithAggregatesFilter<"CategoryTranslation"> | number
+    languageId?: StringWithAggregatesFilter<"CategoryTranslation"> | string
     name?: StringWithAggregatesFilter<"CategoryTranslation"> | string
     createdAt?: DateTimeWithAggregatesFilter<"CategoryTranslation"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"CategoryTranslation"> | Date | string
@@ -42404,54 +42394,71 @@ export namespace Prisma {
   }
 
   export type LanguageCreateInput = {
+    id: string
     name: string
-    code: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
     shopTranslations?: ShopTranslationCreateNestedManyWithoutLanguageInput
     brandTranslations?: BrandTranslationCreateNestedManyWithoutLanguageInput
     categoryTranlations?: CategoryTranslationCreateNestedManyWithoutLanguageInput
   }
 
   export type LanguageUncheckedCreateInput = {
-    id?: number
+    id: string
     name: string
-    code: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
     shopTranslations?: ShopTranslationUncheckedCreateNestedManyWithoutLanguageInput
     brandTranslations?: BrandTranslationUncheckedCreateNestedManyWithoutLanguageInput
     categoryTranlations?: CategoryTranslationUncheckedCreateNestedManyWithoutLanguageInput
   }
 
   export type LanguageUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
-    code?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     shopTranslations?: ShopTranslationUpdateManyWithoutLanguageNestedInput
     brandTranslations?: BrandTranslationUpdateManyWithoutLanguageNestedInput
     categoryTranlations?: CategoryTranslationUpdateManyWithoutLanguageNestedInput
   }
 
   export type LanguageUncheckedUpdateInput = {
-    id?: IntFieldUpdateOperationsInput | number
+    id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
-    code?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     shopTranslations?: ShopTranslationUncheckedUpdateManyWithoutLanguageNestedInput
     brandTranslations?: BrandTranslationUncheckedUpdateManyWithoutLanguageNestedInput
     categoryTranlations?: CategoryTranslationUncheckedUpdateManyWithoutLanguageNestedInput
   }
 
   export type LanguageCreateManyInput = {
-    id?: number
+    id: string
     name: string
-    code: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
   }
 
   export type LanguageUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
-    code?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type LanguageUncheckedUpdateManyInput = {
-    id?: IntFieldUpdateOperationsInput | number
+    id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
-    code?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type UserCreateInput = {
@@ -42919,7 +42926,7 @@ export namespace Prisma {
   export type ShopTranslationUncheckedCreateInput = {
     id?: number
     shopId: number
-    languageId: number
+    languageId: string
     description: string
     createdById: number
     updatedById: number
@@ -42942,7 +42949,7 @@ export namespace Prisma {
   export type ShopTranslationUncheckedUpdateInput = {
     id?: IntFieldUpdateOperationsInput | number
     shopId?: IntFieldUpdateOperationsInput | number
-    languageId?: IntFieldUpdateOperationsInput | number
+    languageId?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     createdById?: IntFieldUpdateOperationsInput | number
     updatedById?: IntFieldUpdateOperationsInput | number
@@ -42954,7 +42961,7 @@ export namespace Prisma {
   export type ShopTranslationCreateManyInput = {
     id?: number
     shopId: number
-    languageId: number
+    languageId: string
     description: string
     createdById: number
     updatedById: number
@@ -42973,7 +42980,7 @@ export namespace Prisma {
   export type ShopTranslationUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
     shopId?: IntFieldUpdateOperationsInput | number
-    languageId?: IntFieldUpdateOperationsInput | number
+    languageId?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     createdById?: IntFieldUpdateOperationsInput | number
     updatedById?: IntFieldUpdateOperationsInput | number
@@ -43223,7 +43230,7 @@ export namespace Prisma {
   export type BrandTranslationUncheckedCreateInput = {
     id?: number
     brandId: number
-    languageId: number
+    languageId: string
     description: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -43242,7 +43249,7 @@ export namespace Prisma {
   export type BrandTranslationUncheckedUpdateInput = {
     id?: IntFieldUpdateOperationsInput | number
     brandId?: IntFieldUpdateOperationsInput | number
-    languageId?: IntFieldUpdateOperationsInput | number
+    languageId?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -43252,7 +43259,7 @@ export namespace Prisma {
   export type BrandTranslationCreateManyInput = {
     id?: number
     brandId: number
-    languageId: number
+    languageId: string
     description: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -43269,7 +43276,7 @@ export namespace Prisma {
   export type BrandTranslationUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
     brandId?: IntFieldUpdateOperationsInput | number
-    languageId?: IntFieldUpdateOperationsInput | number
+    languageId?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -43352,7 +43359,7 @@ export namespace Prisma {
   export type CategoryTranslationUncheckedCreateInput = {
     id?: number
     categoryId: number
-    languageId: number
+    languageId: string
     name: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -43371,7 +43378,7 @@ export namespace Prisma {
   export type CategoryTranslationUncheckedUpdateInput = {
     id?: IntFieldUpdateOperationsInput | number
     categoryId?: IntFieldUpdateOperationsInput | number
-    languageId?: IntFieldUpdateOperationsInput | number
+    languageId?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -43381,7 +43388,7 @@ export namespace Prisma {
   export type CategoryTranslationCreateManyInput = {
     id?: number
     categoryId: number
-    languageId: number
+    languageId: string
     name: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -43398,7 +43405,7 @@ export namespace Prisma {
   export type CategoryTranslationUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
     categoryId?: IntFieldUpdateOperationsInput | number
-    languageId?: IntFieldUpdateOperationsInput | number
+    languageId?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -44576,6 +44583,17 @@ export namespace Prisma {
     _max?: NestedDateTimeFilter<$PrismaModel>
   }
 
+  export type DateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
   export type ShopTranslationListRelationFilter = {
     every?: ShopTranslationWhereInput
     some?: ShopTranslationWhereInput
@@ -44594,6 +44612,11 @@ export namespace Prisma {
     none?: CategoryTranslationWhereInput
   }
 
+  export type SortOrderInput = {
+    sort: SortOrder
+    nulls?: NullsOrder
+  }
+
   export type ShopTranslationOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -44609,27 +44632,39 @@ export namespace Prisma {
   export type LanguageCountOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
-    code?: SortOrder
-  }
-
-  export type LanguageAvgOrderByAggregateInput = {
-    id?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    deletedAt?: SortOrder
   }
 
   export type LanguageMaxOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
-    code?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    deletedAt?: SortOrder
   }
 
   export type LanguageMinOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
-    code?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    deletedAt?: SortOrder
   }
 
-  export type LanguageSumOrderByAggregateInput = {
-    id?: SortOrder
+  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type StringNullableFilter<$PrismaModel = never> = {
@@ -44659,17 +44694,6 @@ export namespace Prisma {
     in?: $Enums.UserRole[] | ListEnumUserRoleFieldRefInput<$PrismaModel>
     notIn?: $Enums.UserRole[] | ListEnumUserRoleFieldRefInput<$PrismaModel>
     not?: NestedEnumUserRoleFilter<$PrismaModel> | $Enums.UserRole
-  }
-
-  export type DateTimeNullableFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
   }
 
   export type DeviceListRelationFilter = {
@@ -44742,11 +44766,6 @@ export namespace Prisma {
     every?: MessageWhereInput
     some?: MessageWhereInput
     none?: MessageWhereInput
-  }
-
-  export type SortOrderInput = {
-    sort: SortOrder
-    nulls?: NullsOrder
   }
 
   export type DeviceOrderByRelationAggregateInput = {
@@ -44886,20 +44905,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumUserRoleFilter<$PrismaModel>
     _max?: NestedEnumUserRoleFilter<$PrismaModel>
-  }
-
-  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedDateTimeNullableFilter<$PrismaModel>
-    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type DeviceScalarRelationFilter = {
@@ -45116,7 +45121,7 @@ export namespace Prisma {
 
   export type ShopTranslationShopIdLanguageIdCompoundUniqueInput = {
     shopId: number
-    languageId: number
+    languageId: string
   }
 
   export type ShopTranslationCountOrderByAggregateInput = {
@@ -45134,7 +45139,6 @@ export namespace Prisma {
   export type ShopTranslationAvgOrderByAggregateInput = {
     id?: SortOrder
     shopId?: SortOrder
-    languageId?: SortOrder
     createdById?: SortOrder
     updatedById?: SortOrder
   }
@@ -45166,7 +45170,6 @@ export namespace Prisma {
   export type ShopTranslationSumOrderByAggregateInput = {
     id?: SortOrder
     shopId?: SortOrder
-    languageId?: SortOrder
     createdById?: SortOrder
     updatedById?: SortOrder
   }
@@ -45386,7 +45389,7 @@ export namespace Prisma {
 
   export type BrandTranslationBrandIdLanguageIdCompoundUniqueInput = {
     brandId: number
-    languageId: number
+    languageId: string
   }
 
   export type BrandTranslationCountOrderByAggregateInput = {
@@ -45402,7 +45405,6 @@ export namespace Prisma {
   export type BrandTranslationAvgOrderByAggregateInput = {
     id?: SortOrder
     brandId?: SortOrder
-    languageId?: SortOrder
   }
 
   export type BrandTranslationMaxOrderByAggregateInput = {
@@ -45428,7 +45430,6 @@ export namespace Prisma {
   export type BrandTranslationSumOrderByAggregateInput = {
     id?: SortOrder
     brandId?: SortOrder
-    languageId?: SortOrder
   }
 
   export type CategoryNullableScalarRelationFilter = {
@@ -45487,7 +45488,7 @@ export namespace Prisma {
 
   export type CategoryTranslationCategoryIdLanguageIdCompoundUniqueInput = {
     categoryId: number
-    languageId: number
+    languageId: string
   }
 
   export type CategoryTranslationCountOrderByAggregateInput = {
@@ -45503,7 +45504,6 @@ export namespace Prisma {
   export type CategoryTranslationAvgOrderByAggregateInput = {
     id?: SortOrder
     categoryId?: SortOrder
-    languageId?: SortOrder
   }
 
   export type CategoryTranslationMaxOrderByAggregateInput = {
@@ -45529,7 +45529,6 @@ export namespace Prisma {
   export type CategoryTranslationSumOrderByAggregateInput = {
     id?: SortOrder
     categoryId?: SortOrder
-    languageId?: SortOrder
   }
 
   export type FloatFilter<$PrismaModel = never> = {
@@ -46483,6 +46482,10 @@ export namespace Prisma {
     connect?: CategoryTranslationWhereUniqueInput | CategoryTranslationWhereUniqueInput[]
   }
 
+  export type NullableDateTimeFieldUpdateOperationsInput = {
+    set?: Date | string | null
+  }
+
   export type ShopTranslationUpdateManyWithoutLanguageNestedInput = {
     create?: XOR<ShopTranslationCreateWithoutLanguageInput, ShopTranslationUncheckedCreateWithoutLanguageInput> | ShopTranslationCreateWithoutLanguageInput[] | ShopTranslationUncheckedCreateWithoutLanguageInput[]
     connectOrCreate?: ShopTranslationCreateOrConnectWithoutLanguageInput | ShopTranslationCreateOrConnectWithoutLanguageInput[]
@@ -46829,10 +46832,6 @@ export namespace Prisma {
 
   export type EnumUserRoleFieldUpdateOperationsInput = {
     set?: $Enums.UserRole
-  }
-
-  export type NullableDateTimeFieldUpdateOperationsInput = {
-    set?: Date | string | null
   }
 
   export type DeviceUpdateManyWithoutUserNestedInput = {
@@ -49414,6 +49413,42 @@ export namespace Prisma {
     _max?: NestedDateTimeFilter<$PrismaModel>
   }
 
+  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
+  export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
+  export type NestedIntNullableFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableFilter<$PrismaModel> | number | null
+  }
+
   export type NestedStringNullableFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel> | null
     in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
@@ -49442,17 +49477,6 @@ export namespace Prisma {
     not?: NestedEnumUserRoleFilter<$PrismaModel> | $Enums.UserRole
   }
 
-  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
-  }
-
   export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel> | null
     in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
@@ -49468,17 +49492,6 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedStringNullableFilter<$PrismaModel>
     _max?: NestedStringNullableFilter<$PrismaModel>
-  }
-
-  export type NestedIntNullableFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableFilter<$PrismaModel> | number | null
   }
 
   export type NestedEnumUserStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -49499,20 +49512,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumUserRoleFilter<$PrismaModel>
     _max?: NestedEnumUserRoleFilter<$PrismaModel>
-  }
-
-  export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedDateTimeNullableFilter<$PrismaModel>
-    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type NestedBoolFilter<$PrismaModel = never> = {
@@ -49763,7 +49762,7 @@ export namespace Prisma {
     NOT?: ShopTranslationScalarWhereInput | ShopTranslationScalarWhereInput[]
     id?: IntFilter<"ShopTranslation"> | number
     shopId?: IntFilter<"ShopTranslation"> | number
-    languageId?: IntFilter<"ShopTranslation"> | number
+    languageId?: StringFilter<"ShopTranslation"> | string
     description?: StringFilter<"ShopTranslation"> | string
     createdById?: IntFilter<"ShopTranslation"> | number
     updatedById?: IntFilter<"ShopTranslation"> | number
@@ -49794,7 +49793,7 @@ export namespace Prisma {
     NOT?: BrandTranslationScalarWhereInput | BrandTranslationScalarWhereInput[]
     id?: IntFilter<"BrandTranslation"> | number
     brandId?: IntFilter<"BrandTranslation"> | number
-    languageId?: IntFilter<"BrandTranslation"> | number
+    languageId?: StringFilter<"BrandTranslation"> | string
     description?: StringFilter<"BrandTranslation"> | string
     createdAt?: DateTimeFilter<"BrandTranslation"> | Date | string
     updatedAt?: DateTimeFilter<"BrandTranslation"> | Date | string
@@ -49823,7 +49822,7 @@ export namespace Prisma {
     NOT?: CategoryTranslationScalarWhereInput | CategoryTranslationScalarWhereInput[]
     id?: IntFilter<"CategoryTranslation"> | number
     categoryId?: IntFilter<"CategoryTranslation"> | number
-    languageId?: IntFilter<"CategoryTranslation"> | number
+    languageId?: StringFilter<"CategoryTranslation"> | string
     name?: StringFilter<"CategoryTranslation"> | string
     createdAt?: DateTimeFilter<"CategoryTranslation"> | Date | string
     updatedAt?: DateTimeFilter<"CategoryTranslation"> | Date | string
@@ -49936,7 +49935,7 @@ export namespace Prisma {
   export type ShopTranslationUncheckedCreateWithoutCreatedByInput = {
     id?: number
     shopId: number
-    languageId: number
+    languageId: string
     description: string
     updatedById: number
     createdAt?: Date | string
@@ -49967,7 +49966,7 @@ export namespace Prisma {
   export type ShopTranslationUncheckedCreateWithoutUpdatedByInput = {
     id?: number
     shopId: number
-    languageId: number
+    languageId: string
     description: string
     createdById: number
     createdAt?: Date | string
@@ -51325,7 +51324,7 @@ export namespace Prisma {
 
   export type ShopTranslationUncheckedCreateWithoutShopInput = {
     id?: number
-    languageId: number
+    languageId: string
     description: string
     createdById: number
     updatedById: number
@@ -51610,16 +51609,21 @@ export namespace Prisma {
   }
 
   export type LanguageCreateWithoutShopTranslationsInput = {
+    id: string
     name: string
-    code: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
     brandTranslations?: BrandTranslationCreateNestedManyWithoutLanguageInput
     categoryTranlations?: CategoryTranslationCreateNestedManyWithoutLanguageInput
   }
 
   export type LanguageUncheckedCreateWithoutShopTranslationsInput = {
-    id?: number
+    id: string
     name: string
-    code: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
     brandTranslations?: BrandTranslationUncheckedCreateNestedManyWithoutLanguageInput
     categoryTranlations?: CategoryTranslationUncheckedCreateNestedManyWithoutLanguageInput
   }
@@ -51815,16 +51819,21 @@ export namespace Prisma {
   }
 
   export type LanguageUpdateWithoutShopTranslationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
-    code?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     brandTranslations?: BrandTranslationUpdateManyWithoutLanguageNestedInput
     categoryTranlations?: CategoryTranslationUpdateManyWithoutLanguageNestedInput
   }
 
   export type LanguageUncheckedUpdateWithoutShopTranslationsInput = {
-    id?: IntFieldUpdateOperationsInput | number
+    id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
-    code?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     brandTranslations?: BrandTranslationUncheckedUpdateManyWithoutLanguageNestedInput
     categoryTranlations?: CategoryTranslationUncheckedUpdateManyWithoutLanguageNestedInput
   }
@@ -52372,7 +52381,7 @@ export namespace Prisma {
 
   export type BrandTranslationUncheckedCreateWithoutBrandInput = {
     id?: number
-    languageId: number
+    languageId: string
     description: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -52491,16 +52500,21 @@ export namespace Prisma {
   }
 
   export type LanguageCreateWithoutBrandTranslationsInput = {
+    id: string
     name: string
-    code: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
     shopTranslations?: ShopTranslationCreateNestedManyWithoutLanguageInput
     categoryTranlations?: CategoryTranslationCreateNestedManyWithoutLanguageInput
   }
 
   export type LanguageUncheckedCreateWithoutBrandTranslationsInput = {
-    id?: number
+    id: string
     name: string
-    code: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
     shopTranslations?: ShopTranslationUncheckedCreateNestedManyWithoutLanguageInput
     categoryTranlations?: CategoryTranslationUncheckedCreateNestedManyWithoutLanguageInput
   }
@@ -52552,16 +52566,21 @@ export namespace Prisma {
   }
 
   export type LanguageUpdateWithoutBrandTranslationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
-    code?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     shopTranslations?: ShopTranslationUpdateManyWithoutLanguageNestedInput
     categoryTranlations?: CategoryTranslationUpdateManyWithoutLanguageNestedInput
   }
 
   export type LanguageUncheckedUpdateWithoutBrandTranslationsInput = {
-    id?: IntFieldUpdateOperationsInput | number
+    id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
-    code?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     shopTranslations?: ShopTranslationUncheckedUpdateManyWithoutLanguageNestedInput
     categoryTranlations?: CategoryTranslationUncheckedUpdateManyWithoutLanguageNestedInput
   }
@@ -52629,7 +52648,7 @@ export namespace Prisma {
 
   export type CategoryTranslationUncheckedCreateWithoutCategoryInput = {
     id?: number
-    languageId: number
+    languageId: string
     name: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -52800,16 +52819,21 @@ export namespace Prisma {
   }
 
   export type LanguageCreateWithoutCategoryTranlationsInput = {
+    id: string
     name: string
-    code: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
     shopTranslations?: ShopTranslationCreateNestedManyWithoutLanguageInput
     brandTranslations?: BrandTranslationCreateNestedManyWithoutLanguageInput
   }
 
   export type LanguageUncheckedCreateWithoutCategoryTranlationsInput = {
-    id?: number
+    id: string
     name: string
-    code: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
     shopTranslations?: ShopTranslationUncheckedCreateNestedManyWithoutLanguageInput
     brandTranslations?: BrandTranslationUncheckedCreateNestedManyWithoutLanguageInput
   }
@@ -52861,16 +52885,21 @@ export namespace Prisma {
   }
 
   export type LanguageUpdateWithoutCategoryTranlationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
-    code?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     shopTranslations?: ShopTranslationUpdateManyWithoutLanguageNestedInput
     brandTranslations?: BrandTranslationUpdateManyWithoutLanguageNestedInput
   }
 
   export type LanguageUncheckedUpdateWithoutCategoryTranlationsInput = {
-    id?: IntFieldUpdateOperationsInput | number
+    id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
-    code?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     shopTranslations?: ShopTranslationUncheckedUpdateManyWithoutLanguageNestedInput
     brandTranslations?: BrandTranslationUncheckedUpdateManyWithoutLanguageNestedInput
   }
@@ -56792,7 +56821,7 @@ export namespace Prisma {
   export type ShopTranslationCreateManyCreatedByInput = {
     id?: number
     shopId: number
-    languageId: number
+    languageId: string
     description: string
     updatedById: number
     createdAt?: Date | string
@@ -56803,7 +56832,7 @@ export namespace Prisma {
   export type ShopTranslationCreateManyUpdatedByInput = {
     id?: number
     shopId: number
-    languageId: number
+    languageId: string
     description: string
     createdById: number
     createdAt?: Date | string
@@ -57052,7 +57081,7 @@ export namespace Prisma {
   export type ShopTranslationUncheckedUpdateWithoutCreatedByInput = {
     id?: IntFieldUpdateOperationsInput | number
     shopId?: IntFieldUpdateOperationsInput | number
-    languageId?: IntFieldUpdateOperationsInput | number
+    languageId?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     updatedById?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -57063,7 +57092,7 @@ export namespace Prisma {
   export type ShopTranslationUncheckedUpdateManyWithoutCreatedByInput = {
     id?: IntFieldUpdateOperationsInput | number
     shopId?: IntFieldUpdateOperationsInput | number
-    languageId?: IntFieldUpdateOperationsInput | number
+    languageId?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     updatedById?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -57084,7 +57113,7 @@ export namespace Prisma {
   export type ShopTranslationUncheckedUpdateWithoutUpdatedByInput = {
     id?: IntFieldUpdateOperationsInput | number
     shopId?: IntFieldUpdateOperationsInput | number
-    languageId?: IntFieldUpdateOperationsInput | number
+    languageId?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     createdById?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -57095,7 +57124,7 @@ export namespace Prisma {
   export type ShopTranslationUncheckedUpdateManyWithoutUpdatedByInput = {
     id?: IntFieldUpdateOperationsInput | number
     shopId?: IntFieldUpdateOperationsInput | number
-    languageId?: IntFieldUpdateOperationsInput | number
+    languageId?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     createdById?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -57539,7 +57568,7 @@ export namespace Prisma {
 
   export type ShopTranslationCreateManyShopInput = {
     id?: number
-    languageId: number
+    languageId: string
     description: string
     createdById: number
     updatedById: number
@@ -57589,7 +57618,7 @@ export namespace Prisma {
 
   export type ShopTranslationUncheckedUpdateWithoutShopInput = {
     id?: IntFieldUpdateOperationsInput | number
-    languageId?: IntFieldUpdateOperationsInput | number
+    languageId?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     createdById?: IntFieldUpdateOperationsInput | number
     updatedById?: IntFieldUpdateOperationsInput | number
@@ -57600,7 +57629,7 @@ export namespace Prisma {
 
   export type ShopTranslationUncheckedUpdateManyWithoutShopInput = {
     id?: IntFieldUpdateOperationsInput | number
-    languageId?: IntFieldUpdateOperationsInput | number
+    languageId?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     createdById?: IntFieldUpdateOperationsInput | number
     updatedById?: IntFieldUpdateOperationsInput | number
@@ -57778,7 +57807,7 @@ export namespace Prisma {
 
   export type BrandTranslationCreateManyBrandInput = {
     id?: number
-    languageId: number
+    languageId: string
     description: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -57809,7 +57838,7 @@ export namespace Prisma {
 
   export type BrandTranslationUncheckedUpdateWithoutBrandInput = {
     id?: IntFieldUpdateOperationsInput | number
-    languageId?: IntFieldUpdateOperationsInput | number
+    languageId?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -57818,7 +57847,7 @@ export namespace Prisma {
 
   export type BrandTranslationUncheckedUpdateManyWithoutBrandInput = {
     id?: IntFieldUpdateOperationsInput | number
-    languageId?: IntFieldUpdateOperationsInput | number
+    languageId?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -57883,7 +57912,7 @@ export namespace Prisma {
 
   export type CategoryTranslationCreateManyCategoryInput = {
     id?: number
-    languageId: number
+    languageId: string
     name: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -57926,7 +57955,7 @@ export namespace Prisma {
 
   export type CategoryTranslationUncheckedUpdateWithoutCategoryInput = {
     id?: IntFieldUpdateOperationsInput | number
-    languageId?: IntFieldUpdateOperationsInput | number
+    languageId?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -57935,7 +57964,7 @@ export namespace Prisma {
 
   export type CategoryTranslationUncheckedUpdateManyWithoutCategoryInput = {
     id?: IntFieldUpdateOperationsInput | number
-    languageId?: IntFieldUpdateOperationsInput | number
+    languageId?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string

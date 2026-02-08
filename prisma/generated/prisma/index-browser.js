@@ -132,7 +132,9 @@ exports.Prisma.VerificationCodeScalarFieldEnum = {
 exports.Prisma.LanguageScalarFieldEnum = {
   id: 'id',
   name: 'name',
-  code: 'code'
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
 };
 
 exports.Prisma.UserScalarFieldEnum = {

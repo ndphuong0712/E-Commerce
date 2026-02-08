@@ -36,9 +36,11 @@ CREATE TABLE "public"."VerificationCode" (
 
 -- CreateTable
 CREATE TABLE "public"."Language" (
-    "id" SERIAL NOT NULL,
+    "id" TEXT NOT NULL,
     "name" TEXT NOT NULL,
-    "code" TEXT NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+    "deletedAt" TIMESTAMP(3),
 
     CONSTRAINT "Language_pkey" PRIMARY KEY ("id")
 );
@@ -116,7 +118,7 @@ CREATE TABLE "public"."Shop" (
 CREATE TABLE "public"."ShopTranslation" (
     "id" SERIAL NOT NULL,
     "shopId" INTEGER NOT NULL,
-    "languageId" INTEGER NOT NULL,
+    "languageId" TEXT NOT NULL,
     "description" TEXT NOT NULL,
     "createdById" INTEGER NOT NULL,
     "updatedById" INTEGER NOT NULL,
@@ -175,7 +177,7 @@ CREATE TABLE "public"."Brand" (
 CREATE TABLE "public"."BrandTranslation" (
     "id" SERIAL NOT NULL,
     "brandId" INTEGER NOT NULL,
-    "languageId" INTEGER NOT NULL,
+    "languageId" TEXT NOT NULL,
     "description" TEXT NOT NULL,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
@@ -199,7 +201,7 @@ CREATE TABLE "public"."Category" (
 CREATE TABLE "public"."CategoryTranslation" (
     "id" SERIAL NOT NULL,
     "categoryId" INTEGER NOT NULL,
-    "languageId" INTEGER NOT NULL,
+    "languageId" TEXT NOT NULL,
     "name" TEXT NOT NULL,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
@@ -426,9 +428,6 @@ CREATE TABLE "public"."_SKUToVariantOption" (
 
 -- CreateIndex
 CREATE UNIQUE INDEX "VerificationCode_email_type_key" ON "public"."VerificationCode"("email", "type");
-
--- CreateIndex
-CREATE UNIQUE INDEX "Language_code_key" ON "public"."Language"("code");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "User_email_key" ON "public"."User"("email");

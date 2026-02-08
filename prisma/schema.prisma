@@ -14,14 +14,13 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-
 model VerificationCode {
-  id Int @id @default(autoincrement())
-  code String
-  email String
-  type VerificationCodeType
+  id        Int                  @id @default(autoincrement())
+  code      String
+  email     String
+  type      VerificationCodeType
   expiresAt DateTime
-  createdAt DateTime @updatedAt
+  createdAt DateTime             @updatedAt
 
   @@unique([email, type])
 }
@@ -34,47 +33,49 @@ enum VerificationCodeType {
 }
 
 model Language {
-  id Int @id @default(autoincrement())
-  name String
-  code String @unique
+  id        String    @id
+  name      String
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
 
-  shopTranslations ShopTranslation[]
-  brandTranslations BrandTranslation[]
+  shopTranslations    ShopTranslation[]
+  brandTranslations   BrandTranslation[]
   categoryTranlations CategoryTranslation[]
 }
 
 model User {
-  id Int @id @default(autoincrement())
-  email String @unique
-  name String
-  password String
+  id          Int        @id @default(autoincrement())
+  email       String     @unique
+  name        String
+  password    String
   phoneNumber String?
-  avatar String?
-  totpSecret String?
-  status UserStatus @default(ACTIVE)
-  role UserRole @default(USER)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  deletedAt DateTime?
+  avatar      String?
+  totpSecret  String?
+  status      UserStatus @default(ACTIVE)
+  role        UserRole   @default(USER)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  deletedAt   DateTime?
 
-  devices Device[]
-  addresses Address[]
-  shops Shop[]
+  devices                 Device[]
+  addresses               Address[]
+  shops                   Shop[]
   createdShopTranslations ShopTranslation[] @relation("User_ShopTranslation_Create")
   updatedShopTranslations ShopTranslation[] @relation("User_ShopTranslation_Update")
-  shopEmployees ShopEmployee[]
-  createdProducts Product[] @relation("User_Product_Create")
-  updatedProducts Product[] @relation("User_Product_Update")
-  createdVariants Variant[] @relation("Product_Variant_Create")
-  updatedVariants Variant[] @relation("Product_Variant_Update")
-  createdVariantOptions VariantOption[] @relation("User_VariantOption_Create")
-  updatedVariantOptions VariantOption[] @relation("User_VariantOption_Update")
-  orders Order[] @relation("User_Order")
-  updatedOrders Order[] @relation("User_Order_Update")
-  cartItems CartItem[]
-  reviews Review[]
-  conversations Conversation[]
-  messages Message[]
+  shopEmployees           ShopEmployee[]
+  createdProducts         Product[]         @relation("User_Product_Create")
+  updatedProducts         Product[]         @relation("User_Product_Update")
+  createdVariants         Variant[]         @relation("Product_Variant_Create")
+  updatedVariants         Variant[]         @relation("Product_Variant_Update")
+  createdVariantOptions   VariantOption[]   @relation("User_VariantOption_Create")
+  updatedVariantOptions   VariantOption[]   @relation("User_VariantOption_Update")
+  orders                  Order[]           @relation("User_Order")
+  updatedOrders           Order[]           @relation("User_Order_Update")
+  cartItems               CartItem[]
+  reviews                 Review[]
+  conversations           Conversation[]
+  messages                Message[]
 }
 
 enum UserStatus {
@@ -88,9 +89,9 @@ enum UserRole {
 }
 
 model RefreshToken {
-  id Int @id @default(autoincrement())
-  deviceId Int @unique
-  token String @unique
+  id        Int      @id @default(autoincrement())
+  deviceId  Int      @unique
+  token     String   @unique
   expiresAt DateTime
   createdAt DateTime @updatedAt
 
@@ -98,46 +99,45 @@ model RefreshToken {
 }
 
 model Device {
-  id Int @id @default(autoincrement())
-  userId Int 
-  userAgent String
-  ip String
-  isActive Boolean @default(true)
+  id             Int      @id @default(autoincrement())
+  userId         Int
+  userAgent      String
+  ip             String
+  isActive       Boolean  @default(true)
   lastActivityAt DateTime @updatedAt
-  createdAt DateTime @default(now())
+  createdAt      DateTime @default(now())
 
   refreshToken RefreshToken?
-  user User @relation(fields: [userId], references: [id])
+  user         User          @relation(fields: [userId], references: [id])
 }
 
 model Address {
-  id Int @id @default(autoincrement())
-  userId Int
-  name String
-  receiverName String
+  id            Int     @id @default(autoincrement())
+  userId        Int
+  name          String
+  receiverName  String
   receiverPhone String
-  address String
-  isDefault Boolean
+  address       String
+  isDefault     Boolean
 
   user User @relation(fields: [userId], references: [id])
 }
 
 model Shop {
-  id Int @id @default(autoincrement())
-  ownerId Int
-  name String
-  logo String?
-  address String
-  status ShopStatus @default(ACTIVE)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id        Int        @id @default(autoincrement())
+  ownerId   Int
+  name      String
+  logo      String?
+  address   String
+  status    ShopStatus @default(ACTIVE)
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
 
-  owner User @relation(fields: [ownerId], references: [id])
+  owner            User              @relation(fields: [ownerId], references: [id])
   shopTranslations ShopTranslation[]
-  shopEmployees ShopEmployee[]
-  products Product[]
-  conversations Conversation[]
-
+  shopEmployees    ShopEmployee[]
+  products         Product[]
+  conversations    Conversation[]
 }
 
 enum ShopStatus {
@@ -147,31 +147,31 @@ enum ShopStatus {
 }
 
 model ShopTranslation {
-  id Int @id @default(autoincrement())
-  shopId Int
-  languageId Int
+  id          Int       @id @default(autoincrement())
+  shopId      Int
+  languageId  String
   description String
   createdById Int
   updatedById Int
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  deletedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  deletedAt   DateTime?
+
+  shop      Shop     @relation(fields: [shopId], references: [id])
+  language  Language @relation(fields: [languageId], references: [id])
+  createdBy User     @relation("User_ShopTranslation_Create", fields: [createdById], references: [id])
+  updatedBy User     @relation("User_ShopTranslation_Update", fields: [updatedById], references: [id])
 
   @@unique([shopId, languageId])
-
-  shop Shop @relation(fields: [shopId], references: [id])
-  language Language @relation(fields: [languageId], references: [id])
-  createdBy User @relation("User_ShopTranslation_Create",fields: [createdById], references: [id])
-  updatedBy User @relation("User_ShopTranslation_Update",fields: [updatedById], references: [id])
 }
 
 model ShopPermission {
-  id Int @id @default(autoincrement())
-  name String @unique
+  id          Int        @id @default(autoincrement())
+  name        String     @unique
   description String
-  path String
-  method HTTPMethod
-  
+  path        String
+  method      HTTPMethod
+
   shopRoles ShopRole[]
 }
 
@@ -183,191 +183,189 @@ enum HTTPMethod {
 }
 
 model ShopRole {
-  id Int @id @default(autoincrement())
-  name String @unique
+  id          Int    @id @default(autoincrement())
+  name        String @unique
   description String
 
-  shopEmployees ShopEmployee[]
+  shopEmployees   ShopEmployee[]
   shopPermissions ShopPermission[]
 }
 
-
 model ShopEmployee {
-  id Int @id @default(autoincrement())
-  shopId Int
+  id         Int       @id @default(autoincrement())
+  shopId     Int
   employeeId Int
-  roleId Int?
-  createdAt DateTime @default(now())
-  deletedAt DateTime?
+  roleId     Int?
+  createdAt  DateTime  @default(now())
+  deletedAt  DateTime?
+
+  shop     Shop      @relation(fields: [shopId], references: [id])
+  employee User      @relation(fields: [employeeId], references: [id])
+  role     ShopRole? @relation(fields: [roleId], references: [id])
 
   @@unique([shopId, employeeId])
-
-  shop Shop @relation(fields: [shopId], references: [id])
-  employee User @relation(fields: [employeeId], references: [id])
-  role ShopRole? @relation(fields: [roleId], references: [id])
-  
 }
 
 model Brand {
-  id Int @id @default(autoincrement())
-  name String
-  logo String?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id        Int       @id @default(autoincrement())
+  name      String
+  logo      String?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
   deletedAt DateTime?
 
   brandTranslation BrandTranslation[]
-  products Product[]
+  products         Product[]
 }
 
 model BrandTranslation {
-  id Int @id @default(autoincrement())
-  brandId Int
-  languageId Int
+  id          Int       @id @default(autoincrement())
+  brandId     Int
+  languageId  String
   description String
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  deletedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  deletedAt   DateTime?
+
+  brand    Brand    @relation(fields: [brandId], references: [id])
+  language Language @relation(fields: [languageId], references: [id])
 
   @@unique([brandId, languageId])
-
-  brand Brand @relation(fields: [brandId], references: [id])
-  language Language @relation(fields: [languageId], references: [id])
 }
 
 model Category {
-  id Int @id @default(autoincrement())
+  id               Int       @id @default(autoincrement())
   parentCategoryId Int?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  deletedAt DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+  deletedAt        DateTime?
 
-  parentCategory Category? @relation("ParentCategory", fields: [parentCategoryId], references: [id] )
-  childrenCategory Category[] @relation("ParentCategory")
+  parentCategory       Category?             @relation("ParentCategory", fields: [parentCategoryId], references: [id])
+  childrenCategory     Category[]            @relation("ParentCategory")
   categoryTranslations CategoryTranslation[]
-  products Product[]
+  products             Product[]
 }
 
 model CategoryTranslation {
-  id Int @id @default(autoincrement())
+  id         Int       @id @default(autoincrement())
   categoryId Int
-  languageId Int
-  name String
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  deletedAt DateTime?
-
-  @@unique([categoryId, languageId])
+  languageId String
+  name       String
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  deletedAt  DateTime?
 
   category Category @relation(fields: [categoryId], references: [id])
   language Language @relation(fields: [languageId], references: [id])
+
+  @@unique([categoryId, languageId])
 }
 
 model Product {
-  id Int @id @default(autoincrement())
-  name String
-  description String
-  basePrice Float
+  id           Int       @id @default(autoincrement())
+  name         String
+  description  String
+  basePrice    Float
   virtualPrice Float
-  brandId Int?
-  shopId Int
-  createdById Int
-  updatedById Int
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  deletedAt DateTime?
+  brandId      Int?
+  shopId       Int
+  createdById  Int
+  updatedById  Int
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  deletedAt    DateTime?
 
-  brand Brand? @relation(fields: [brandId], references: [id])
-  shop Shop @relation(fields: [shopId], references: [id])
-  createdBy User @relation("User_Product_Create",fields: [createdById],references: [id])
-  updatedBy User @relation("User_Product_Update",fields: [updatedById],references: [id])
-  variants Variant[]
-  skus SKU[]
+  brand         Brand?         @relation(fields: [brandId], references: [id])
+  shop          Shop           @relation(fields: [shopId], references: [id])
+  createdBy     User           @relation("User_Product_Create", fields: [createdById], references: [id])
+  updatedBy     User           @relation("User_Product_Update", fields: [updatedById], references: [id])
+  variants      Variant[]
+  skus          SKU[]
   productMedias ProductMedia[]
-  categories Category[]
+  categories    Category[]
 }
 
 model Variant {
-  id Int @id @default(autoincrement())
-  name String
-  productId Int
+  id          Int       @id @default(autoincrement())
+  name        String
+  productId   Int
   createdById Int
   updatedById Int
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  deletedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  deletedAt   DateTime?
 
-  product Product @relation(fields: [productId], references: [id])
-  createdBy User  @relation("Product_Variant_Create", fields: [createdById], references: [id])
-  updatedBy User  @relation("Product_Variant_Update", fields: [updatedById], references: [id])
+  product        Product         @relation(fields: [productId], references: [id])
+  createdBy      User            @relation("Product_Variant_Create", fields: [createdById], references: [id])
+  updatedBy      User            @relation("Product_Variant_Update", fields: [updatedById], references: [id])
   variantOptions VariantOption[]
 }
 
 model VariantOption {
-  id Int @id @default(autoincrement())
-  value String
-  variantId Int
+  id          Int       @id @default(autoincrement())
+  value       String
+  variantId   Int
   createdById Int
   updatedById Int
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  deletedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  deletedAt   DateTime?
 
-  variant Variant @relation(fields: [variantId], references: [id]) 
-  createdBy User @relation("User_VariantOption_Create", fields: [createdById], references: [id])
-  updatedBy User @relation("User_VariantOption_Update", fields: [updatedById], references: [id])
-  skus SKU[]
+  variant   Variant @relation(fields: [variantId], references: [id])
+  createdBy User    @relation("User_VariantOption_Create", fields: [createdById], references: [id])
+  updatedBy User    @relation("User_VariantOption_Update", fields: [updatedById], references: [id])
+  skus      SKU[]
 }
 
 model SKU {
-  id Int @id @default(autoincrement())
-  value String
-  price Float
-  stock Int
-  image String?
+  id        Int       @id @default(autoincrement())
+  value     String
+  price     Float
+  stock     Int
+  image     String?
   productId Int
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
   deletedAt DateTime?
 
-  product Product @relation(fields: [productId], references: [id])
+  product             Product              @relation(fields: [productId], references: [id])
   productSKUSnapshots ProductSKUSnapshot[]
-  cartItems CartItem[]
-  variantOptions VariantOption[]
+  cartItems           CartItem[]
+  variantOptions      VariantOption[]
 }
 
 model ProductSKUSnapshot {
-  id Int @id @default(autoincrement())
+  id          Int      @id @default(autoincrement())
   productName String
-  price Float
-  skuValue String
-  image String?
-  version Int
-  skuId Int
-  createdAt DateTime @default(now())
+  price       Float
+  skuValue    String
+  image       String?
+  version     Int
+  skuId       Int
+  createdAt   DateTime @default(now())
+
+  sku        SKU         @relation(fields: [skuId], references: [id])
+  orderItems OrderItem[]
 
   @@unique([skuId, version])
-
-  sku SKU @relation(fields: [skuId], references: [id])
-  orderItems OrderItem[]
 }
 
 model Order {
-  id Int @id @default(autoincrement())
-  status OrderStatus @default(PENDING)
+  id            Int           @id @default(autoincrement())
+  status        OrderStatus   @default(PENDING)
   paymentMethod PaymentMethod
-  userId Int
-  totalAmount Float
-  updatedById Int
-  receiverName String
+  userId        Int
+  totalAmount   Float
+  updatedById   Int
+  receiverName  String
   receiverPhone String
-  address String
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  deletedAt DateTime?
+  address       String
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  deletedAt     DateTime?
 
-  user User @relation("User_Order", fields: [userId], references: [id])
-  updatedBy User @relation("User_Order_Update", fields: [updatedById], references: [id])
+  user       User        @relation("User_Order", fields: [userId], references: [id])
+  updatedBy  User        @relation("User_Order_Update", fields: [updatedById], references: [id])
   OrderItems OrderItem[]
 }
 
@@ -386,83 +384,83 @@ enum PaymentMethod {
 }
 
 model OrderItem {
-  id Int @id @default(autoincrement())
-  orderId Int
+  id                   Int   @id @default(autoincrement())
+  orderId              Int
   productSKUSnapshotId Int
-  quantity Int
-  totalAmount Float
+  quantity             Int
+  totalAmount          Float
+
+  order              Order              @relation(fields: [orderId], references: [id])
+  productSKUSnapshot ProductSKUSnapshot @relation(fields: [productSKUSnapshotId], references: [id])
+  review             Review?
 
   @@unique([orderId, productSKUSnapshotId])
-
-  order Order @relation(fields: [orderId], references: [id])
-  productSKUSnapshot ProductSKUSnapshot @relation(fields: [productSKUSnapshotId], references: [id])
-  review Review?
 }
 
 model CartItem {
-  id Int @id @default(autoincrement())
-  quality Int
-  skuId Int
-  userId Int
+  id        Int      @id @default(autoincrement())
+  quality   Int
+  skuId     Int
+  userId    Int
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  @@unique([skuId, userId])
-
-  sku SKU @relation(fields: [skuId], references: [id])
+  sku  SKU  @relation(fields: [skuId], references: [id])
   user User @relation(fields: [userId], references: [id])
+
+  @@unique([skuId, userId])
 }
 
 model Review {
-  id Int @id @default(autoincrement())
-  rating Int
-  content String?
-  userId Int
-  orderItemId Int @unique
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  deletedAt DateTime?
+  id          Int       @id @default(autoincrement())
+  rating      Int
+  content     String?
+  userId      Int
+  orderItemId Int       @unique
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  deletedAt   DateTime?
 
-  user User @relation(fields: [userId], references: [id])
-  OrderItem OrderItem @relation(fields: [orderItemId], references: [id])
+  user         User          @relation(fields: [userId], references: [id])
+  OrderItem    OrderItem     @relation(fields: [orderItemId], references: [id])
   reviewMedias ReviewMedia[]
 }
 
 model Conversation {
-  id Int @id @default(autoincrement())
-  shopId Int
-  buyerId Int
-  lastMessageId Int @unique
-  updatedAt DateTime @updatedAt
+  id            Int      @id @default(autoincrement())
+  shopId        Int
+  buyerId       Int
+  lastMessageId Int      @unique
+  updatedAt     DateTime @updatedAt
+
+  shop        Shop      @relation(fields: [shopId], references: [id])
+  buyer       User      @relation(fields: [buyerId], references: [id])
+  lastMessage Message   @relation("LastMessage", fields: [lastMessageId], references: [id])
+  messages    Message[] @relation("Conversation_Message")
 
   @@unique([shopId, buyerId])
-
-  shop Shop @relation(fields: [shopId], references: [id])
-  buyer User @relation(fields: [buyerId], references: [id])
-  lastMessage Message @relation("LastMessage",fields: [lastMessageId], references: [id])
-  messages Message[] @relation("Conversation_Message")
 }
 
 model Message {
-  id Int @id @default(autoincrement())
+  id             Int       @id @default(autoincrement())
   conversationId Int
-  senderId Int
-  content String
-  createdAt DateTime @default(now())
-  deletedAt DateTime?
-  
-  conversation Conversation @relation("Conversation_Message",fields: [conversationId], references: [id])
-  sender User @relation(fields: [senderId], references: [id])
-  lastMessageConversation Conversation? @relation("LastMessage")
-  messageMedias MessageMedia[]
+  senderId       Int
+  content        String
+  createdAt      DateTime  @default(now())
+  deletedAt      DateTime?
+
+  conversation            Conversation   @relation("Conversation_Message", fields: [conversationId], references: [id])
+  sender                  User           @relation(fields: [senderId], references: [id])
+  lastMessageConversation Conversation?  @relation("LastMessage")
+  messageMedias           MessageMedia[]
 }
 
 model Media {
-  id Int @id @default(autoincrement())
-  type MediaType
-  url String
+  id           Int           @id @default(autoincrement())
+  type         MediaType
+  url          String
   productMedia ProductMedia?
-  reviewMedia ReviewMedia?
+  reviewMedia  ReviewMedia?
   messageMedia MessageMedia?
 }
 
@@ -472,34 +470,31 @@ enum MediaType {
 }
 
 model ProductMedia {
-  id Int @id @default(autoincrement())
+  id        Int @id @default(autoincrement())
   productId Int
-  mediaId Int @unique
-  order Int
+  mediaId   Int @unique
+  order     Int
 
   product Product @relation(fields: [productId], references: [id])
-  media Media @relation(fields: [mediaId], references: [id])
+  media   Media   @relation(fields: [mediaId], references: [id])
 }
 
 model ReviewMedia {
-  id Int @id @default(autoincrement())
+  id       Int @id @default(autoincrement())
   reviewId Int
-  mediaId Int @unique
-  order Int
+  mediaId  Int @unique
+  order    Int
 
   review Review @relation(fields: [reviewId], references: [id])
-  media Media @relation(fields: [mediaId], references: [id])
+  media  Media  @relation(fields: [mediaId], references: [id])
 }
 
 model MessageMedia {
-  id Int @id @default(autoincrement())
+  id        Int @id @default(autoincrement())
   messageId Int
-  mediaId Int @unique
-  order Int
+  mediaId   Int @unique
+  order     Int
 
-  message Message @relation(fields: [messageId],references: [id])
-  media Media @relation(fields: [mediaId], references: [id])
+  message Message @relation(fields: [messageId], references: [id])
+  media   Media   @relation(fields: [mediaId], references: [id])
 }
-
-
-
