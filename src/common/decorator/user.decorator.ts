@@ -1,7 +1,7 @@
-import { AccessTokenPayloadType } from '@common/type/token.type'
+import { AccessTokenPayload } from '@common/type/token.type'
 import { createParamDecorator } from '@nestjs/common'
 
-const User = createParamDecorator((field: keyof AccessTokenPayloadType | undefined, ctx) => {
+const User = createParamDecorator((field: keyof AccessTokenPayload | undefined, ctx) => {
   const request = ctx.switchToHttp().getRequest()
   return field ? request.user?.[field] : request.user
 })

@@ -1,6 +1,6 @@
 import { APP_GUARD_KEY } from '@common/constant/guard.constant'
 import { AccessTokenGuard } from '@common/guard/access-token.guard'
-import { AppGuardMetadataType, GuardType } from '@common/type/guard.type'
+import { AppGuardMetadata, GuardType } from '@common/type/guard.type'
 import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common'
 import { Reflector } from '@nestjs/core'
 
@@ -17,7 +17,7 @@ export class AppGuard implements CanActivate {
     }
   }
   async canActivate(context: ExecutionContext) {
-    const appGuardMetadata = this.reflector.getAllAndOverride<AppGuardMetadataType | undefined>(APP_GUARD_KEY, [
+    const appGuardMetadata = this.reflector.getAllAndOverride<AppGuardMetadata | undefined>(APP_GUARD_KEY, [
       context.getHandler(),
       context.getClass()
     ])

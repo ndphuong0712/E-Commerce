@@ -1,9 +1,6 @@
-import { UserRole } from 'prisma/generated/prisma'
-
 export type GuardType = 'None' | 'BearerToken'
-export type ConditionGuardType = 'And' | 'Or'
-export type RoleTypes = UserRole
-export type AppGuardMetadataType = {
+export type ConditionGuard = 'And' | 'Or'
+export type AppGuardMetadata = {
   guardTypes: GuardType[]
-  options: { condition: ConditionGuardType; roles: RoleTypes }
+  options: { condition: ConditionGuard }
 }

@@ -1,6 +1,6 @@
-import { PaginationType } from '@common/dto/pagination.dto'
+import { Pagination } from '@common/type/pagination.type'
 
-const customResponse = (data: unknown, pagination?: PaginationType) => {
+const customResponse = (data: unknown, pagination?: Pagination) => {
   return { data, pagination }
 }
 

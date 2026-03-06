@@ -1,9 +1,9 @@
-import { EnvType } from '@common/config/env.config'
+import { Env } from '@common/config/env.config'
 import {
-  AccessTokenPayloadType,
-  Login2FATokenPayloadType,
-  RefreshTokenPayloadType,
-  Setup2FATokenPayloadType
+  AccessTokenPayload,
+  Login2FATokenPayload,
+  RefreshTokenPayload,
+  Setup2FATokenPayload
 } from '@common/type/token.type'
 import { Injectable, UnauthorizedException } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
@@ -14,10 +14,10 @@ import { v4 as uuid } from 'uuid'
 export class TokenService {
   constructor(
     private readonly jwtService: JwtService,
-    private readonly configService: ConfigService<EnvType>
+    private readonly configService: ConfigService<Env>
   ) {}
 
-  generateAccessToken(payload: Pick<AccessTokenPayloadType, 'userId' | 'role'>) {
+  generateAccessToken(payload: Pick<AccessTokenPayload, 'userId' | 'roleId'>) {
     return this.jwtService.signAsync(
       { ...payload, uuid: uuid() },
       {
@@ -27,7 +27,7 @@ export class TokenService {
     )
   }
 
-  generateRefreshToken(payload: Pick<RefreshTokenPayloadType, 'userId'>) {
+  generateRefreshToken(payload: Pick<RefreshTokenPayload, 'userId'>) {
     return this.jwtService.signAsync(
       { ...payload, uuid: uuid() },
       {
@@ -37,7 +37,7 @@ export class TokenService {
     )
   }
 
-  async verifyAccessToken(token: string): Promise<AccessTokenPayloadType> {
+  async verifyAccessToken(token: string): Promise<AccessTokenPayload> {
     try {
       return await this.jwtService.verifyAsync(token, { secret: this.configService.get('ACCESS_TOKEN_SECRET') })
     } catch (err) {
@@ -45,7 +45,7 @@ export class TokenService {
     }
   }
 
-  async verifyRefreshToken(token: string): Promise<RefreshTokenPayloadType> {
+  async verifyRefreshToken(token: string): Promise<RefreshTokenPayload> {
     try {
       return await this.jwtService.verifyAsync(token, { secret: this.configService.get('REFRESH_TOKEN_SECRET') })
     } catch (err) {
@@ -53,11 +53,11 @@ export class TokenService {
     }
   }
 
-  decodeRefreshToken(token: string): RefreshTokenPayloadType {
+  decodeRefreshToken(token: string): RefreshTokenPayload {
     return this.jwtService.decode(token)
   }
 
-  generateSetup2FAToken(payload: Pick<Setup2FATokenPayloadType, 'userId' | 'totpSecret'>) {
+  generateSetup2FAToken(payload: Pick<Setup2FATokenPayload, 'userId' | 'totpSecret'>) {
     return this.jwtService.signAsync(
       { ...payload, uuid: uuid() },
       {
@@ -67,7 +67,7 @@ export class TokenService {
     )
   }
 
-  generateLogin2FAToken(payload: Pick<Login2FATokenPayloadType, 'userId'>) {
+  generateLogin2FAToken(payload: Pick<Login2FATokenPayload, 'userId'>) {
     return this.jwtService.signAsync(
       { ...payload, uuid: uuid() },
       {
@@ -77,7 +77,7 @@ export class TokenService {
     )
   }
 
-  async verifySetup2FAToken(token: string): Promise<Setup2FATokenPayloadType> {
+  async verifySetup2FAToken(token: string): Promise<Setup2FATokenPayload> {
     try {
       return await this.jwtService.verifyAsync(token, { secret: this.configService.get('SETUP_2FA_TOKEN_SECRET') })
     } catch (err) {
@@ -85,7 +85,7 @@ export class TokenService {
     }
   }
 
-  async verifyLogin2FAToken(token: string): Promise<Login2FATokenPayloadType> {
+  async verifyLogin2FAToken(token: string): Promise<Login2FATokenPayload> {
     try {
       return await this.jwtService.verifyAsync(token, { secret: this.configService.get('LOGIN_2FA_TOKEN_SECRET') })
     } catch (err) {

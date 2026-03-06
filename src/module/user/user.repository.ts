@@ -1,7 +1,45 @@
+import { Tx } from '@common/type/prisma.type'
+import { CreateUser, UpdatePasswordByEmail, UpdateTotpSecret } from '@module/user/user.type'
 import { Injectable } from '@nestjs/common'
+
 import { PrismaService } from '@shared/service/prisma.service'
 
 @Injectable()
 export class UserRepository {
   constructor(private readonly prismaService: PrismaService) {}
+
+  async create(data: CreateUser, tx: Tx = this.prismaService) {
+    try {
+      return await tx.user.create({
+        data: { email: data.email, password: data.password, name: data.name, roleId: data.roleId ?? 1 },
+        omit: { password: true }
+      })
+    } catch (err) {
+      if (err.code === 'P2002') {
+        return null
+      }
+      throw err
+    }
+  }
+
+  findByEmail(email: string, tx: Tx = this.prismaService) {
+    return tx.user.findUnique({ where: { email, deletedAt: null } })
+  }
+
+  findById(id: number) {
+    return this.prismaService.user.findUnique({ where: { id, deletedAt: null } })
+  }
+
+  async updatePasswordByEmail(data: UpdatePasswordByEmail, tx: Tx = this.prismaService) {
+    try {
+      return await tx.user.update({ where: { email: data.email, deletedAt: null }, data: { password: data.password } })
+    } catch (err) {
+      if (err.code === 'P2025') return null
+      throw err
+    }
+  }
+
+  updateTotpSecret(data: UpdateTotpSecret, tx: Tx = this.prismaService) {
+    return tx.user.update({ where: { id: data.id, deletedAt: null }, data: { totpSecret: data.totpSecret } })
+  }
 }

@@ -5,13 +5,13 @@
 // Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
 
 generator client {
-  provider = "prisma-client-js"
-  output   = "./generated/prisma"
+  provider        = "prisma-client"
+  output          = "./generated/prisma"
+  previewFeatures = ["partialIndexes"]
 }
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
 }
 
 model VerificationCode {
@@ -32,50 +32,66 @@ enum VerificationCodeType {
   DISABLE_2FA
 }
 
-model Language {
-  id        String    @id
+model Role {
+  id          Int       @id @default(autoincrement())
+  name        String
+  description String    @default("")
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  deletedAt   DateTime?
+
+  user        User[]
+  permissions Permission[]
+}
+
+model Permission {
+  id        Int        @id @default(autoincrement())
   name      String
-  createdAt DateTime  @default(now())
-  updatedAt DateTime  @updatedAt
+  path      String
+  method    HTTPMethod
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
   deletedAt DateTime?
 
-  shopTranslations    ShopTranslation[]
-  brandTranslations   BrandTranslation[]
-  categoryTranlations CategoryTranslation[]
+  roles Role[]
+
+  @@unique([path], where: { deletedAt: null })
 }
 
 model User {
   id          Int        @id @default(autoincrement())
-  email       String     @unique
+  email       String
   name        String
   password    String
   phoneNumber String?
-  avatar      String?
+  avatarId    Int?       @unique
+  roleId      Int
   totpSecret  String?
   status      UserStatus @default(ACTIVE)
-  role        UserRole   @default(USER)
   createdAt   DateTime   @default(now())
   updatedAt   DateTime   @updatedAt
   deletedAt   DateTime?
 
-  devices                 Device[]
-  addresses               Address[]
-  shops                   Shop[]
-  createdShopTranslations ShopTranslation[] @relation("User_ShopTranslation_Create")
-  updatedShopTranslations ShopTranslation[] @relation("User_ShopTranslation_Update")
-  shopEmployees           ShopEmployee[]
-  createdProducts         Product[]         @relation("User_Product_Create")
-  updatedProducts         Product[]         @relation("User_Product_Update")
-  createdVariants         Variant[]         @relation("Product_Variant_Create")
-  updatedVariants         Variant[]         @relation("Product_Variant_Update")
-  createdVariantOptions   VariantOption[]   @relation("User_VariantOption_Create")
-  updatedVariantOptions   VariantOption[]   @relation("User_VariantOption_Update")
-  orders                  Order[]           @relation("User_Order")
-  updatedOrders           Order[]           @relation("User_Order_Update")
-  cartItems               CartItem[]
-  reviews                 Review[]
-  conversations           Conversation[]
-  messages                Message[]
+  role                  Role            @relation(fields: [roleId], references: [id])
+  devices               Device[]
+  addresses             Address[]
+  shops                 Shop[]
+  shopEmployees         ShopEmployee[]
+  createdProducts       Product[]       @relation("User_Product_Create")
+  updatedProducts       Product[]       @relation("User_Product_Update")
+  createdVariants       Variant[]       @relation("Product_Variant_Create")
+  updatedVariants       Variant[]       @relation("Product_Variant_Update")
+  createdVariantOptions VariantOption[] @relation("User_VariantOption_Create")
+  updatedVariantOptions VariantOption[] @relation("User_VariantOption_Update")
+  orders                Order[]         @relation("User_Order")
+  updatedOrders         Order[]         @relation("User_Order_Update")
+  cartItems             CartItem[]
+  reviews               Review[]
+  conversations         Conversation[]
+  messages              Message[]
+  avatar                Media?          @relation(fields: [avatarId], references: [id])
+
+  @@unique([email], where: { deletedAt: null })
 }
 
 enum UserStatus {
@@ -83,32 +99,28 @@ enum UserStatus {
   BANNED
 }
 
-enum UserRole {
-  ADMIN
-  USER
-}
-
 model RefreshToken {
-  id        Int      @id @default(autoincrement())
-  deviceId  Int      @unique
-  token     String   @unique
+  id        Int       @id @default(autoincrement())
+  deviceId  Int
+  token     String    @unique
+  revokedAt DateTime?
   expiresAt DateTime
-  createdAt DateTime @updatedAt
+  createdAt DateTime  @updatedAt
 
   device Device @relation(fields: [deviceId], references: [id])
 }
 
 model Device {
-  id             Int      @id @default(autoincrement())
-  userId         Int
-  userAgent      String
-  ip             String
-  isActive       Boolean  @default(true)
-  lastActivityAt DateTime @updatedAt
-  createdAt      DateTime @default(now())
+  id           Int      @id @default(autoincrement())
+  userId       Int
+  userAgent    String
+  ip           String
+  isActive     Boolean  @default(true)
+  lastActiveAt DateTime @updatedAt
+  createdAt    DateTime @default(now())
 
-  refreshToken RefreshToken?
-  user         User          @relation(fields: [userId], references: [id])
+  refreshToken RefreshToken[]
+  user         User           @relation(fields: [userId], references: [id])
 }
 
 model Address {
@@ -124,20 +136,21 @@ model Address {
 }
 
 model Shop {
-  id        Int        @id @default(autoincrement())
-  ownerId   Int
-  name      String
-  logo      String?
-  address   String
-  status    ShopStatus @default(ACTIVE)
-  createdAt DateTime   @default(now())
-  updatedAt DateTime   @updatedAt
+  id          Int        @id @default(autoincrement())
+  ownerId     Int
+  name        String
+  description String     @default("")
+  logoId      Int?       @unique
+  address     String
+  status      ShopStatus @default(ACTIVE)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
 
-  owner            User              @relation(fields: [ownerId], references: [id])
-  shopTranslations ShopTranslation[]
-  shopEmployees    ShopEmployee[]
-  products         Product[]
-  conversations    Conversation[]
+  owner         User           @relation(fields: [ownerId], references: [id])
+  shopEmployees ShopEmployee[]
+  products      Product[]
+  conversations Conversation[]
+  logo          Media?         @relation(fields: [logoId], references: [id])
 }
 
 enum ShopStatus {
@@ -146,33 +159,18 @@ enum ShopStatus {
   BANNED
 }
 
-model ShopTranslation {
-  id          Int       @id @default(autoincrement())
-  shopId      Int
-  languageId  String
-  description String
-  createdById Int
-  updatedById Int
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
-  deletedAt   DateTime?
-
-  shop      Shop     @relation(fields: [shopId], references: [id])
-  language  Language @relation(fields: [languageId], references: [id])
-  createdBy User     @relation("User_ShopTranslation_Create", fields: [createdById], references: [id])
-  updatedBy User     @relation("User_ShopTranslation_Update", fields: [updatedById], references: [id])
-
-  @@unique([shopId, languageId])
-}
-
 model ShopPermission {
-  id          Int        @id @default(autoincrement())
-  name        String     @unique
-  description String
-  path        String
-  method      HTTPMethod
+  id        Int        @id @default(autoincrement())
+  name      String
+  path      String
+  method    HTTPMethod
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  deletedAt DateTime?
 
   shopRoles ShopRole[]
+
+  @@unique([path], where: { deletedAt: null })
 }
 
 enum HTTPMethod {
@@ -183,9 +181,12 @@ enum HTTPMethod {
 }
 
 model ShopRole {
-  id          Int    @id @default(autoincrement())
-  name        String @unique
-  description String
+  id          Int       @id @default(autoincrement())
+  name        String
+  description String    @default("")
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  deletedAt   DateTime?
 
   shopEmployees   ShopEmployee[]
   shopPermissions ShopPermission[]
@@ -209,62 +210,30 @@ model ShopEmployee {
 model Brand {
   id        Int       @id @default(autoincrement())
   name      String
-  logo      String?
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
   deletedAt DateTime?
 
-  brandTranslation BrandTranslation[]
-  products         Product[]
-}
-
-model BrandTranslation {
-  id          Int       @id @default(autoincrement())
-  brandId     Int
-  languageId  String
-  description String
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
-  deletedAt   DateTime?
-
-  brand    Brand    @relation(fields: [brandId], references: [id])
-  language Language @relation(fields: [languageId], references: [id])
-
-  @@unique([brandId, languageId])
+  products Product[]
 }
 
 model Category {
   id               Int       @id @default(autoincrement())
+  name             String
   parentCategoryId Int?
   createdAt        DateTime  @default(now())
   updatedAt        DateTime  @updatedAt
   deletedAt        DateTime?
 
-  parentCategory       Category?             @relation("ParentCategory", fields: [parentCategoryId], references: [id])
-  childrenCategory     Category[]            @relation("ParentCategory")
-  categoryTranslations CategoryTranslation[]
-  products             Product[]
-}
-
-model CategoryTranslation {
-  id         Int       @id @default(autoincrement())
-  categoryId Int
-  languageId String
-  name       String
-  createdAt  DateTime  @default(now())
-  updatedAt  DateTime  @updatedAt
-  deletedAt  DateTime?
-
-  category Category @relation(fields: [categoryId], references: [id])
-  language Language @relation(fields: [languageId], references: [id])
-
-  @@unique([categoryId, languageId])
+  parentCategory   Category?  @relation("ParentCategory", fields: [parentCategoryId], references: [id])
+  childrenCategory Category[] @relation("ParentCategory")
+  products         Product[]
 }
 
 model Product {
   id           Int       @id @default(autoincrement())
   name         String
-  description  String
+  description  String    @default("")
   basePrice    Float
   virtualPrice Float
   brandId      Int?
@@ -322,7 +291,7 @@ model SKU {
   value     String
   price     Float
   stock     Int
-  image     String?
+  imageId   Int       @unique
   productId Int
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
@@ -332,6 +301,7 @@ model SKU {
   productSKUSnapshots ProductSKUSnapshot[]
   cartItems           CartItem[]
   variantOptions      VariantOption[]
+  image               Media                @relation(fields: [imageId], references: [id])
 }
 
 model ProductSKUSnapshot {
@@ -339,13 +309,14 @@ model ProductSKUSnapshot {
   productName String
   price       Float
   skuValue    String
-  image       String?
+  imageId     Int      @unique
   version     Int
   skuId       Int
   createdAt   DateTime @default(now())
 
   sku        SKU         @relation(fields: [skuId], references: [id])
   orderItems OrderItem[]
+  image      Media       @relation(fields: [imageId], references: [id])
 
   @@unique([skuId, version])
 }
@@ -456,12 +427,16 @@ model Message {
 }
 
 model Media {
-  id           Int           @id @default(autoincrement())
-  type         MediaType
-  url          String
-  productMedia ProductMedia?
-  reviewMedia  ReviewMedia?
-  messageMedia MessageMedia?
+  id                 Int                 @id @default(autoincrement())
+  type               MediaType
+  url                String
+  productMedia       ProductMedia?
+  reviewMedia        ReviewMedia?
+  messageMedia       MessageMedia?
+  user               User?
+  shop               Shop?
+  sku                SKU?
+  productSKUSnapShot ProductSKUSnapshot?
 }
 
 enum MediaType {

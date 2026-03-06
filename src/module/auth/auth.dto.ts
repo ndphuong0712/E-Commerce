@@ -1,42 +1,14 @@
-import UserSchema from '@common/model/user.model'
-import VerificationCodeSchema from '@common/model/verification-code.model'
-import { exclusiveFields, matchFields } from '@common/utils/zod-helper'
+import {
+  Disable2FABodySchema,
+  ForgotPasswordBodySchema,
+  Login2FABodySchema,
+  LoginBodySchema,
+  RefreshTokenBodySchema,
+  RegisterBodySchema,
+  SendOtpBodySchema,
+  Verify2FABodySchema
+} from '@module/auth/auth.schema'
 import { createZodDto } from 'nestjs-zod'
-import z from 'zod'
-
-const SendOtpBodySchema = VerificationCodeSchema.pick({ email: true, type: true })
-const RegisterBodySchema = UserSchema.pick({ email: true, password: true, name: true })
-  .extend({ confirmPassword: z.string(), code: z.string() })
-  .superRefine(matchFields('password', 'confirmPassword', 'Passwords do not match'))
-const LoginBodySchema = UserSchema.pick({ email: true, password: true })
-const RefreshTokenBodySchema = z.object({ refreshToken: z.string() })
-const ForgotPasswordBodySchema = UserSchema.pick({ email: true })
-  .extend({
-    code: z.string(),
-    newPassword: z.string().min(6),
-    confirmNewPassword: z.string()
-  })
-  .superRefine(matchFields('newPassword', 'confirmNewPassword', 'Passwords do not match'))
-const Verify2FABodySchema = z.object({ token: z.string(), totpCode: z.string() })
-const Login2FABodySchema = z
-  .object({ token: z.string(), totpCode: z.string().optional(), code: z.string().optional() })
-  .superRefine(exclusiveFields('totpCode', 'code'))
-const Disable2FABodySchema = Login2FABodySchema.pick({ totpCode: true, code: true }).superRefine(
-  exclusiveFields('totpCode', 'code')
-)
-
-export type SendOtpBodyType = z.infer<typeof SendOtpBodySchema>
-export type RegisterBodyType = z.infer<typeof RegisterBodySchema>
-export type LoginBodyType = z.infer<typeof LoginBodySchema>
-export type RefreshTokenBodyType = z.infer<typeof RefreshTokenBodySchema>
-export type GoogleCallbackQueryType = {
-  code: any
-  error: any
-}
-export type ForgotPasswordBodyType = z.infer<typeof ForgotPasswordBodySchema>
-export type Verify2FABodyType = z.infer<typeof Verify2FABodySchema>
-export type Login2FABodyType = z.infer<typeof Login2FABodySchema>
-export type Disable2FABodyType = z.infer<typeof Disable2FABodySchema>
 
 export class SendOtpBodyDto extends createZodDto(SendOtpBodySchema) {}
 export class RegisterBodyDto extends createZodDto(RegisterBodySchema) {}

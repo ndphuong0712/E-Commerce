@@ -3,7 +3,6 @@ import { AuthService } from '@module/auth/auth.service'
 import {
   Disable2FABodyDto,
   ForgotPasswordBodyDto,
-  GoogleCallbackQueryType,
   Login2FABodyDto,
   LoginBodyDto,
   LogoutAllBodyDto,
@@ -17,7 +16,7 @@ import customResponse from '@common/utils/custom-response'
 import UserAgent from '@common/decorator/user-agent.decorator'
 import EnableGuards from '@common/decorator/enable-guards.decorator'
 import User from '@common/decorator/user.decorator'
-
+import { GoogleCallbackQuery } from '@module/auth/auth.type'
 @Controller('auth')
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
@@ -41,8 +40,8 @@ export class AuthController {
   }
 
   @Post('refresh-token')
-  async refreshToken(@Body() body: RefreshTokenBodyDto, @UserAgent() userAgent: string, @Ip() ip: string) {
-    const data = await this.authService.refreshToken({ ...body, userAgent, ip })
+  async refreshToken(@Body() body: RefreshTokenBodyDto, @Ip() ip: string) {
+    const data = await this.authService.refreshToken({ ...body, ip })
     return customResponse(data)
   }
 
@@ -52,9 +51,10 @@ export class AuthController {
     return customResponse(data)
   }
 
+  @EnableGuards(['BearerToken'])
   @Post('logout-all')
-  async logoutAll(@Body() body: LogoutAllBodyDto) {
-    const data = await this.authService.logoutAll(body.refreshToken)
+  async logoutAll(@User('userId') userId: number) {
+    const data = await this.authService.logoutAll(userId)
     return customResponse(data)
   }
 
@@ -73,7 +73,7 @@ export class AuthController {
 
   @Get('google/callback')
   @Redirect()
-  async googleCallback(@Query() query: GoogleCallbackQueryType, @UserAgent() userAgent: string, @Ip() ip: string) {
+  async googleCallback(@Query() query: GoogleCallbackQuery, @UserAgent() userAgent: string, @Ip() ip: string) {
     const url = await this.authService.googleCallback(query, userAgent, ip)
     return { url }
   }

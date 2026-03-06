@@ -23,7 +23,7 @@ const envSchema = z.object({
   TOTP_PERIOD: z.coerce.number().int().min(15).max(60)
 })
 
-export type EnvType = z.infer<typeof envSchema>
+export type Env = z.infer<typeof envSchema>
 
 export const validateEnv = (config: Record<string, unknown>) => {
   const result = envSchema.safeParse(config)
