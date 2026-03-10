@@ -55,7 +55,7 @@ model Permission {
 
   roles Role[]
 
-  @@unique([path], where: { deletedAt: null })
+  @@unique([path, method], where: { deletedAt: null })
 }
 
 model User {
@@ -170,7 +170,7 @@ model ShopPermission {
 
   shopRoles ShopRole[]
 
-  @@unique([path], where: { deletedAt: null })
+  @@unique([path, method], where: { deletedAt: null })
 }
 
 enum HTTPMethod {

@@ -13,6 +13,8 @@ import { ResponseInterceptor } from '@common/interceptor/response.interceptor'
 import { AllExceptionsFilter } from '@common/exception-filter/all-exceptions.filter'
 import { AppGuard } from '@common/guard/app.guard'
 import { AccessTokenGuard } from '@common/guard/access-token.guard'
+import { PermissionModule } from './module/permission/permission.module';
+import { RoleModule } from './module/role/role.module';
 
 @Module({
   imports: [
@@ -22,7 +24,9 @@ import { AccessTokenGuard } from '@common/guard/access-token.guard'
     }),
     SharedModule,
     AuthModule,
-    UserModule
+    UserModule,
+    PermissionModule,
+    RoleModule
   ],
   controllers: [AppController],
   providers: [

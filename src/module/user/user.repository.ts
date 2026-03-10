@@ -1,3 +1,4 @@
+import { DuplicateError } from '@common/error/duplicate.error'
 import { Tx } from '@common/type/prisma.type'
 import { CreateUser, UpdatePasswordByEmail, UpdateTotpSecret } from '@module/user/user.type'
 import { Injectable } from '@nestjs/common'
@@ -15,9 +16,7 @@ export class UserRepository {
         omit: { password: true }
       })
     } catch (err) {
-      if (err.code === 'P2002') {
-        return null
-      }
+      if (err.code === 'P2002') throw new DuplicateError()
       throw err
     }
   }

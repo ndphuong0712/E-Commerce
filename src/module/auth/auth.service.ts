@@ -35,6 +35,7 @@ import { google } from 'googleapis'
 import { DeviceRepository } from '@module/auth/device.repository'
 import { RefreshTokenRepository } from '@module/auth/refresh-token.repository'
 import { User } from '@module/user/user.type'
+import { DuplicateError } from '@common/error/duplicate.error'
 
 @Injectable()
 export class AuthService {
@@ -85,12 +86,15 @@ export class AuthService {
     body.password = hash
 
     const data = await this.prismaService.$transaction(async (tx) => {
-      const user = await this.userService.createUser(body, tx)
-      if (!user) {
-        throw new UnprocessableEntityException({ error: { email: 'Email already exists' } })
+      try {
+        const user = await this.userService.createUser(body, tx)
+        await this.verificationCodeRepository.delete(verificationCode.id, tx)
+        return user
+      } catch (err) {
+        if (err instanceof DuplicateError)
+          throw new UnprocessableEntityException({ error: { email: 'Email already exists' } })
+        throw err
       }
-      await this.verificationCodeRepository.delete(verificationCode.id, tx)
-      return user
     })
     return data
   }
@@ -224,9 +228,11 @@ export class AuthService {
     const { accessToken, refreshToken } = await this.prismaService.$transaction(async (tx) => {
       let user: User | null | Omit<User, 'password'> = await this.userService.findUserByEmail(data.email!, tx)
       if (!user) {
-        user = await this.userService.createUser({ name: data.name!, email: data.email!, password: '' }, tx)
-        if (!user) {
-          user = await this.userService.findUserByEmail(data.email!, tx)
+        try {
+          user = await this.userService.createUser({ name: data.name!, email: data.email!, password: '' }, tx)
+        } catch (err) {
+          if (err instanceof DuplicateError) user = await this.userService.findUserByEmail(data.email!, tx)
+          else throw err
         }
       }
       if (!user) {

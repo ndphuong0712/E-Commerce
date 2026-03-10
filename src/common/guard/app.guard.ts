@@ -12,7 +12,6 @@ export class AppGuard implements CanActivate {
     private readonly accessTokenGuard: AccessTokenGuard
   ) {
     this.guardMap = {
-      None: { canActivate: () => true },
       BearerToken: this.accessTokenGuard
     }
   }
