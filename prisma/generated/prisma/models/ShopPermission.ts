@@ -248,17 +248,18 @@ export type ShopPermissionOrderByWithRelationInput = {
 
 export type ShopPermissionWhereUniqueInput = Prisma.AtLeast<{
   id?: number
-  path?: string
+  path_method?: Prisma.ShopPermissionPathMethodCompoundUniqueInput
   AND?: Prisma.ShopPermissionWhereInput | Prisma.ShopPermissionWhereInput[]
   OR?: Prisma.ShopPermissionWhereInput[]
   NOT?: Prisma.ShopPermissionWhereInput | Prisma.ShopPermissionWhereInput[]
   name?: Prisma.StringFilter<"ShopPermission"> | string
+  path?: Prisma.StringFilter<"ShopPermission"> | string
   method?: Prisma.EnumHTTPMethodFilter<"ShopPermission"> | $Enums.HTTPMethod
   createdAt?: Prisma.DateTimeFilter<"ShopPermission"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ShopPermission"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"ShopPermission"> | Date | string | null
   shopRoles?: Prisma.ShopRoleListRelationFilter
-}, "id" | "path">
+}, "id" | "path_method">
 
 export type ShopPermissionOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -357,6 +358,11 @@ export type ShopPermissionUncheckedUpdateManyInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type ShopPermissionPathMethodCompoundUniqueInput = {
+  path: string
+  method: $Enums.HTTPMethod
 }
 
 export type ShopPermissionCountOrderByAggregateInput = {

@@ -1,5 +1,5 @@
 import { DuplicateError } from '@common/error/duplicate.error'
-import { PagiinationQuery } from '@common/type/pagination.type'
+import { PaginationQuery } from '@common/type/pagination.type'
 import { CreatePermission, UpdatePermission } from '@module/permission/permission.type'
 import { Injectable } from '@nestjs/common'
 import { PrismaService } from '@shared/service/prisma.service'
@@ -10,7 +10,7 @@ export class PermissionRepository {
 
   async create(data: CreatePermission) {
     try {
-      return await this.prismaService.permission.create({ data })
+      return await this.prismaService.permission.create({ data: { ...data, module: 'custom' } })
     } catch (err) {
       if (err.code === 'P2002') throw new DuplicateError()
       throw err
@@ -34,7 +34,7 @@ export class PermissionRepository {
     }
   }
 
-  async findList(query: PagiinationQuery) {
+  async findList(query: PaginationQuery) {
     const [items, total] = await Promise.all([
       this.prismaService.permission.findMany({
         where: { deletedAt: null },
@@ -56,5 +56,9 @@ export class PermissionRepository {
       if (err.code === 'P2025') return null
       throw err
     }
+  }
+
+  findByIds(ids: number[]) {
+    return this.prismaService.permission.findMany({ where: { id: { in: ids }, deletedAt: null } })
   }
 }

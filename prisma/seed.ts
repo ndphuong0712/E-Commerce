@@ -16,14 +16,16 @@ async function main() {
   const passwordService = app.get(PasswordService)
 
   // permission
-  const availableRoutes: { path: string; method: Permission['method']; name: string }[] = server.router.stack
-    .filter((layer) => layer.route)
-    .map((layer) => {
-      const path = layer.route.path
-      const method = Object.keys(layer.route.methods)[0].toUpperCase()
-      return { path, method, name: `${method}-${path}` }
-    })
-  const permissionsInDb = await prismaService.permission.findMany()
+  const availableRoutes: { path: string; method: Permission['method']; name: string; module: string }[] =
+    server.router.stack
+      .filter((layer) => layer.route)
+      .map((layer) => {
+        const path: string = layer.route.path
+        const method = Object.keys(layer.route.methods)[0].toUpperCase()
+        const module = path.split('/')[1]
+        return { path, method, name: `${method}-${path}`, module: module === '' ? 'root' : module }
+      })
+  const permissionsInDb = await prismaService.permission.findMany({ where: { deletedAt: null } })
   const availableRoutesMap = availableRoutes.reduce((acc, item) => {
     acc[`${item.method}-${item.path}`] = item
     return acc
@@ -42,26 +44,35 @@ async function main() {
   }
 
   // role
-  const roles = await prismaService.role.findMany()
-  if (roles.length === 0) {
-    await prismaService.role.createMany({ data: [{ name: 'user' }, { name: 'admin' }] })
-  }
+  const permissions = await prismaService.permission.findMany({ where: { deletedAt: null } })
+  const userRole = await prismaService.role.upsert({
+    where: { name: 'user', deletedAt: null },
+    update: {},
+    create: { name: 'user' }
+  })
+  const adminRole = await prismaService.role.upsert({
+    where: { name: 'admin', deletedAt: null },
+    update: { permissions: { set: permissions.map((item) => ({ id: item.id })) } },
+    create: { name: 'admin' }
+  })
 
   // user
-  const users = await prismaService.user.findMany({ where: { email: { in: ['admin@gmail.com', 'test@gmail.com'] } } })
+  const users = await prismaService.user.findMany({
+    where: { email: { in: ['admin@gmail.com', 'test@gmail.com'] }, deletedAt: null }
+  })
   if (users.length === 0) {
     await prismaService.user.createMany({
       data: [
         {
           email: 'admin@gmail.com',
           name: 'admin',
-          roleId: 2,
+          roleId: adminRole.id,
           password: passwordService.hash('123456')
         },
         {
           email: 'test@gmail.com',
           name: 'test',
-          roleId: 1,
+          roleId: userRole.id,
           password: passwordService.hash('123456')
         }
       ]

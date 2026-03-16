@@ -241,17 +241,17 @@ export type ShopRoleOrderByWithRelationInput = {
 
 export type ShopRoleWhereUniqueInput = Prisma.AtLeast<{
   id?: number
+  name?: string
   AND?: Prisma.ShopRoleWhereInput | Prisma.ShopRoleWhereInput[]
   OR?: Prisma.ShopRoleWhereInput[]
   NOT?: Prisma.ShopRoleWhereInput | Prisma.ShopRoleWhereInput[]
-  name?: Prisma.StringFilter<"ShopRole"> | string
   description?: Prisma.StringFilter<"ShopRole"> | string
   createdAt?: Prisma.DateTimeFilter<"ShopRole"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ShopRole"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"ShopRole"> | Date | string | null
   shopEmployees?: Prisma.ShopEmployeeListRelationFilter
   shopPermissions?: Prisma.ShopPermissionListRelationFilter
-}, "id">
+}, "id" | "name">
 
 export type ShopRoleOrderByWithAggregationInput = {
   id?: Prisma.SortOrder

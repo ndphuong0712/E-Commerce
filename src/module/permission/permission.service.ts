@@ -1,5 +1,5 @@
 import { DuplicateError } from '@common/error/duplicate.error'
-import { PagiinationQuery } from '@common/type/pagination.type'
+import { PaginationQuery } from '@common/type/pagination.type'
 import { PermissionRepository } from '@module/permission/permission.repository'
 import { CreatePermission, UpdatePermission } from '@module/permission/permission.type'
 import { Injectable, NotFoundException, UnprocessableEntityException } from '@nestjs/common'
@@ -44,7 +44,7 @@ export class PermissionService {
     }
   }
 
-  findList(query: PagiinationQuery) {
+  findList(query: PaginationQuery) {
     return this.permissionRepository.findList(query)
   }
 
@@ -52,5 +52,9 @@ export class PermissionService {
     const permission = await this.permissionRepository.delete(id)
     if (!permission) throw new NotFoundException({ error: 'Permission not found' })
     return permission
+  }
+
+  findByIds(ids: number[]) {
+    return this.permissionRepository.findByIds(ids)
   }
 }

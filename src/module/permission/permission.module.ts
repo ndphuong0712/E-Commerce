@@ -5,6 +5,7 @@ import { PermissionRepository } from '@module/permission/permission.repository'
 
 @Module({
   controllers: [PermissionController],
-  providers: [PermissionService, PermissionRepository]
+  providers: [PermissionService, PermissionRepository],
+  exports: [PermissionService]
 })
 export class PermissionModule {}

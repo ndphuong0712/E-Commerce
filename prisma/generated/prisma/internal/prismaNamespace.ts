@@ -2571,6 +2571,7 @@ export const PermissionScalarFieldEnum = {
   name: 'name',
   path: 'path',
   method: 'method',
+  module: 'module',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'

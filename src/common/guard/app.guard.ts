@@ -43,7 +43,7 @@ export class AppGuard implements CanActivate {
           lastError = err
         }
       }
-      return false
+      throw lastError
     }
   }
 }
