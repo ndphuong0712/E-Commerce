@@ -1,7 +1,8 @@
 import { Tx } from '@common/type/prisma.type'
+import { UpdateMyProfile } from '@module/profile/profile.type'
 import { UserRepository } from '@module/user/user.repository'
 import { CreateUser, UpdatePasswordByEmail, UpdateTotpSecret } from '@module/user/user.type'
-import { ForbiddenException, Injectable, UnauthorizedException } from '@nestjs/common'
+import { ForbiddenException, Injectable, NotFoundException, UnauthorizedException } from '@nestjs/common'
 
 @Injectable()
 export class UserService {
@@ -14,7 +15,18 @@ export class UserService {
   async getActiveUserOrThrow(id: number) {
     const user = await this.userRepository.findById(id)
     if (!user) {
-      throw new UnauthorizedException({ error: 'User not found' })
+      throw new NotFoundException({ error: 'User not found' })
+    }
+    if (user.status === 'BANNED') {
+      throw new ForbiddenException({ error: 'User has been banned' })
+    }
+    return user
+  }
+
+  async getActiveProfileOrThrow(id: number) {
+    const user = await this.userRepository.findProfileById(id)
+    if (!user) {
+      throw new NotFoundException({ error: 'User not found' })
     }
     if (user.status === 'BANNED') {
       throw new ForbiddenException({ error: 'User has been banned' })
@@ -32,5 +44,13 @@ export class UserService {
 
   updateTotpSecret(data: UpdateTotpSecret, tx?: Tx) {
     return this.userRepository.updateTotpSecret(data, tx)
+  }
+
+  updateProfile(id: number, input: UpdateMyProfile) {
+    return this.userRepository.updateProfile(id, input)
+  }
+
+  updatePassword(id: number, password: string) {
+    return this.userRepository.updatePassword(id, password)
   }
 }
