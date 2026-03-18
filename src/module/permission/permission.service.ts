@@ -44,8 +44,8 @@ export class PermissionService {
     }
   }
 
-  findList(query: PaginationQuery) {
-    return this.permissionRepository.findList(query)
+  findAll() {
+    return this.permissionRepository.findAll()
   }
 
   async delete(id: number) {

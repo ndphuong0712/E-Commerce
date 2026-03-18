@@ -34,16 +34,10 @@ export class PermissionRepository {
     }
   }
 
-  async findList(query: PaginationQuery) {
-    const [items, total] = await Promise.all([
-      this.prismaService.permission.findMany({
-        where: { deletedAt: null },
-        skip: (query.page - 1) * query.limit,
-        take: query.limit
-      }),
-      this.prismaService.permission.count({ where: { deletedAt: null } })
-    ])
-    return { items, total }
+  findAll() {
+    return this.prismaService.permission.findMany({
+      where: { deletedAt: null }
+    })
   }
 
   async delete(id: number) {

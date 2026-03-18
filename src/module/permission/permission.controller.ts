@@ -29,9 +29,9 @@ export class PermissionController {
   }
 
   @Get()
-  async findList(@Query() query: PaginationQueryDto) {
-    const { items, total } = await this.permissionService.findList(query)
-    return customResponse(items, { ...query, total })
+  async findAll() {
+    const data = await this.permissionService.findAll()
+    return customResponse(data)
   }
 
   @Delete(':id')
