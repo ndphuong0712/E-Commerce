@@ -28,7 +28,7 @@ export class RoleService {
     }
   }
 
-  async findById(id: number) {
+  async getById(id: number) {
     const role = await this.roleRepository.findById(id)
     if (!role) throw new NotFoundException({ error: 'Role not found' })
     return role

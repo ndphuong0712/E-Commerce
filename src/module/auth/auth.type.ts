@@ -39,7 +39,7 @@ export type CreateDevice = Pick<Device, 'userAgent' | 'ip' | 'userId'>
 export type CreateRefreshToken = Pick<RefreshToken, 'deviceId' | 'expiresAt' | 'token'>
 export type RefreshTokenBody = z.infer<typeof RefreshTokenBodySchema>
 export type RefreshTokenInput = RefreshTokenBody & Pick<Device, 'ip'>
-export type UpdateDevice = { data: Partial<Pick<Device, 'ip' | 'isActive'>>; id: number }
+export type UpdateDevice = Partial<Pick<Device, 'ip' | 'isActive'>>
 export type GoogleCallbackQuery = {
   code: any
   error: any

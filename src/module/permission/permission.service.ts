@@ -22,7 +22,7 @@ export class PermissionService {
     }
   }
 
-  async findById(id: number) {
+  async getById(id: number) {
     const permission = await this.permissionRepository.findById(id)
     if (!permission) throw new NotFoundException({ error: 'Permission not found' })
     return permission

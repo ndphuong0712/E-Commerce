@@ -17,13 +17,13 @@ export class RoleController {
   }
 
   @Get(':id')
-  async findById(@Param('id', ParseIntPipe) id: number) {
-    const data = await this.roleService.findById(id)
+  async getById(@Param('id', ParseIntPipe) id: number) {
+    const data = await this.roleService.getById(id)
     return customResponse(data)
   }
 
   @Get()
-  async findList(@Query() query: PaginationQueryDto) {
+  async getList(@Query() query: PaginationQueryDto) {
     const { items, total } = await this.roleService.findList(query)
     return customResponse(items, { ...query, total })
   }

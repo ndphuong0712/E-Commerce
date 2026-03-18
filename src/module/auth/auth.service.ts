@@ -20,6 +20,7 @@ import {
   BadRequestException,
   ForbiddenException,
   Injectable,
+  NotFoundException,
   UnauthorizedException,
   UnprocessableEntityException
 } from '@nestjs/common'
@@ -87,7 +88,7 @@ export class AuthService {
 
     const data = await this.prismaService.$transaction(async (tx) => {
       try {
-        const user = await this.userService.createUser(body, tx)
+        const user = await this.userService.create(body, tx)
         await this.verificationCodeRepository.delete(verificationCode.id, tx)
         return user
       } catch (err) {
@@ -156,7 +157,8 @@ export class AuthService {
       if (!revokedRefreshToken) {
         throw new UnauthorizedException({ error: 'Invalid refresh token' })
       }
-      await this.deviceRepository.update({ id: refreshTokenDb.deviceId, data: { ip: input.ip } }, tx)
+      const device = await this.deviceRepository.update(refreshTokenDb.deviceId, { ip: input.ip }, tx)
+      if (!device) throw new NotFoundException({ error: 'Device not found' })
       await this.refreshTokenRepository.create(
         {
           deviceId: refreshTokenDb.deviceId,
@@ -176,7 +178,8 @@ export class AuthService {
     }
     await this.prismaService.$transaction(async (tx) => {
       await this.refreshTokenRepository.revokeAllByDeviceId(refreshTokenDb.deviceId, tx)
-      await this.deviceRepository.update({ id: refreshTokenDb.deviceId, data: { isActive: false } }, tx)
+      const device = await this.deviceRepository.update(refreshTokenDb.deviceId, { isActive: false }, tx)
+      if (!device) throw new NotFoundException({ error: 'Device not found' })
     })
     return { message: 'Logout successfully' }
   }
@@ -229,7 +232,7 @@ export class AuthService {
       let user: User | null | Omit<User, 'password'> = await this.userService.findUserByEmail(data.email!, tx)
       if (!user) {
         try {
-          user = await this.userService.createUser({ name: data.name!, email: data.email!, password: '' }, tx)
+          user = await this.userService.create({ name: data.name!, email: data.email!, password: '' }, tx)
         } catch (err) {
           if (err instanceof DuplicateError) user = await this.userService.findUserByEmail(data.email!, tx)
           else throw err
@@ -284,7 +287,7 @@ export class AuthService {
       throw new BadRequestException({ error: '2FA is already enabled' })
     }
     this.verifyTotpCodeOrThrow({ email: user.email, totpSecret: payload.totpSecret, totpCode: input.totpCode })
-    await this.userService.updateTotpSecret({ id: user.id, totpSecret: payload.totpSecret })
+    await this.userService.updateTotpSecret(user.id, payload.totpSecret)
     return { message: '2FA has been enabled successfully' }
   }
 
@@ -358,7 +361,7 @@ export class AuthService {
           throw new UnprocessableEntityException({ error: { code: 'Invalid code' } })
         }
       }
-      await this.userService.updateTotpSecret({ id: user.id, totpSecret: null }, tx)
+      await this.userService.updateTotpSecret(user.id, null, tx)
     })
     return { message: '2FA disabled successfully' }
   }

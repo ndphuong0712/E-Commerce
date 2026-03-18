@@ -1,8 +1,8 @@
 import { Tx } from '@common/type/prisma.type'
 import { UpdateMyProfile } from '@module/profile/profile.type'
 import { UserRepository } from '@module/user/user.repository'
-import { CreateUser, UpdatePasswordByEmail, UpdateTotpSecret } from '@module/user/user.type'
-import { ForbiddenException, Injectable, NotFoundException, UnauthorizedException } from '@nestjs/common'
+import { CreateUser, UpdatePasswordByEmail } from '@module/user/user.type'
+import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/common'
 
 @Injectable()
 export class UserService {
@@ -34,7 +34,7 @@ export class UserService {
     return user
   }
 
-  createUser(data: CreateUser, tx?: Tx) {
+  create(data: CreateUser, tx?: Tx) {
     return this.userRepository.create(data, tx)
   }
 
@@ -42,8 +42,8 @@ export class UserService {
     return this.userRepository.updatePasswordByEmail(data, tx)
   }
 
-  updateTotpSecret(data: UpdateTotpSecret, tx?: Tx) {
-    return this.userRepository.updateTotpSecret(data, tx)
+  updateTotpSecret(id: number, totpSecret: string | null, tx?: Tx) {
+    return this.userRepository.updateTotpSecret(id, totpSecret, tx)
   }
 
   updateProfile(id: number, input: UpdateMyProfile) {

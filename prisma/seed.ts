@@ -45,34 +45,45 @@ async function main() {
 
   // role
   const permissions = await prismaService.permission.findMany({ where: { deletedAt: null } })
+  const adminRole = await prismaService.role.upsert({
+    where: { name: 'admin', deletedAt: null },
+    update: { permissions: { set: permissions.map((item) => ({ id: item.id })) } },
+    create: { name: 'admin', permissions: { connect: permissions.map((item) => ({ id: item.id })) } }
+  })
+  const operatorRole = await prismaService.role.upsert({
+    where: { name: 'operator', deletedAt: null },
+    update: {},
+    create: { name: 'operator' }
+  })
   const userRole = await prismaService.role.upsert({
     where: { name: 'user', deletedAt: null },
     update: {},
     create: { name: 'user' }
   })
-  const adminRole = await prismaService.role.upsert({
-    where: { name: 'admin', deletedAt: null },
-    update: { permissions: { set: permissions.map((item) => ({ id: item.id })) } },
-    create: { name: 'admin' }
-  })
 
   // user
   const users = await prismaService.user.findMany({
-    where: { email: { in: ['admin@gmail.com', 'test@gmail.com'] }, deletedAt: null }
+    where: { email: { in: ['admin@dp.com', 'user@dp.com', 'operator@dp.com'] }, deletedAt: null }
   })
   if (users.length === 0) {
     await prismaService.user.createMany({
       data: [
         {
-          email: 'admin@gmail.com',
+          email: 'admin@dp.com',
           name: 'admin',
           roleId: adminRole.id,
           password: passwordService.hash('123456')
         },
         {
-          email: 'test@gmail.com',
-          name: 'test',
+          email: 'user@dp.com',
+          name: 'user',
           roleId: userRole.id,
+          password: passwordService.hash('123456')
+        },
+        {
+          email: 'operator@dp.com',
+          name: 'operator',
+          roleId: operatorRole.id,
           password: passwordService.hash('123456')
         }
       ]

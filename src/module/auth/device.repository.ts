@@ -11,8 +11,13 @@ export class DeviceRepository {
     return tx.device.create({ data })
   }
 
-  update(data: UpdateDevice, tx: Tx = this.prismaService) {
-    return tx.device.update({ where: { id: data.id }, data: data.data })
+  async update(id: number, data: UpdateDevice, tx: Tx = this.prismaService) {
+    try {
+      return await tx.device.update({ where: { id }, data })
+    } catch (err) {
+      if (err.code === 'P2025') return null
+      throw err
+    }
   }
 
   deactivateAllByUserId(userId: number, tx: Tx = this.prismaService) {

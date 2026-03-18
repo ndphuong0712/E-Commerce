@@ -1,7 +1,7 @@
 import { DuplicateError } from '@common/error/duplicate.error'
 import { Tx } from '@common/type/prisma.type'
 import { ChangeMyPassword, UpdateMyProfile } from '@module/profile/profile.type'
-import { CreateUser, UpdatePasswordByEmail, UpdateTotpSecret } from '@module/user/user.type'
+import { CreateUser, UpdatePasswordByEmail } from '@module/user/user.type'
 import { Injectable } from '@nestjs/common'
 
 import { PrismaService } from '@shared/service/prisma.service'
@@ -13,7 +13,7 @@ export class UserRepository {
   async create(data: CreateUser, tx: Tx = this.prismaService) {
     try {
       return await tx.user.create({
-        data: { email: data.email, password: data.password, name: data.name, roleId: data.roleId ?? 1 },
+        data: { email: data.email, password: data.password, name: data.name, roleId: data.roleId ?? 3 },
         omit: { password: true }
       })
     } catch (err) {
@@ -39,8 +39,13 @@ export class UserRepository {
     }
   }
 
-  updateTotpSecret(data: UpdateTotpSecret, tx: Tx = this.prismaService) {
-    return tx.user.update({ where: { id: data.id, deletedAt: null }, data: { totpSecret: data.totpSecret } })
+  async updateTotpSecret(id: number, totpSecret: string | null, tx: Tx = this.prismaService) {
+    try {
+      return await tx.user.update({ where: { id, deletedAt: null }, data: { totpSecret } })
+    } catch (err) {
+      if (err.code === 'P2025') return null
+      throw err
+    }
   }
 
   findProfileById(id: number) {

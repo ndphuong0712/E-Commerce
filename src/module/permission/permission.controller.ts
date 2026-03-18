@@ -17,8 +17,8 @@ export class PermissionController {
   }
 
   @Get(':id')
-  async findById(@Param('id', ParseIntPipe) id: number) {
-    const data = await this.permissionService.findById(id)
+  async getById(@Param('id', ParseIntPipe) id: number) {
+    const data = await this.permissionService.getById(id)
     return customResponse(data)
   }
 
@@ -29,7 +29,7 @@ export class PermissionController {
   }
 
   @Get()
-  async findAll() {
+  async getAll() {
     const data = await this.permissionService.findAll()
     return customResponse(data)
   }
