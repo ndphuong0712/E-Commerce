@@ -7,7 +7,7 @@ import { PrismaService } from '@shared/service/prisma.service'
 export class RefreshTokenRepository {
   constructor(private readonly prismaService: PrismaService) {}
 
-  create(data: CreateRefreshToken, tx: Tx = this.prismaService) {
+  create(data: CreateRefreshToken, tx: Tx = this.prismaService.client) {
     return tx.refreshToken.create({ data })
   }
 
@@ -15,20 +15,15 @@ export class RefreshTokenRepository {
     return this.prismaService.refreshToken.findUnique({ where: { token: refreshToken } })
   }
 
-  async revoke(token: string, tx: Tx = this.prismaService) {
-    try {
-      return await tx.refreshToken.update({ where: { token, revokedAt: null }, data: { revokedAt: new Date() } })
-    } catch (err) {
-      if (err.code === 'P2025') return null
-      throw err
-    }
+  revoke(token: string, tx: Tx = this.prismaService.client) {
+    return tx.refreshToken.update({ where: { token, revokedAt: null }, data: { revokedAt: new Date() } })
   }
 
-  revokeAllByDeviceId(deviceId: number, tx: Tx = this.prismaService) {
+  revokeAllByDeviceId(deviceId: number, tx: Tx = this.prismaService.client) {
     return tx.refreshToken.updateMany({ where: { deviceId, revokedAt: null }, data: { revokedAt: new Date() } })
   }
 
-  revokeAllByDeviceIds(deviceIds: number[], tx: Tx = this.prismaService) {
+  revokeAllByDeviceIds(deviceIds: number[], tx: Tx = this.prismaService.client) {
     return tx.refreshToken.updateMany({
       where: { deviceId: { in: deviceIds }, revokedAt: null },
       data: { revokedAt: new Date() }

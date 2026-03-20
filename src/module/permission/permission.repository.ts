@@ -1,5 +1,3 @@
-import { DuplicateError } from '@common/error/duplicate.error'
-import { PaginationQuery } from '@common/type/pagination.type'
 import { CreatePermission, UpdatePermission } from '@module/permission/permission.type'
 import { Injectable } from '@nestjs/common'
 import { PrismaService } from '@shared/service/prisma.service'
@@ -8,51 +6,30 @@ import { PrismaService } from '@shared/service/prisma.service'
 export class PermissionRepository {
   constructor(private readonly prismaService: PrismaService) {}
 
-  async create(data: CreatePermission) {
-    try {
-      return await this.prismaService.permission.create({ data: { ...data, module: 'custom' } })
-    } catch (err) {
-      if (err.code === 'P2002') throw new DuplicateError()
-      throw err
-    }
+  create(data: CreatePermission) {
+    return this.prismaService.permission.create({ data: { ...data, module: 'custom' } })
   }
 
   findById(id: number) {
-    return this.prismaService.permission.findUnique({ where: { id, deletedAt: null } })
+    return this.prismaService.permission.findUnique({ where: { id } })
   }
 
-  async update(id: number, data: UpdatePermission) {
-    try {
-      return await this.prismaService.permission.update({
-        where: { id, deletedAt: null },
-        data
-      })
-    } catch (err) {
-      if (err.code === 'P2025') return null
-      if (err.code === 'P2002') throw new DuplicateError()
-      throw err
-    }
-  }
-
-  findAll() {
-    return this.prismaService.permission.findMany({
-      where: { deletedAt: null }
+  update(id: number, data: UpdatePermission) {
+    return this.prismaService.permission.update({
+      where: { id },
+      data
     })
   }
 
-  async delete(id: number) {
-    try {
-      return await this.prismaService.permission.update({
-        where: { id, deletedAt: null },
-        data: { deletedAt: new Date() }
-      })
-    } catch (err) {
-      if (err.code === 'P2025') return null
-      throw err
-    }
+  findAll() {
+    return this.prismaService.permission.findMany()
+  }
+
+  delete(id: number) {
+    return this.prismaService.permission.softDelete(id)
   }
 
   findByIds(ids: number[]) {
-    return this.prismaService.permission.findMany({ where: { id: { in: ids }, deletedAt: null } })
+    return this.prismaService.permission.findMany({ where: { id: { in: ids } } })
   }
 }

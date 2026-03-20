@@ -63,7 +63,7 @@ export class AuthService {
   }
 
   async sendOtp(body: SendOtpBody) {
-    const user = await this.userService.findUserByEmail(body.email)
+    const user = await this.userService.findByEmail(body.email)
     if (body.type === 'VERIFY_EMAIL' && user) {
       throw new UnprocessableEntityException({ error: { email: 'Email already exists' } })
     }
@@ -101,7 +101,7 @@ export class AuthService {
   }
 
   async login(input: LoginInput) {
-    const user = await this.userService.findUserByEmail(input.email)
+    const user = await this.userService.findByEmail(input.email)
     if (user === null || !this.passwordService.compare(input.password, user.password)) {
       throw new UnauthorizedException({ error: 'Invalid email or password' })
     }
@@ -229,12 +229,12 @@ export class AuthService {
     const oauth2 = google.oauth2({ version: 'v2', auth: this.oauth2Client })
     const { data } = await oauth2.userinfo.get()
     const { accessToken, refreshToken } = await this.prismaService.$transaction(async (tx) => {
-      let user: User | null | Omit<User, 'password'> = await this.userService.findUserByEmail(data.email!, tx)
+      let user: User | null | Omit<User, 'password'> = await this.userService.findByEmail(data.email!, tx)
       if (!user) {
         try {
           user = await this.userService.create({ name: data.name!, email: data.email!, password: '' }, tx)
         } catch (err) {
-          if (err instanceof DuplicateError) user = await this.userService.findUserByEmail(data.email!, tx)
+          if (err instanceof DuplicateError) user = await this.userService.findByEmail(data.email!, tx)
           else throw err
         }
       }

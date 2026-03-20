@@ -1,7 +1,4 @@
-import { DefaultArgs } from '@prisma/client/runtime/client'
-import { PrismaClient } from 'prisma/generated/prisma/client'
+import { createPrisma } from '@shared/service/prisma.service'
 
-export type Tx = Omit<
-  PrismaClient<never, undefined, DefaultArgs>,
-  '$connect' | '$disconnect' | '$on' | '$transaction' | '$extends'
->
+export type PrismaType = ReturnType<typeof createPrisma>
+export type Tx = Omit<PrismaType, '$extends' | '$transaction' | '$disconnect' | '$connect' | '$on'>

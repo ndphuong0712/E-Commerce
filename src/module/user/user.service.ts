@@ -8,7 +8,7 @@ import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/commo
 export class UserService {
   constructor(private readonly userRepository: UserRepository) {}
 
-  findUserByEmail(email: string, tx?: Tx) {
+  findByEmail(email: string, tx?: Tx) {
     return this.userRepository.findByEmail(email, tx)
   }
 

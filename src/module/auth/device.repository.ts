@@ -7,20 +7,15 @@ import { PrismaService } from '@shared/service/prisma.service'
 export class DeviceRepository {
   constructor(private readonly prismaService: PrismaService) {}
 
-  create(data: CreateDevice, tx: Tx = this.prismaService) {
+  create(data: CreateDevice, tx: Tx = this.prismaService.client) {
     return tx.device.create({ data })
   }
 
-  async update(id: number, data: UpdateDevice, tx: Tx = this.prismaService) {
-    try {
-      return await tx.device.update({ where: { id }, data })
-    } catch (err) {
-      if (err.code === 'P2025') return null
-      throw err
-    }
+  update(id: number, data: UpdateDevice, tx: Tx = this.prismaService.client) {
+    return tx.device.update({ where: { id }, data })
   }
 
-  deactivateAllByUserId(userId: number, tx: Tx = this.prismaService) {
+  deactivateAllByUserId(userId: number, tx: Tx = this.prismaService.client) {
     return tx.device.updateManyAndReturn({
       where: { userId },
       data: { isActive: false }

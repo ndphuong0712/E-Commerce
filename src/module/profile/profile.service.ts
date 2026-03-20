@@ -28,6 +28,6 @@ export class ProfileService {
     const hash = this.passwordService.hash(input.newPassword)
     const updatedUser = await this.userService.updatePassword(id, hash)
     if (!updatedUser) throw new NotFoundException({ error: 'User not found' })
-    return 'Change password successfully'
+    return { message: 'Change password successfully' }
   }
 }

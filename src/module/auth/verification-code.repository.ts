@@ -40,12 +40,7 @@ export class VerificationCodeRepository {
     })
   }
 
-  async delete(id: number, tx: Tx = this.prismaService) {
-    try {
-      return await tx.verificationCode.delete({ where: { id } })
-    } catch (err) {
-      if (err.code === 'P2025') return null
-      throw err
-    }
+  delete(id: number, tx: Tx = this.prismaService.client) {
+    return tx.verificationCode.delete({ where: { id } })
   }
 }
