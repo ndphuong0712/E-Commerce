@@ -4,6 +4,7 @@ import { CreateUser, UpdatePasswordByEmail } from '@module/user/user.type'
 import { Injectable } from '@nestjs/common'
 
 import { PrismaService } from '@shared/service/prisma.service'
+import { Prisma } from 'prisma/generated/prisma/client'
 
 @Injectable()
 export class UserRepository {
@@ -20,34 +21,11 @@ export class UserRepository {
     return tx.user.findUnique({ where: { email } })
   }
 
-  findById(id: number) {
-    return this.prismaService.user.findUnique({ where: { id } })
+  findById(id: number, options?: Partial<Prisma.UserFindUniqueArgs>) {
+    return this.prismaService.user.findUnique({ ...options, where: { ...options?.where, id } })
   }
 
-  updatePasswordByEmail(data: UpdatePasswordByEmail, tx: Tx = this.prismaService.client) {
-    return tx.user.update({ where: { email: data.email }, data: { password: data.password } })
-  }
-
-  updateTotpSecret(id: number, totpSecret: string | null, tx: Tx = this.prismaService.client) {
-    return tx.user.update({ where: { id }, data: { totpSecret } })
-  }
-
-  findProfileById(id: number) {
-    return this.prismaService.user.findUnique({
-      where: { id },
-      omit: { password: true, totpSecret: true }
-    })
-  }
-
-  updateProfile(id: number, data: UpdateMyProfile) {
-    return this.prismaService.user.update({
-      where: { id },
-      data,
-      omit: { password: true, totpSecret: true }
-    })
-  }
-
-  updatePassword(id: number, password: string) {
-    return this.prismaService.user.update({ where: { id }, data: { password } })
+  update(options: Prisma.UserUpdateArgs, tx: Tx = this.prismaService.client) {
+    return tx.user.update(options)
   }
 }
