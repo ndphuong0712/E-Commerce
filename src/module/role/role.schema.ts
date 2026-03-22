@@ -1,10 +1,3 @@
-// id          Int       @id @default(autoincrement())
-//   name        String
-//   description String    @default("")
-//   createdAt   DateTime  @default(now())
-//   updatedAt   DateTime  @updatedAt
-//   deletedAt   DateTime?
-
 import z from 'zod'
 
 export const RoleSchema = z.object({

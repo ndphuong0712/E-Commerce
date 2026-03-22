@@ -3,7 +3,8 @@ import { PermissionService } from './permission.service'
 import { CreatePermissionDto, UpdatePermissionDto } from '@module/permission/permission.dto'
 import EnableGuards from '@common/decorator/enable-guards.decorator'
 import customResponse from '@common/utils/custom-response'
-import { PaginationQueryDto } from '@common/dto/pagination.dto'
+import User from '@common/decorator/user.decorator'
+import { AccessTokenPayload } from '@common/type/token.type'
 
 @Controller('permission')
 @EnableGuards(['BearerToken'])
@@ -11,8 +12,8 @@ export class PermissionController {
   constructor(private readonly permissionService: PermissionService) {}
 
   @Post()
-  async create(@Body() body: CreatePermissionDto) {
-    const data = await this.permissionService.create(body)
+  async create(@User() user: AccessTokenPayload, @Body() body: CreatePermissionDto) {
+    const data = await this.permissionService.create(body, user.userId)
     return customResponse(data)
   }
 
@@ -23,8 +24,12 @@ export class PermissionController {
   }
 
   @Put(':id')
-  async update(@Param('id', ParseIntPipe) id: number, @Body() body: UpdatePermissionDto) {
-    const data = await this.permissionService.update(id, body)
+  async update(
+    @Param('id', ParseIntPipe) id: number,
+    @User() user: AccessTokenPayload,
+    @Body() body: UpdatePermissionDto
+  ) {
+    const data = await this.permissionService.update(id, body, user.userId)
     return customResponse(data)
   }
 
@@ -35,8 +40,8 @@ export class PermissionController {
   }
 
   @Delete(':id')
-  async delete(@Param('id', ParseIntPipe) id: number) {
-    const data = await this.permissionService.delete(id)
+  async delete(@Param('id', ParseIntPipe) id: number, @User() user: AccessTokenPayload) {
+    const data = await this.permissionService.delete(id, user.userId)
     return customResponse(data)
   }
 }

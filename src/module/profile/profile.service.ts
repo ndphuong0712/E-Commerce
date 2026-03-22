@@ -21,7 +21,7 @@ export class ProfileService {
   }
 
   async changeMyPassword(id: number, input: ChangeMyPassword) {
-    const user = await this.userService.getActiveUserOrThrow(id)
+    const user = await this.userService.getActiveOrThrow(id)
     if (!this.passwordService.compare(input.password, user.password)) {
       throw new UnprocessableEntityException({ error: 'Current password is incorrect' })
     }

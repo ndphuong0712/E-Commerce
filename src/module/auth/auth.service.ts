@@ -52,7 +52,6 @@ export class AuthService {
     private readonly prismaService: PrismaService,
     private readonly configService: ConfigService<Env>,
     private readonly twoFactorAuthenticationService: TwoFactorAuthenticationService,
-
     private readonly userService: UserService
   ) {
     this.oauth2Client = new google.auth.OAuth2(
@@ -146,7 +145,7 @@ export class AuthService {
     if (!refreshTokenDb || refreshTokenDb.revokedAt) {
       throw new UnauthorizedException({ error: 'Invalid refresh token' })
     }
-    const user = await this.userService.getActiveUserOrThrow(userId)
+    const user = await this.userService.getActiveOrThrow(userId)
     const [accessToken, refreshToken] = await Promise.all([
       this.tokenService.generateAccessToken({ roleId: user.roleId, userId }),
       this.tokenService.generateRefreshToken({ userId })
@@ -268,7 +267,7 @@ export class AuthService {
   }
 
   async enable2FA(userId: number) {
-    const user = await this.userService.getActiveUserOrThrow(userId)
+    const user = await this.userService.getActiveOrThrow(userId)
     if (user.totpSecret) {
       throw new BadRequestException({ error: '2FA is already enabled' })
     }
@@ -282,7 +281,7 @@ export class AuthService {
     if (payload.userId !== input.userId) {
       throw new ForbiddenException({ error: 'UserId mismatch between tokens' })
     }
-    const user = await this.userService.getActiveUserOrThrow(input.userId)
+    const user = await this.userService.getActiveOrThrow(input.userId)
     if (user.totpSecret) {
       throw new BadRequestException({ error: '2FA is already enabled' })
     }
@@ -293,7 +292,7 @@ export class AuthService {
 
   async login2FA(input: Login2FAInput) {
     const payload = await this.tokenService.verifyLogin2FAToken(input.token)
-    const user = await this.userService.getActiveUserOrThrow(payload.userId)
+    const user = await this.userService.getActiveOrThrow(payload.userId)
     let verificationCode: VerificationCode
     if (!user.totpSecret) {
       throw new BadRequestException({ error: '2FA is not enabled' })
@@ -340,7 +339,7 @@ export class AuthService {
   }
 
   async disable2FA(body: Disable2FAInput) {
-    const user = await this.userService.getActiveUserOrThrow(body.userId)
+    const user = await this.userService.getActiveOrThrow(body.userId)
     let verificationCode: VerificationCode
     if (!user.totpSecret) {
       throw new BadRequestException({ error: '2FA is not enabled' })

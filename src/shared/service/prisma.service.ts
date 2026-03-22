@@ -8,6 +8,7 @@ import { PrismaPg } from '@prisma/adapter-pg'
 import fs from 'fs'
 import path from 'path'
 import { PrismaClient } from 'prisma/generated/prisma/client'
+import { omit } from 'zod/v4/core/util.cjs'
 
 const getSoftDeleteModels = () => {
   const prismaSchemaFilePath = path.resolve('prisma', 'schema.prisma')
@@ -34,14 +35,17 @@ export const createPrisma = (connectionString: string) => {
           if (!softDeleteModels.includes(model)) {
             throw new Error(`Model ${model} does not have soft delete`)
           }
-          return this.update({ where: { id }, data: { deletedAt: new Date() } })
+          return this.update({
+            where: { id },
+            data: { deletedAt: new Date() },
+            omit: model === 'User' ? { password: true, totpSecret: true } : {}
+          })
         }
       }
     },
     query: {
       $allModels: {
         async $allOperations({ model, query, args, operation }) {
-          console.log('dfhdfhd')
           try {
             const newArgs: any = args
             if (OPERATIONS_WITH_WHERE.includes(operation) && softDeleteModels.includes(model)) {

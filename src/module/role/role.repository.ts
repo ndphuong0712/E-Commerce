@@ -45,4 +45,9 @@ export class RoleRepository {
       include: { permissions: { where: { deletedAt: null } } }
     })
   }
+
+  async existsById(id: number) {
+    const role = await this.prismaService.role.findFirst({ where: { id } })
+    return !!role
+  }
 }

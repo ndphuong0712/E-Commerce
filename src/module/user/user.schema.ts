@@ -1,3 +1,4 @@
+import { PaginationQuerySchema } from '@common/schema/pagination.schema'
 import z from 'zod'
 
 export const UserSchema = z.object({
@@ -16,4 +17,23 @@ export const UserSchema = z.object({
   createdAt: z.date(),
   updatedAt: z.date(),
   deletedAt: z.date().nullish()
+})
+
+export const GetUserListForAdminSchema = PaginationQuerySchema.extend({
+  status: UserSchema.shape.status.optional().catch(undefined),
+  roleId: z.coerce.number().int().min(1).optional().catch(undefined),
+  search: z.string().min(1).optional().catch(undefined)
+})
+
+export const CreateUserByAdminSchema = UserSchema.pick({
+  email: true,
+  name: true,
+  password: true,
+  phoneNumber: true,
+  status: true,
+  roleId: true
+})
+
+export const UpdateUserByAdminSchema = CreateUserByAdminSchema.omit({ password: true }).extend({
+  password: CreateUserByAdminSchema.shape.password.optional()
 })
