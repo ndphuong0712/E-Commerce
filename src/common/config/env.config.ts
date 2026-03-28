@@ -1,3 +1,4 @@
+import { ERROR } from '@common/constant/error.constant'
 import z from 'zod'
 
 const envSchema = z.object({
@@ -31,5 +32,5 @@ export const validateEnv = (config: Record<string, unknown>) => {
     return result.data
   }
   console.log(result.error.issues)
-  throw new Error('Invalid env')
+  throw ERROR.INVALID_ENV()
 }

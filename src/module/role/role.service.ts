@@ -17,6 +17,7 @@ import {
   UnprocessableEntityException
 } from '@nestjs/common'
 import { DatabaseService } from '@shared/service/database.service'
+import { ERROR } from '@common/constant/error.constant'
 
 @Injectable()
 export class RoleService {
@@ -27,22 +28,26 @@ export class RoleService {
     private readonly userService: UserService
   ) {}
 
-  async create(input: CreateRole, userId: number) {
+  private async validateActorOrThrow(actorId: number) {
+    const actor = await this.databaseService.findUserById(actorId)
+    if (!actor) throw ERROR.UNAUTHORIZED()
+    if (actor.status === 'BANNED') throw ERROR.USER_BANNED()
+    if (actor.role.name !== ROLE.ADMIN) throw ERROR.ACCESS_DENIED()
+  }
+
+  async create(input: CreateRole, actorId: number) {
     try {
-      const user = await this.databaseService.findUserById(userId)
-      if (!user) throw new UnauthorizedException('Unauthorized')
-      if (user.status === 'BANNED') throw new ForbiddenException({ error: 'User has been banned' })
-      if (user.role.name !== ROLE.ADMIN) throw new ForbiddenException({ error: 'Access denied' })
+      await this.validateActorOrThrow(actorId)
       return await this.roleRepository.create(input)
     } catch (err) {
-      if (err instanceof DuplicateError) throw new UnprocessableEntityException({ name: 'Name already exists' })
+      if (err instanceof DuplicateError) throw ERROR.NAME_ALREADY_EXISTS()
       throw err
     }
   }
 
   async getById(id: number) {
     const role = await this.roleRepository.findById(id)
-    if (!role) throw new NotFoundException({ error: 'Role not found' })
+    if (!role) throw ERROR.ROLE_NOT_FOUND()
     return role
   }
 
@@ -50,41 +55,35 @@ export class RoleService {
     return this.roleRepository.findList(query)
   }
 
-  async delete(id: number, userId: number) {
-    const user = await this.databaseService.findUserById(userId)
-    if (!user) throw new UnauthorizedException('Unauthorized')
-    if (user.status === 'BANNED') throw new ForbiddenException({ error: 'User has been banned' })
-    if (user.role.name !== ROLE.ADMIN) throw new ForbiddenException({ error: 'Access denied' })
+  async delete(id: number, actorId: number) {
+    await this.validateActorOrThrow(actorId)
     const role = await this.roleRepository.findById(id)
-    if (!role) throw new NotFoundException({ error: 'Role not found' })
-    if (BASE_ROLES.includes(role.name)) throw new ForbiddenException({ error: 'Cannot delete system role' })
+    if (!role) throw ERROR.ROLE_NOT_FOUND()
+    if (BASE_ROLES.includes(role.name)) throw ERROR.CANNOT_DELETE_SYSTEM_ROLE()
     const isRoleInUse = await this.userService.existsByRoleId(id)
-    if (isRoleInUse) throw new ConflictException({ error: 'Role is currently assigned to users' })
+    if (isRoleInUse) throw ERROR.ROLE_ASSIGNED_TO_USERS()
     const deletedRole = await this.roleRepository.delete(id)
-    if (!deletedRole) throw new NotFoundException({ error: 'Role not found' })
+    if (!deletedRole) throw ERROR.ROLE_NOT_FOUND()
     return deletedRole
   }
 
-  async update(id: number, input: UpdateRole, userId: number) {
+  async update(id: number, input: UpdateRole, actorId: number) {
     try {
-      const user = await this.databaseService.findUserById(userId)
-      if (!user) throw new UnauthorizedException('Unauthorized')
-      if (user.status === 'BANNED') throw new ForbiddenException({ error: 'User has been banned' })
-      if (user.role.name !== ROLE.ADMIN) throw new ForbiddenException({ error: 'Access denied' })
+      await this.validateActorOrThrow(actorId)
       const role = await this.roleRepository.findById(id)
-      if (!role) throw new NotFoundException({ error: 'Role not found' })
-      if (BASE_ROLES.includes(role.name)) throw new ForbiddenException({ error: 'Cannot modify system role' })
+      if (!role) throw ERROR.ROLE_NOT_FOUND()
+      if (BASE_ROLES.includes(role.name)) throw ERROR.CANNOT_MODIFY_SYSTEM_ROLE()
       if (input.permissionIds.length > 0) {
         const permissions = await this.permissionService.findByIds(input.permissionIds)
         if (permissions.length !== input.permissionIds.length) {
-          throw new BadRequestException({ error: 'Invalid permissionIds' })
+          throw ERROR.INVALID_PERMISSION_IDS()
         }
       }
       const updatedRole = await this.roleRepository.update(id, input)
-      if (!updatedRole) throw new NotFoundException({ error: 'Role not found' })
+      if (!updatedRole) throw ERROR.ROLE_NOT_FOUND()
       return updatedRole
     } catch (err) {
-      if (err instanceof DuplicateError) throw new UnprocessableEntityException({ name: 'Name already exists' })
+      if (err instanceof DuplicateError) throw ERROR.NAME_ALREADY_EXISTS()
       throw err
     }
   }

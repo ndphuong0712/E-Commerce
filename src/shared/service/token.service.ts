@@ -1,4 +1,5 @@
 import { Env } from '@common/config/env.config'
+import { ERROR } from '@common/constant/error.constant'
 import {
   AccessTokenPayload,
   Login2FATokenPayload,
@@ -41,7 +42,7 @@ export class TokenService {
     try {
       return await this.jwtService.verifyAsync(token, { secret: this.configService.get('ACCESS_TOKEN_SECRET') })
     } catch (err) {
-      throw new UnauthorizedException({ error: err.message })
+      throw ERROR.UNAUTHORIZED_WITH_MESSAGE(err.message)
     }
   }
 
@@ -49,7 +50,7 @@ export class TokenService {
     try {
       return await this.jwtService.verifyAsync(token, { secret: this.configService.get('REFRESH_TOKEN_SECRET') })
     } catch (err) {
-      throw new UnauthorizedException({ error: err.message })
+      throw ERROR.UNAUTHORIZED_WITH_MESSAGE(err.message)
     }
   }
 
@@ -81,7 +82,7 @@ export class TokenService {
     try {
       return await this.jwtService.verifyAsync(token, { secret: this.configService.get('SETUP_2FA_TOKEN_SECRET') })
     } catch (err) {
-      throw new UnauthorizedException({ error: err.message })
+      throw ERROR.UNAUTHORIZED_WITH_MESSAGE(err.message)
     }
   }
 
@@ -89,7 +90,7 @@ export class TokenService {
     try {
       return await this.jwtService.verifyAsync(token, { secret: this.configService.get('LOGIN_2FA_TOKEN_SECRET') })
     } catch (err) {
-      throw new UnauthorizedException({ error: err.message })
+      throw ERROR.UNAUTHORIZED_WITH_MESSAGE(err.message)
     }
   }
 }

@@ -1,6 +1,8 @@
 import { Env } from '@common/config/env.config'
+import { ERROR } from '@common/constant/error.constant'
 import { OPERATIONS_WITH_WHERE } from '@common/constant/prisma.constant'
 import { DuplicateError } from '@common/error/duplicate.error'
+import { ForeignKeyConstraintError } from '@common/error/foreign-key-constraint.error'
 import { PrismaType, Tx } from '@common/type/prisma.type'
 import { Injectable } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
@@ -33,7 +35,7 @@ export const createPrisma = (connectionString: string) => {
         softDelete(this: any, id: number) {
           const model = this.name
           if (!softDeleteModels.includes(model)) {
-            throw new Error(`Model ${model} does not have soft delete`)
+            throw ERROR.MODEL_SOFT_DELETE_MISSING(model)
           }
           return this.update({
             where: { id },
@@ -55,6 +57,7 @@ export const createPrisma = (connectionString: string) => {
           } catch (err) {
             if (err.code === 'P2025') return null
             if (err.code === 'P2002') throw new DuplicateError()
+            if (err.code === 'P2003') throw new ForeignKeyConstraintError()
             throw err
           }
         }

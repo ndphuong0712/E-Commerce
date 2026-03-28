@@ -1,0 +1,55 @@
+import {
+  BadRequestException,
+  ConflictException,
+  ForbiddenException,
+  NotFoundException,
+  UnauthorizedException,
+  UnprocessableEntityException
+} from '@nestjs/common'
+
+export const ERROR = {
+  INVALID_ENV: () => new Error('Invalid env'),
+  MODEL_SOFT_DELETE_MISSING: (model: string) => new Error(`Model ${model} does not have soft delete`),
+
+  MISSING_ACCESS_TOKEN: () => new UnauthorizedException({ error: 'Missing access token' }),
+  INVALID_EMAIL_OR_PASSWORD: () => new UnauthorizedException({ error: 'Invalid email or password' }),
+  INVALID_REFRESH_TOKEN: () => new UnauthorizedException({ error: 'Invalid refresh token' }),
+  GOOGLE_LOGIN_CANCELED: () =>
+    new UnauthorizedException({ error: 'Google login was canceled or is invalid. Please try again' }),
+  UNAUTHORIZED: () => new UnauthorizedException('Unauthorized'),
+  UNAUTHORIZED_WITH_MESSAGE: (message: string) => new UnauthorizedException({ error: message }),
+
+  ACCESS_DENIED: () => new ForbiddenException({ error: 'Access denied' }),
+  USER_BANNED: () => new ForbiddenException({ error: 'User has been banned' }),
+  USERID_MISMATCH: () => new ForbiddenException({ error: 'UserId mismatch between tokens' }),
+  CANNOT_DELETE_SYSTEM_ROLE: () => new ForbiddenException({ error: 'Cannot delete system role' }),
+  CANNOT_MODIFY_SYSTEM_ROLE: () => new ForbiddenException({ error: 'Cannot modify system role' }),
+  CANNOT_UPDATE_YOURSELF: () => new ForbiddenException({ error: 'Cannot update yourself' }),
+  CANNOT_DELETE_YOURSELF: () => new ForbiddenException({ error: 'Cannot delete yourself' }),
+
+  EMAIL_ALREADY_EXISTS: () => new UnprocessableEntityException({ error: { email: 'Email already exists' } }),
+  EMAIL_NOT_FOUND: () => new UnprocessableEntityException({ error: { email: 'Email not found' } }),
+  INVALID_CODE: () => new UnprocessableEntityException({ error: { code: 'Invalid code' } }),
+  CODE_EXPIRED: () => new UnprocessableEntityException({ error: { code: 'Code has expired' } }),
+  INVALID_TOTP_CODE: () => new UnprocessableEntityException({ error: { totpCode: 'Invalid totpCode' } }),
+  CURRENT_PASSWORD_INCORRECT: () => new UnprocessableEntityException({ error: 'Current password is incorrect' }),
+  NAME_ALREADY_EXISTS: () => new UnprocessableEntityException({ name: 'Name already exists' }),
+  PATH_METHOD_ALREADY_EXISTS: () =>
+    new UnprocessableEntityException({
+      path: 'Path-Method already exists',
+      method: 'Path-Method already exists'
+    }),
+
+  DEVICE_NOT_FOUND: () => new NotFoundException({ error: 'Device not found' }),
+  PERMISSION_NOT_FOUND: () => new NotFoundException({ error: 'Permission not found' }),
+  USER_NOT_FOUND: () => new NotFoundException({ error: 'User not found' }),
+  ROLE_NOT_FOUND: () => new NotFoundException({ error: 'Role not found' }),
+
+  TWO_FA_ALREADY_ENABLED: () => new BadRequestException({ error: '2FA is already enabled' }),
+  TWO_FA_NOT_ENABLED: () => new BadRequestException({ error: '2FA is not enabled' }),
+  INVALID_PERMISSION_IDS: () => new BadRequestException({ error: 'Invalid permissionIds' }),
+  INVALID_ROLE_ID: () => new BadRequestException({ error: 'Invalid roleId' }),
+  EMAIL_SENDING_FAILED: () => new BadRequestException({ error: 'Email sending failed' }),
+
+  ROLE_ASSIGNED_TO_USERS: () => new ConflictException({ error: 'Role is currently assigned to users' })
+}

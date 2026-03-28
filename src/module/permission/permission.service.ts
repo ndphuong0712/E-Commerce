@@ -1,3 +1,4 @@
+import { ERROR } from '@common/constant/error.constant'
 import { ROLE } from '@common/constant/role.constant'
 import { DuplicateError } from '@common/error/duplicate.error'
 import { PaginationQuery } from '@common/type/pagination.type'
@@ -19,19 +20,20 @@ export class PermissionService {
     private readonly databaseService: DatabaseService
   ) {}
 
-  async create(input: CreatePermission, userId: number) {
+  private async validateActorOrThrow(actorId: number) {
+    const actor = await this.databaseService.findUserById(actorId)
+    if (!actor) throw ERROR.UNAUTHORIZED()
+    if (actor.status === 'BANNED') throw ERROR.USER_BANNED()
+    if (actor.role.name !== ROLE.ADMIN) throw ERROR.ACCESS_DENIED()
+  }
+
+  async create(input: CreatePermission, actorId: number) {
     try {
-      const user = await this.databaseService.findUserById(userId)
-      if (!user) throw new UnauthorizedException('Unauthorized')
-      if (user.status === 'BANNED') throw new ForbiddenException({ error: 'User has been banned' })
-      if (user.role.name !== ROLE.ADMIN) throw new ForbiddenException({ error: 'Access denied' })
+      await this.validateActorOrThrow(actorId)
       return await this.permissionRepository.create(input)
     } catch (err) {
       if (err instanceof DuplicateError) {
-        throw new UnprocessableEntityException({
-          path: 'Path-Method already exists',
-          method: 'Path-Method already exists'
-        })
+        throw ERROR.PATH_METHOD_ALREADY_EXISTS()
       }
       throw err
     }
@@ -39,25 +41,19 @@ export class PermissionService {
 
   async getById(id: number) {
     const permission = await this.permissionRepository.findById(id)
-    if (!permission) throw new NotFoundException({ error: 'Permission not found' })
+    if (!permission) throw ERROR.PERMISSION_NOT_FOUND()
     return permission
   }
 
-  async update(id: number, input: UpdatePermission, userId: number) {
+  async update(id: number, input: UpdatePermission, actorId: number) {
     try {
-      const user = await this.databaseService.findUserById(userId)
-      if (!user) throw new UnauthorizedException('Unauthorized')
-      if (user.status === 'BANNED') throw new ForbiddenException({ error: 'User has been banned' })
-      if (user.role.name !== ROLE.ADMIN) throw new ForbiddenException({ error: 'Access denied' })
+      await this.validateActorOrThrow(actorId)
       const permission = await this.permissionRepository.update(id, input)
-      if (!permission) throw new NotFoundException({ error: 'Permission not found' })
+      if (!permission) throw ERROR.PERMISSION_NOT_FOUND()
       return permission
     } catch (err) {
       if (err instanceof DuplicateError) {
-        throw new UnprocessableEntityException({
-          path: 'Path-Method already exists',
-          method: 'Path-Method already exists'
-        })
+        throw ERROR.PATH_METHOD_ALREADY_EXISTS()
       }
       throw err
     }
@@ -67,14 +63,10 @@ export class PermissionService {
     return this.permissionRepository.findAll()
   }
 
-  async delete(id: number, userId: number) {
-    const user = await this.databaseService.findUserById(userId)
-    if (!user) throw new UnauthorizedException('Unauthorized')
-    if (user.status === 'BANNED') throw new ForbiddenException({ error: 'User has been banned' })
-    if (user.role.name !== ROLE.ADMIN) throw new ForbiddenException({ error: 'Access denied' })
-    if (!user) throw new UnauthorizedException('Unauthorized')
+  async delete(id: number, actorId: number) {
+    await this.validateActorOrThrow(actorId)
     const permission = await this.permissionRepository.delete(id)
-    if (!permission) throw new NotFoundException({ error: 'Permission not found' })
+    if (!permission) throw ERROR.PERMISSION_NOT_FOUND()
     return permission
   }
 

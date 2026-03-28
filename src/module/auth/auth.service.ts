@@ -37,6 +37,7 @@ import { DeviceRepository } from '@module/auth/device.repository'
 import { RefreshTokenRepository } from '@module/auth/refresh-token.repository'
 import { User } from '@module/user/user.type'
 import { DuplicateError } from '@common/error/duplicate.error'
+import { ERROR } from '@common/constant/error.constant'
 
 @Injectable()
 export class AuthService {
@@ -64,10 +65,10 @@ export class AuthService {
   async sendOtp(body: SendOtpBody) {
     const user = await this.userService.findByEmail(body.email)
     if (body.type === 'VERIFY_EMAIL' && user) {
-      throw new UnprocessableEntityException({ error: { email: 'Email already exists' } })
+      throw ERROR.EMAIL_ALREADY_EXISTS()
     }
     if (body.type === 'FORGOT_PASSWORD' && !user) {
-      throw new UnprocessableEntityException({ error: { email: 'Email not found' } })
+      throw ERROR.EMAIL_NOT_FOUND()
     }
     const code = generateOtp()
     await this.verificationCodeRepository.create({ ...body, code })
@@ -91,8 +92,7 @@ export class AuthService {
         await this.verificationCodeRepository.delete(verificationCode.id, tx)
         return user
       } catch (err) {
-        if (err instanceof DuplicateError)
-          throw new UnprocessableEntityException({ error: { email: 'Email already exists' } })
+        if (err instanceof DuplicateError) throw ERROR.EMAIL_ALREADY_EXISTS()
         throw err
       }
     })
@@ -102,10 +102,10 @@ export class AuthService {
   async login(input: LoginInput) {
     const user = await this.userService.findByEmail(input.email)
     if (user === null || !this.passwordService.compare(input.password, user.password)) {
-      throw new UnauthorizedException({ error: 'Invalid email or password' })
+      throw ERROR.INVALID_EMAIL_OR_PASSWORD()
     }
     if (user.status === 'BANNED') {
-      throw new ForbiddenException({ error: 'User has been banned' })
+      throw ERROR.USER_BANNED()
     }
     if (user.totpSecret) {
       const token = await this.tokenService.generateLogin2FAToken({ userId: user.id })
@@ -143,7 +143,7 @@ export class AuthService {
       this.refreshTokenRepository.find(input.refreshToken)
     ])
     if (!refreshTokenDb || refreshTokenDb.revokedAt) {
-      throw new UnauthorizedException({ error: 'Invalid refresh token' })
+      throw ERROR.INVALID_REFRESH_TOKEN()
     }
     const user = await this.userService.getActiveOrThrow(userId)
     const [accessToken, refreshToken] = await Promise.all([
@@ -154,10 +154,10 @@ export class AuthService {
     await this.prismaService.$transaction(async (tx) => {
       const revokedRefreshToken = await this.refreshTokenRepository.revoke(input.refreshToken, tx)
       if (!revokedRefreshToken) {
-        throw new UnauthorizedException({ error: 'Invalid refresh token' })
+        throw ERROR.INVALID_REFRESH_TOKEN()
       }
       const device = await this.deviceRepository.update(refreshTokenDb.deviceId, { ip: input.ip }, tx)
-      if (!device) throw new NotFoundException({ error: 'Device not found' })
+      if (!device) throw ERROR.DEVICE_NOT_FOUND()
       await this.refreshTokenRepository.create(
         {
           deviceId: refreshTokenDb.deviceId,
@@ -173,12 +173,12 @@ export class AuthService {
   async logout(refreshToken: string) {
     const refreshTokenDb = await this.refreshTokenRepository.find(refreshToken)
     if (!refreshTokenDb || refreshTokenDb.revokedAt) {
-      throw new UnauthorizedException({ error: 'Invalid refresh token' })
+      throw ERROR.INVALID_REFRESH_TOKEN()
     }
     await this.prismaService.$transaction(async (tx) => {
       await this.refreshTokenRepository.revokeAllByDeviceId(refreshTokenDb.deviceId, tx)
       const device = await this.deviceRepository.update(refreshTokenDb.deviceId, { isActive: false }, tx)
-      if (!device) throw new NotFoundException({ error: 'Device not found' })
+      if (!device) throw ERROR.DEVICE_NOT_FOUND()
     })
     return { message: 'Logout successfully' }
   }
@@ -202,11 +202,11 @@ export class AuthService {
     await this.prismaService.$transaction(async (tx) => {
       const user = await this.userService.updatePasswordByEmail({ email: body.email, password: hash }, tx)
       if (!user) {
-        throw new UnprocessableEntityException({ error: { code: 'Email not found' } })
+        throw ERROR.EMAIL_NOT_FOUND()
       }
       const deletedVerificationCode = await this.verificationCodeRepository.delete(verificationCode.id, tx)
       if (!deletedVerificationCode) {
-        throw new UnprocessableEntityException({ error: { code: 'Invalid code' } })
+        throw ERROR.INVALID_CODE()
       }
     })
     return { message: 'Update password successfully' }
@@ -238,10 +238,10 @@ export class AuthService {
         }
       }
       if (!user) {
-        throw new UnauthorizedException({ error: 'Google login was canceled or is invalid. Please try again' })
+        throw ERROR.GOOGLE_LOGIN_CANCELED()
       }
       if (user.status === 'BANNED') {
-        throw new ForbiddenException({ error: 'User has been banned' })
+        throw ERROR.USER_BANNED()
       }
       const [accessToken, refreshToken] = await Promise.all([
         this.tokenService.generateAccessToken({ roleId: user.roleId, userId: user.id }),
@@ -269,7 +269,7 @@ export class AuthService {
   async enable2FA(userId: number) {
     const user = await this.userService.getActiveOrThrow(userId)
     if (user.totpSecret) {
-      throw new BadRequestException({ error: '2FA is already enabled' })
+      throw ERROR.TWO_FA_ALREADY_ENABLED()
     }
     const { totpSecret, totpUrl } = this.twoFactorAuthenticationService.generateTotpSecret(user.email)
     const token = await this.tokenService.generateSetup2FAToken({ userId: user.id, totpSecret })
@@ -279,11 +279,11 @@ export class AuthService {
   async verify2FA(input: Verify2FAInput) {
     const payload = await this.tokenService.verifySetup2FAToken(input.token)
     if (payload.userId !== input.userId) {
-      throw new ForbiddenException({ error: 'UserId mismatch between tokens' })
+      throw ERROR.USERID_MISMATCH()
     }
     const user = await this.userService.getActiveOrThrow(input.userId)
     if (user.totpSecret) {
-      throw new BadRequestException({ error: '2FA is already enabled' })
+      throw ERROR.TWO_FA_ALREADY_ENABLED()
     }
     this.verifyTotpCodeOrThrow({ email: user.email, totpSecret: payload.totpSecret, totpCode: input.totpCode })
     await this.userService.updateTotpSecret(user.id, payload.totpSecret)
@@ -295,7 +295,7 @@ export class AuthService {
     const user = await this.userService.getActiveOrThrow(payload.userId)
     let verificationCode: VerificationCode
     if (!user.totpSecret) {
-      throw new BadRequestException({ error: '2FA is not enabled' })
+      throw ERROR.TWO_FA_NOT_ENABLED()
     }
     if (input.totpCode) {
       this.verifyTotpCodeOrThrow({ email: user.email, totpSecret: user.totpSecret, totpCode: input.totpCode })
@@ -315,7 +315,7 @@ export class AuthService {
       if (input.code) {
         const deletedVerificationCode = await this.verificationCodeRepository.delete(verificationCode.id, tx)
         if (!deletedVerificationCode) {
-          throw new UnprocessableEntityException({ error: { code: 'Invalid code' } })
+          throw ERROR.INVALID_CODE()
         }
       }
       // Check cookie (deviceId)
@@ -342,7 +342,7 @@ export class AuthService {
     const user = await this.userService.getActiveOrThrow(body.userId)
     let verificationCode: VerificationCode
     if (!user.totpSecret) {
-      throw new BadRequestException({ error: '2FA is not enabled' })
+      throw ERROR.TWO_FA_NOT_ENABLED()
     }
     if (body.totpCode) {
       this.verifyTotpCodeOrThrow({ email: user.email, totpSecret: user.totpSecret, totpCode: body.totpCode })
@@ -357,7 +357,7 @@ export class AuthService {
       if (body.code) {
         const deletedVerificationCode = await this.verificationCodeRepository.delete(verificationCode.id, tx)
         if (!deletedVerificationCode) {
-          throw new UnprocessableEntityException({ error: { code: 'Invalid code' } })
+          throw ERROR.INVALID_CODE()
         }
       }
       await this.userService.updateTotpSecret(user.id, null, tx)
@@ -368,10 +368,10 @@ export class AuthService {
   private async getVerificationCodeOrThrow({ email, type, code }: Pick<VerificationCode, 'email' | 'type' | 'code'>) {
     const verificationCode = await this.verificationCodeRepository.find({ email, type, code })
     if (!verificationCode) {
-      throw new UnprocessableEntityException({ error: { code: 'Invalid code' } })
+      throw ERROR.INVALID_CODE()
     }
     if (verificationCode.expiresAt < new Date()) {
-      throw new UnprocessableEntityException({ error: { code: 'Code has expired' } })
+      throw ERROR.CODE_EXPIRED()
     }
     return verificationCode
   }
@@ -387,7 +387,7 @@ export class AuthService {
   }) {
     const isValid = this.twoFactorAuthenticationService.verifyTotp({ email, totpSecret, totpCode })
     if (!isValid) {
-      throw new UnprocessableEntityException({ error: { totpCode: 'Invalid totpCode' } })
+      throw ERROR.INVALID_TOTP_CODE()
     }
   }
 }

@@ -1,19 +1,22 @@
+import { ERROR } from '@common/constant/error.constant'
 import { ROLE } from '@common/constant/role.constant'
 import { DuplicateError } from '@common/error/duplicate.error'
+import { ForeignKeyConstraintError } from '@common/error/foreign-key-constraint.error'
 import { Tx } from '@common/type/prisma.type'
 import { UpdateMyProfile } from '@module/profile/profile.type'
+import { Role } from '@module/role/role.type'
 import { UserRepository } from '@module/user/user.repository'
 import {
   CreateUser,
   CreateUserByAdmin,
   GetUserListForAdmin,
   UpdatePasswordByEmail,
-  UpdateUserByAdmin
+  UpdateUserByAdmin,
+  User
 } from '@module/user/user.type'
 import {
+  BadRequestException,
   ForbiddenException,
-  forwardRef,
-  Inject,
   Injectable,
   NotFoundException,
   UnauthorizedException,
@@ -31,35 +34,90 @@ export class UserService {
     private readonly passwordService: PasswordService
   ) {}
 
-  private async findActiveOrThrow(id: number, options?: Partial<Prisma.UserFindUniqueArgs>) {
-    const user = await this.userRepository.findById(id, options)
-    if (!user) {
-      throw new NotFoundException({ error: 'User not found' })
-    }
-    if (user.status === 'BANNED') {
-      throw new ForbiddenException({ error: 'User has been banned' })
-    }
+  private async validateActorOrThrow(actorId: number) {
+    const actor = await this.databaseService.findUserById(actorId)
+    if (!actor) throw ERROR.UNAUTHORIZED()
+    if (actor.status === 'BANNED') throw ERROR.USER_BANNED()
+    return actor
+  }
+
+  private async validateUserOrThrow(userId: number) {
+    const user = await this.databaseService.findUserById(userId)
+    if (!user) throw ERROR.USER_NOT_FOUND()
     return user
+  }
+
+  private async validateRoleForCreateOrThow(roleId: number, actor: User & { role: Role }) {
+    const role = await this.databaseService.findRoleById(roleId)
+    if (!role) throw ERROR.ROLE_NOT_FOUND()
+    if (
+      !([ROLE.ADMIN, ROLE.OPERATOR] as string[]).includes(actor.role.name) ||
+      actor.roleId === roleId ||
+      (actor.role.name === ROLE.OPERATOR && role.name === ROLE.ADMIN)
+    ) {
+      throw ERROR.ACCESS_DENIED()
+    }
+    return role
+  }
+
+  private async validateRoleForUpdateOrThrow(
+    roleId: number,
+    user: User & { role: Role },
+    actor: User & { role: Role }
+  ) {
+    const role = await this.databaseService.findRoleById(roleId)
+    if (!role) throw ERROR.ROLE_NOT_FOUND()
+    if (
+      !([ROLE.ADMIN, ROLE.OPERATOR] as string[]).includes(actor.role.name) ||
+      actor.roleId === roleId ||
+      (actor.role.name === ROLE.OPERATOR && role.name === ROLE.ADMIN) ||
+      actor.roleId === user.roleId ||
+      (actor.role.name === ROLE.OPERATOR && user.role.name === ROLE.ADMIN)
+    ) {
+      throw ERROR.ACCESS_DENIED()
+    }
+    return role
+  }
+
+  private validateRoleForDeleteOrthrow(user: User & { role: Role }, actor: User & { role: Role }) {
+    if (
+      !([ROLE.ADMIN, ROLE.OPERATOR] as string[]).includes(actor.role.name) ||
+      actor.roleId === user.roleId ||
+      (actor.role.name === ROLE.OPERATOR && user.role.name === ROLE.ADMIN)
+    ) {
+      throw ERROR.ACCESS_DENIED()
+    }
   }
 
   findByEmail(email: string, tx?: Tx) {
     return this.userRepository.findByEmail(email, tx)
   }
 
-  getActiveOrThrow(id: number) {
-    return this.findActiveOrThrow(id)
+  async getActiveOrThrow(id: number) {
+    const user = await this.userRepository.findById(id)
+    if (!user) {
+      throw ERROR.USER_NOT_FOUND()
+    }
+    if (user.status === 'BANNED') {
+      throw ERROR.USER_BANNED()
+    }
+    return user
   }
 
-  getActiveProfileOrThrow(id: number) {
-    return this.findActiveOrThrow(id, { omit: { password: true, totpSecret: true } })
+  async getActiveProfileOrThrow(id: number) {
+    const user = await this.userRepository.findProfileById(id)
+    if (!user) {
+      throw ERROR.USER_NOT_FOUND()
+    }
+    if (user.status === 'BANNED') {
+      throw ERROR.USER_BANNED()
+    }
+    return user
   }
 
   async getForAdmin(id: number) {
-    const user = await this.userRepository.findById(id, {
-      include: { role: true },
-      omit: { password: true, totpSecret: true }
-    })
-    if (!user) throw new NotFoundException({ error: 'User not found' })
+    const user = await this.userRepository.findProfileByIdWithRole(id)
+    if (!user) throw ERROR.USER_NOT_FOUND()
     return user
   }
 
@@ -79,101 +137,66 @@ export class UserService {
     return this.userRepository.create(data, tx)
   }
 
-  async createByAdmin(input: CreateUserByAdmin, userId: number) {
+  async createByAdmin(input: CreateUserByAdmin, actorId: number) {
     try {
-      const user = await this.databaseService.findUserById(userId)
-      if (!user) throw new UnauthorizedException('Unauthorized')
-      if (user.status === 'BANNED') throw new ForbiddenException({ error: 'User has been banned' })
-      const role = await this.databaseService.findRoleById(input.roleId)
-      if (!role) throw new NotFoundException({ error: 'Role not found' })
-      if (
-        !([ROLE.ADMIN, ROLE.OPERATOR] as string[]).includes(user.role.name) ||
-        user.roleId === input.roleId ||
-        (user.role.name === ROLE.OPERATOR && role.name === ROLE.ADMIN)
-      ) {
-        throw new ForbiddenException({ error: 'Access denied' })
-      }
+      const actor = await this.validateActorOrThrow(actorId)
+      const role = await this.validateRoleForCreateOrThow(input.roleId, actor)
       input.password = this.passwordService.hash(input.password)
       const createdUser = await this.userRepository.create(input)
       return { ...createdUser, role }
     } catch (err) {
-      if (err instanceof DuplicateError)
-        throw new UnprocessableEntityException({ error: { email: 'Email already exists' } })
+      if (err instanceof DuplicateError) {
+        throw ERROR.EMAIL_ALREADY_EXISTS()
+      }
+      if (err instanceof ForeignKeyConstraintError) {
+        throw ERROR.INVALID_ROLE_ID()
+      }
       throw err
     }
   }
 
   updatePasswordByEmail(data: UpdatePasswordByEmail, tx?: Tx) {
-    return this.userRepository.update({ where: { email: data.email }, data: { password: data.password } }, tx)
+    return this.userRepository.updatePasswordByEmail(data, tx)
   }
 
   updateTotpSecret(id: number, totpSecret: string | null, tx?: Tx) {
-    return this.userRepository.update({ where: { id }, data: { totpSecret } }, tx)
+    return this.userRepository.updateTotpSecret(id, totpSecret, tx)
   }
 
   updateProfile(id: number, input: UpdateMyProfile) {
-    return this.userRepository.update({
-      where: { id, status: 'ACTIVE' },
-      data: input,
-      omit: { password: true, totpSecret: true }
-    })
+    return this.userRepository.updateProfile(id, input)
   }
 
   updatePassword(id: number, password: string) {
-    return this.userRepository.update({ where: { id, status: 'ACTIVE' }, data: { password } })
+    return this.userRepository.updatePassword(id, password)
   }
 
-  async updateByAdmin(id: number, input: UpdateUserByAdmin, userId: number) {
+  async updateByAdmin(id: number, input: UpdateUserByAdmin, actorId: number) {
     try {
-      if (id === userId) throw new ForbiddenException({ error: 'Cannot update yourself' })
-      const updatedUser = await this.databaseService.findUserById(id)
-      if (!updatedUser) throw new NotFoundException({ error: 'User not found' })
-      const user = await this.databaseService.findUserById(userId)
-      if (!user) throw new UnauthorizedException('Unauthorized')
-      if (user.status === 'BANNED') throw new ForbiddenException({ error: 'User has been banned' })
-      const role = await this.databaseService.findRoleById(input.roleId)
-      if (!role) throw new NotFoundException({ error: 'Role not found' })
-      if (
-        !([ROLE.ADMIN, ROLE.OPERATOR] as string[]).includes(user.role.name) ||
-        user.roleId === input.roleId ||
-        (user.role.name === ROLE.OPERATOR && role.name === ROLE.ADMIN) ||
-        user.roleId === updatedUser.roleId ||
-        (user.role.name === ROLE.OPERATOR && updatedUser.role.name === ROLE.ADMIN)
-      ) {
-        throw new ForbiddenException({ error: 'Access denied' })
-      }
+      if (id === actorId) throw ERROR.CANNOT_UPDATE_YOURSELF()
+      const [user, actor] = await Promise.all([this.validateUserOrThrow(id), this.validateActorOrThrow(actorId)])
+      await this.validateRoleForUpdateOrThrow(input.roleId, user, actor)
       if (input.password) input.password = this.passwordService.hash(input.password)
-      const updatedUserData = await this.userRepository.update({
-        where: { id },
-        data: input,
-        include: { role: true },
-        omit: { password: true, totpSecret: true }
-      })
-      if (!updatedUserData) throw new NotFoundException({ error: 'User not found' })
+      const updatedUserData = await this.userRepository.update(id, input)
+      if (!updatedUserData) throw ERROR.USER_NOT_FOUND()
       return updatedUserData
     } catch (err) {
-      if (err instanceof DuplicateError)
-        throw new UnprocessableEntityException({ error: { email: 'Email already exists' } })
+      if (err instanceof DuplicateError) {
+        throw ERROR.EMAIL_ALREADY_EXISTS()
+      }
+      if (err instanceof ForeignKeyConstraintError) {
+        throw ERROR.INVALID_ROLE_ID()
+      }
       throw err
     }
   }
 
-  async deleteByAdmin(id: number, userId: number) {
-    if (id === userId) throw new ForbiddenException({ error: 'Cannot delete yourself' })
-    const deletedUser = await this.databaseService.findUserById(id)
-    if (!deletedUser) throw new NotFoundException({ error: 'User not found' })
-    const user = await this.databaseService.findUserById(userId)
-    if (!user) throw new UnauthorizedException('Unauthorized')
-    if (user.status === 'BANNED') throw new ForbiddenException({ error: 'User has been banned' })
-    if (
-      !([ROLE.ADMIN, ROLE.OPERATOR] as string[]).includes(user.role.name) ||
-      user.roleId === deletedUser.roleId ||
-      (user.role.name === ROLE.OPERATOR && deletedUser.role.name === ROLE.ADMIN)
-    ) {
-      throw new ForbiddenException({ error: 'Access denied' })
-    }
+  async deleteByAdmin(id: number, actorId: number) {
+    if (id === actorId) throw ERROR.CANNOT_DELETE_YOURSELF()
+    const [user, actor] = await Promise.all([this.validateUserOrThrow(id), this.validateActorOrThrow(actorId)])
+    this.validateRoleForDeleteOrthrow(user, actor)
     const deletedUserData = await this.userRepository.delete(id)
-    if (!deletedUserData) throw new NotFoundException({ error: 'User not found' })
+    if (!deletedUserData) throw ERROR.USER_NOT_FOUND()
     return deletedUserData
   }
 }

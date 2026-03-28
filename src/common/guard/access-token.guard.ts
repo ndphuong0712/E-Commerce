@@ -1,3 +1,4 @@
+import { ERROR } from '@common/constant/error.constant'
 import { Permission } from '@module/permission/permission.type'
 import { CanActivate, ExecutionContext, ForbiddenException, Injectable, UnauthorizedException } from '@nestjs/common'
 import { PrismaService } from '@shared/service/prisma.service'
@@ -15,7 +16,7 @@ export class AccessTokenGuard implements CanActivate {
     const request = context.switchToHttp().getRequest<Request>()
     const accessToken = request.headers.authorization?.split(' ')[1]
     if (!accessToken) {
-      throw new UnauthorizedException({ error: 'Missing access token' })
+      throw ERROR.MISSING_ACCESS_TOKEN()
     }
     const payload = await this.tokenService.verifyAccessToken(accessToken)
     const path = request.route.path
@@ -28,6 +29,6 @@ export class AccessTokenGuard implements CanActivate {
       ;(request as any).user = payload
       return true
     }
-    throw new ForbiddenException({ error: 'Access denied' })
+    throw ERROR.ACCESS_DENIED()
   }
 }

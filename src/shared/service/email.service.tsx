@@ -3,6 +3,7 @@ import { BadRequestException, Injectable } from '@nestjs/common'
 import { Resend } from 'resend'
 import { Env } from '@common/config/env.config'
 import OtpEmail from '@common/email-template/otp-email'
+import { ERROR } from '@common/constant/error.constant'
 
 @Injectable()
 export class EmailService {
@@ -21,7 +22,7 @@ export class EmailService {
     })
     if (error) {
       console.log(error)
-      throw new BadRequestException({ error: 'Email sending failed' })
+      throw ERROR.EMAIL_SENDING_FAILED()
     }
   }
 }
