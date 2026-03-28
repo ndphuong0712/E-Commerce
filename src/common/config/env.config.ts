@@ -21,7 +21,12 @@ const envSchema = z.object({
   FRONTEND_REDIRECT_URL: z.string(),
   APP_NAME: z.string(),
   TOTP_DIGITS: z.coerce.number().int().min(4).max(8),
-  TOTP_PERIOD: z.coerce.number().int().min(15).max(60)
+  TOTP_PERIOD: z.coerce.number().int().min(15).max(60),
+  AWS_S3_ACCESSS_KEY: z.string(),
+  AWS_S3_SECRET_ACCESSS_KEY: z.string(),
+  AWS_S3_BUCKET: z.string(),
+  AWS_S3_REGION: z.string(),
+  PRESIGNED_URL_EXPIRES_IN_SECONDS: z.coerce.number().int().min(1)
 })
 
 export type Env = z.infer<typeof envSchema>

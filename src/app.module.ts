@@ -15,7 +15,8 @@ import { AppGuard } from '@common/guard/app.guard'
 import { AccessTokenGuard } from '@common/guard/access-token.guard'
 import { PermissionModule } from './module/permission/permission.module'
 import { RoleModule } from './module/role/role.module'
-import { ProfileModule } from './module/profile/profile.module';
+import { ProfileModule } from './module/profile/profile.module'
+import { MediaModule } from '@module/media/media.module'
 
 @Module({
   imports: [
@@ -28,7 +29,8 @@ import { ProfileModule } from './module/profile/profile.module';
     UserModule,
     PermissionModule,
     RoleModule,
-    ProfileModule
+    ProfileModule,
+    MediaModule
   ],
   controllers: [AppController],
   providers: [
