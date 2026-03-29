@@ -33,7 +33,7 @@ export const ERROR = {
   CODE_EXPIRED: () => new UnprocessableEntityException({ error: { code: 'Code has expired' } }),
   INVALID_TOTP_CODE: () => new UnprocessableEntityException({ error: { totpCode: 'Invalid totpCode' } }),
   CURRENT_PASSWORD_INCORRECT: () => new UnprocessableEntityException({ error: 'Current password is incorrect' }),
-  NAME_ALREADY_EXISTS: () => new UnprocessableEntityException({ name: 'Name already exists' }),
+  NAME_ALREADY_EXISTS: () => new UnprocessableEntityException({ error: { name: 'Name already exists' } }),
   PATH_METHOD_ALREADY_EXISTS: () =>
     new UnprocessableEntityException({
       path: 'Path-Method already exists',
@@ -44,6 +44,7 @@ export const ERROR = {
   PERMISSION_NOT_FOUND: () => new NotFoundException({ error: 'Permission not found' }),
   USER_NOT_FOUND: () => new NotFoundException({ error: 'User not found' }),
   ROLE_NOT_FOUND: () => new NotFoundException({ error: 'Role not found' }),
+  BRAND_NOT_FOUND: () => new NotFoundException({ error: 'Brand not found' }),
 
   TWO_FA_ALREADY_ENABLED: () => new BadRequestException({ error: '2FA is already enabled' }),
   TWO_FA_NOT_ENABLED: () => new BadRequestException({ error: '2FA is not enabled' }),

@@ -17,6 +17,7 @@ import { PermissionModule } from './module/permission/permission.module'
 import { RoleModule } from './module/role/role.module'
 import { ProfileModule } from './module/profile/profile.module'
 import { MediaModule } from '@module/media/media.module'
+import { BrandModule } from '@module/brand/brand.module'
 
 @Module({
   imports: [
@@ -30,7 +31,8 @@ import { MediaModule } from '@module/media/media.module'
     PermissionModule,
     RoleModule,
     ProfileModule,
-    MediaModule
+    MediaModule,
+    BrandModule
   ],
   controllers: [AppController],
   providers: [

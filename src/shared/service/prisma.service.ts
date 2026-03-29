@@ -101,4 +101,8 @@ export class PrismaService {
   get role() {
     return this.client.role
   }
+
+  get brand() {
+    return this.client.brand
+  }
 }
