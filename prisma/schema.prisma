@@ -220,6 +220,8 @@ model Brand {
   deletedAt DateTime?
 
   products Product[]
+
+  @@unique([name], where: { deletedAt: null })
 }
 
 model Category {
