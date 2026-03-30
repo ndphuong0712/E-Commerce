@@ -1,9 +1,7 @@
-import { UserFindManyArgs } from './../../../prisma/generated/prisma/models/User'
 import { Tx } from '@common/type/prisma.type'
 import { UpdateMyProfile } from '@module/profile/profile.type'
 import { CreateUser, GetUserListForAdmin, UpdatePasswordByEmail, UpdateUserByAdmin } from '@module/user/user.type'
 import { Injectable } from '@nestjs/common'
-
 import { PrismaService } from '@shared/service/prisma.service'
 import { Prisma } from 'prisma/generated/prisma/client'
 

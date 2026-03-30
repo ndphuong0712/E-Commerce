@@ -1,4 +1,3 @@
-import { DuplicateError } from '@common/error/duplicate.error'
 import { PaginationQuery } from '@common/type/pagination.type'
 import { CreateRole, UpdateRole } from '@module/role/role.type'
 import { Injectable } from '@nestjs/common'

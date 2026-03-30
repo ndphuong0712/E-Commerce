@@ -1,35 +1,15 @@
 import { ERROR } from '@common/constant/error.constant'
-import { ROLE } from '@common/constant/role.constant'
 import { DuplicateError } from '@common/error/duplicate.error'
-import { PaginationQuery } from '@common/type/pagination.type'
 import { PermissionRepository } from '@module/permission/permission.repository'
 import { CreatePermission, UpdatePermission } from '@module/permission/permission.type'
-import {
-  ForbiddenException,
-  Injectable,
-  NotFoundException,
-  UnauthorizedException,
-  UnprocessableEntityException
-} from '@nestjs/common'
-import { DatabaseService } from '@shared/service/database.service'
+import { Injectable } from '@nestjs/common'
 
 @Injectable()
 export class PermissionService {
-  constructor(
-    private readonly permissionRepository: PermissionRepository,
-    private readonly databaseService: DatabaseService
-  ) {}
+  constructor(private readonly permissionRepository: PermissionRepository) {}
 
-  private async validateActorOrThrow(actorId: number) {
-    const actor = await this.databaseService.findUserById(actorId)
-    if (!actor) throw ERROR.UNAUTHORIZED()
-    if (actor.status === 'BANNED') throw ERROR.USER_BANNED()
-    if (actor.role.name !== ROLE.ADMIN) throw ERROR.ACCESS_DENIED()
-  }
-
-  async create(input: CreatePermission, actorId: number) {
+  async create(input: CreatePermission) {
     try {
-      await this.validateActorOrThrow(actorId)
       return await this.permissionRepository.create(input)
     } catch (err) {
       if (err instanceof DuplicateError) {
@@ -45,9 +25,8 @@ export class PermissionService {
     return permission
   }
 
-  async update(id: number, input: UpdatePermission, actorId: number) {
+  async update(id: number, input: UpdatePermission) {
     try {
-      await this.validateActorOrThrow(actorId)
       const permission = await this.permissionRepository.update(id, input)
       if (!permission) throw ERROR.PERMISSION_NOT_FOUND()
       return permission
@@ -63,8 +42,7 @@ export class PermissionService {
     return this.permissionRepository.findAll()
   }
 
-  async delete(id: number, actorId: number) {
-    await this.validateActorOrThrow(actorId)
+  async delete(id: number) {
     const permission = await this.permissionRepository.delete(id)
     if (!permission) throw ERROR.PERMISSION_NOT_FOUND()
     return permission

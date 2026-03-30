@@ -1,6 +1,6 @@
 import { CallHandler, ExecutionContext, Injectable, NestInterceptor } from '@nestjs/common'
 import { Response } from 'express'
-import { map, Observable } from 'rxjs'
+import { Observable } from 'rxjs'
 
 @Injectable()
 export class ResponseInterceptor implements NestInterceptor {

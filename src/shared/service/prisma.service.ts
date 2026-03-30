@@ -10,7 +10,6 @@ import { PrismaPg } from '@prisma/adapter-pg'
 import fs from 'fs'
 import path from 'path'
 import { PrismaClient } from 'prisma/generated/prisma/client'
-import { omit } from 'zod/v4/core/util.cjs'
 
 const getSoftDeleteModels = () => {
   const prismaSchemaFilePath = path.resolve('prisma', 'schema.prisma')

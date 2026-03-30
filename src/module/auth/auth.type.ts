@@ -44,7 +44,6 @@ export type GoogleCallbackQuery = {
   code: any
   error: any
 }
-
 export type ForgotPasswordBody = z.infer<typeof ForgotPasswordBodySchema>
 export type Verify2FABody = z.infer<typeof Verify2FABodySchema>
 export type Verify2FAInput = Verify2FABody & { userId: number }

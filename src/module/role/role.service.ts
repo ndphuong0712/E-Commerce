@@ -1,22 +1,11 @@
 import { UserService } from '@module/user/user.service'
-import { BASE_ROLES, ROLE } from '@common/constant/role.constant'
+import { BASE_ROLES } from '@common/constant/role.constant'
 import { DuplicateError } from '@common/error/duplicate.error'
 import { PaginationQuery } from '@common/type/pagination.type'
 import { PermissionService } from '@module/permission/permission.service'
 import { RoleRepository } from '@module/role/role.repository'
 import { CreateRole, UpdateRole } from '@module/role/role.type'
-import {
-  BadRequestException,
-  ConflictException,
-  ForbiddenException,
-  forwardRef,
-  Inject,
-  Injectable,
-  NotFoundException,
-  UnauthorizedException,
-  UnprocessableEntityException
-} from '@nestjs/common'
-import { DatabaseService } from '@shared/service/database.service'
+import { Injectable } from '@nestjs/common'
 import { ERROR } from '@common/constant/error.constant'
 
 @Injectable()
@@ -24,20 +13,11 @@ export class RoleService {
   constructor(
     private readonly roleRepository: RoleRepository,
     private readonly permissionService: PermissionService,
-    private readonly databaseService: DatabaseService,
     private readonly userService: UserService
   ) {}
 
-  private async validateActorOrThrow(actorId: number) {
-    const actor = await this.databaseService.findUserById(actorId)
-    if (!actor) throw ERROR.UNAUTHORIZED()
-    if (actor.status === 'BANNED') throw ERROR.USER_BANNED()
-    if (actor.role.name !== ROLE.ADMIN) throw ERROR.ACCESS_DENIED()
-  }
-
-  async create(input: CreateRole, actorId: number) {
+  async create(input: CreateRole) {
     try {
-      await this.validateActorOrThrow(actorId)
       return await this.roleRepository.create(input)
     } catch (err) {
       if (err instanceof DuplicateError) throw ERROR.NAME_ALREADY_EXISTS()
@@ -55,8 +35,7 @@ export class RoleService {
     return this.roleRepository.findList(query)
   }
 
-  async delete(id: number, actorId: number) {
-    await this.validateActorOrThrow(actorId)
+  async delete(id: number) {
     const role = await this.roleRepository.findById(id)
     if (!role) throw ERROR.ROLE_NOT_FOUND()
     if (BASE_ROLES.includes(role.name)) throw ERROR.CANNOT_DELETE_SYSTEM_ROLE()
@@ -67,9 +46,8 @@ export class RoleService {
     return deletedRole
   }
 
-  async update(id: number, input: UpdateRole, actorId: number) {
+  async update(id: number, input: UpdateRole) {
     try {
-      await this.validateActorOrThrow(actorId)
       const role = await this.roleRepository.findById(id)
       if (!role) throw ERROR.ROLE_NOT_FOUND()
       if (BASE_ROLES.includes(role.name)) throw ERROR.CANNOT_MODIFY_SYSTEM_ROLE()

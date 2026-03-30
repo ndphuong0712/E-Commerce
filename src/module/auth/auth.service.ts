@@ -1,4 +1,3 @@
-// import { User } from './../user/user.type'
 import { Env } from '@common/config/env.config'
 import generateOtp from '@common/utils/generate-otp'
 import {
@@ -13,20 +12,11 @@ import {
   Disable2FAInput,
   VerificationCode
 } from '@module/auth/auth.type'
-
 import { VerificationCodeRepository } from '@module/auth/verification-code.repository'
 import { UserService } from '@module/user/user.service'
-import {
-  BadRequestException,
-  ForbiddenException,
-  Injectable,
-  NotFoundException,
-  UnauthorizedException,
-  UnprocessableEntityException
-} from '@nestjs/common'
+import { Injectable } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
 import { TwoFactorAuthenticationService } from '@module/auth/2fa.service'
-
 import { EmailService } from '@shared/service/email.service'
 import { PasswordService } from '@shared/service/password.service'
 import { PrismaService } from '@shared/service/prisma.service'

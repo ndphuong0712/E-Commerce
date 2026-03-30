@@ -1,4 +1,4 @@
-import { Html, Preview, Body, Container, Section, Heading, Text, Button, Hr, Img } from '@react-email/components'
+import { Html, Preview, Body, Container, Section, Heading, Text, Hr, Img } from '@react-email/components'
 import { CSSProperties } from 'react'
 
 const OtpEmail = ({ code }: { code: string }) => {

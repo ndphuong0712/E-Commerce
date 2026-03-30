@@ -6,7 +6,7 @@ import {
   RefreshTokenPayload,
   Setup2FATokenPayload
 } from '@common/type/token.type'
-import { Injectable, UnauthorizedException } from '@nestjs/common'
+import { Injectable } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
 import { JwtService } from '@nestjs/jwt'
 import { v4 as uuid } from 'uuid'

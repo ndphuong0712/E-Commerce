@@ -14,17 +14,9 @@ import {
   UpdateUserByAdmin,
   User
 } from '@module/user/user.type'
-import {
-  BadRequestException,
-  ForbiddenException,
-  Injectable,
-  NotFoundException,
-  UnauthorizedException,
-  UnprocessableEntityException
-} from '@nestjs/common'
+import { Injectable } from '@nestjs/common'
 import { DatabaseService } from '@shared/service/database.service'
 import { PasswordService } from '@shared/service/password.service'
-import { Prisma } from 'prisma/generated/prisma/client'
 
 @Injectable()
 export class UserService {

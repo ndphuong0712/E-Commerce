@@ -5,7 +5,6 @@ import {
   ForgotPasswordBodyDto,
   Login2FABodyDto,
   LoginBodyDto,
-  LogoutAllBodyDto,
   LogoutBodyDto,
   RefreshTokenBodyDto,
   RegisterBodyDto,

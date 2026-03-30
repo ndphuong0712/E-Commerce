@@ -1,6 +1,6 @@
 import { ERROR } from '@common/constant/error.constant'
 import { Permission } from '@module/permission/permission.type'
-import { CanActivate, ExecutionContext, ForbiddenException, Injectable, UnauthorizedException } from '@nestjs/common'
+import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common'
 import { PrismaService } from '@shared/service/prisma.service'
 
 import { TokenService } from '@shared/service/token.service'

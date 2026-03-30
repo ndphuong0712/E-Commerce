@@ -2,7 +2,7 @@ import { ERROR } from '@common/constant/error.constant'
 import { PasswordService } from './../../shared/service/password.service'
 import { ChangeMyPassword, UpdateMyProfile } from '@module/profile/profile.type'
 import { UserService } from '@module/user/user.service'
-import { Injectable, NotFoundException, UnprocessableEntityException } from '@nestjs/common'
+import { Injectable } from '@nestjs/common'
 
 @Injectable()
 export class ProfileService {
@@ -16,7 +16,6 @@ export class ProfileService {
   }
 
   async updateMyProfile(id: number, input: UpdateMyProfile) {
-    await this.userService.getActiveOrThrow(id)
     const profile = await this.userService.updateProfile(id, input)
     if (!profile) throw ERROR.USER_NOT_FOUND()
     return profile

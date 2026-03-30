@@ -1,7 +1,5 @@
 import EnableGuards from '@common/decorator/enable-guards.decorator'
-import User from '@common/decorator/user.decorator'
 import { PaginationQueryDto } from '@common/dto/pagination.dto'
-import { AccessTokenPayload } from '@common/type/token.type'
 import customResponse from '@common/utils/custom-response'
 import { CreateRoleDto, UpdateRoleDto } from '@module/role/role.dto'
 import { RoleService } from '@module/role/role.service'
@@ -13,8 +11,8 @@ export class RoleController {
   constructor(private readonly roleService: RoleService) {}
 
   @Post()
-  async create(@Body() body: CreateRoleDto, @User() user: AccessTokenPayload) {
-    const data = await this.roleService.create(body, user.userId)
+  async create(@Body() body: CreateRoleDto) {
+    const data = await this.roleService.create(body)
     return customResponse(data)
   }
 
@@ -31,14 +29,14 @@ export class RoleController {
   }
 
   @Delete(':id')
-  async delete(@Param('id', ParseIntPipe) id: number, @User() user: AccessTokenPayload) {
-    const data = await this.roleService.delete(id, user.userId)
+  async delete(@Param('id', ParseIntPipe) id: number) {
+    const data = await this.roleService.delete(id)
     return customResponse(data)
   }
 
   @Put(':id')
-  async update(@Param('id', ParseIntPipe) id: number, @Body() body: UpdateRoleDto, @User() user: AccessTokenPayload) {
-    const data = await this.roleService.update(id, body, user.userId)
+  async update(@Param('id', ParseIntPipe) id: number, @Body() body: UpdateRoleDto) {
+    const data = await this.roleService.update(id, body)
     return customResponse(data)
   }
 }
