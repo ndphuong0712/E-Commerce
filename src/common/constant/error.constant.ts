@@ -45,12 +45,14 @@ export const ERROR = {
   USER_NOT_FOUND: () => new NotFoundException({ error: 'User not found' }),
   ROLE_NOT_FOUND: () => new NotFoundException({ error: 'Role not found' }),
   BRAND_NOT_FOUND: () => new NotFoundException({ error: 'Brand not found' }),
+  CATEGORY_NOT_FOUND: () => new NotFoundException({ error: 'Category not found' }),
 
   TWO_FA_ALREADY_ENABLED: () => new BadRequestException({ error: '2FA is already enabled' }),
   TWO_FA_NOT_ENABLED: () => new BadRequestException({ error: '2FA is not enabled' }),
   INVALID_PERMISSION_IDS: () => new BadRequestException({ error: 'Invalid permissionIds' }),
   INVALID_ROLE_ID: () => new BadRequestException({ error: 'Invalid roleId' }),
   EMAIL_SENDING_FAILED: () => new BadRequestException({ error: 'Email sending failed' }),
+  INVALID_PARENT_CATEGORY: () => new BadRequestException({ error: 'Parent category is invalid' }),
 
   ROLE_ASSIGNED_TO_USERS: () => new ConflictException({ error: 'Role is currently assigned to users' })
 }

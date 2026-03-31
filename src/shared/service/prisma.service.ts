@@ -104,4 +104,8 @@ export class PrismaService {
   get brand() {
     return this.client.brand
   }
+
+  get category() {
+    return this.client.category
+  }
 }

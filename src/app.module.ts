@@ -18,6 +18,7 @@ import { RoleModule } from './module/role/role.module'
 import { ProfileModule } from './module/profile/profile.module'
 import { MediaModule } from '@module/media/media.module'
 import { BrandModule } from '@module/brand/brand.module'
+import { CategoryModule } from '@module/category/category.module'
 
 @Module({
   imports: [
@@ -32,7 +33,8 @@ import { BrandModule } from '@module/brand/brand.module'
     RoleModule,
     ProfileModule,
     MediaModule,
-    BrandModule
+    BrandModule,
+    CategoryModule
   ],
   controllers: [AppController],
   providers: [

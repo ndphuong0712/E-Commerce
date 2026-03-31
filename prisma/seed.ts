@@ -89,6 +89,146 @@ async function main() {
       ]
     })
   }
+
+  // category
+  const categories = [
+    {
+      name: 'Điện tử',
+      image: 'https://picsum.photos/seed/electronics/200',
+      children: [
+        { name: 'Điện thoại', image: 'https://picsum.photos/seed/smartphones/200' },
+        { name: 'Máy tính xách tay', image: 'https://picsum.photos/seed/laptops/200' },
+        { name: 'Máy ảnh', image: 'https://picsum.photos/seed/cameras/200' },
+        { name: 'Tai nghe', image: 'https://picsum.photos/seed/headphones/200' }
+      ]
+    },
+    {
+      name: 'Thời trang',
+      image: 'https://picsum.photos/seed/fashion/200',
+      children: [
+        { name: 'Thời trang nam', image: 'https://picsum.photos/seed/men-clothing/200' },
+        { name: 'Thời trang nữ', image: 'https://picsum.photos/seed/women-clothing/200' },
+        { name: 'Giày dép', image: 'https://picsum.photos/seed/shoes/200' },
+        { name: 'Phụ kiện', image: 'https://picsum.photos/seed/accessories/200' }
+      ]
+    },
+    {
+      name: 'Nhà cửa & Đời sống',
+      image: 'https://picsum.photos/seed/home/200',
+      children: [
+        { name: 'Nội thất', image: 'https://picsum.photos/seed/furniture/200' },
+        { name: 'Đồ gia dụng', image: 'https://picsum.photos/seed/kitchenware/200' },
+        { name: 'Trang trí', image: 'https://picsum.photos/seed/decor/200' },
+        { name: 'Chăn ga gối nệm', image: 'https://picsum.photos/seed/bedding/200' }
+      ]
+    },
+    {
+      name: 'Sắc đẹp & Sức khỏe',
+      image: 'https://picsum.photos/seed/beauty/200',
+      children: [
+        { name: 'Chăm sóc da', image: 'https://picsum.photos/seed/skincare/200' },
+        { name: 'Trang điểm', image: 'https://picsum.photos/seed/makeup/200' },
+        { name: 'Chăm sóc cá nhân', image: 'https://picsum.photos/seed/personal-care/200' },
+        { name: 'Thực phẩm chức năng', image: 'https://picsum.photos/seed/supplements/200' }
+      ]
+    },
+    {
+      name: 'Đồ chơi & Sở thích',
+      image: 'https://picsum.photos/seed/toys/200',
+      children: [
+        { name: 'Mô hình', image: 'https://picsum.photos/seed/action-figures/200' },
+        { name: 'Trò chơi trí tuệ', image: 'https://picsum.photos/seed/board-games/200' },
+        { name: 'Búp bê', image: 'https://picsum.photos/seed/dolls/200' },
+        { name: 'Xếp hình', image: 'https://picsum.photos/seed/puzzles/200' }
+      ]
+    },
+    {
+      name: 'Thể thao & Dã ngoại',
+      image: 'https://picsum.photos/seed/sports/200',
+      children: [
+        { name: 'Dụng cụ tập thể dục', image: 'https://picsum.photos/seed/exercise/200' },
+        { name: 'Đồ cắm trại', image: 'https://picsum.photos/seed/camping/200' },
+        { name: 'Xe đạp', image: 'https://picsum.photos/seed/cycling/200' },
+        { name: 'Đồ thể thao', image: 'https://picsum.photos/seed/sportswear/200' }
+      ]
+    },
+    {
+      name: 'Ô tô & Xe máy',
+      image: 'https://picsum.photos/seed/automotive/200',
+      children: [
+        { name: 'Phụ kiện ô tô', image: 'https://picsum.photos/seed/car-acc/200' },
+        { name: 'Phụ tùng xe máy', image: 'https://picsum.photos/seed/moto-parts/200' },
+        { name: 'Dụng cụ sửa chữa', image: 'https://picsum.photos/seed/tools/200' },
+        { name: 'Đồ vệ sinh xe', image: 'https://picsum.photos/seed/cleaning/200' }
+      ]
+    },
+    {
+      name: 'Bách hóa',
+      image: 'https://picsum.photos/seed/groceries/200',
+      children: [
+        { name: 'Đồ ăn vặt', image: 'https://picsum.photos/seed/snacks/200' },
+        { name: 'Đồ uống', image: 'https://picsum.photos/seed/beverages/200' },
+        { name: 'Thực phẩm tươi sống', image: 'https://picsum.photos/seed/fresh/200' },
+        { name: 'Gia vị & Đồ khô', image: 'https://picsum.photos/seed/pantry/200' }
+      ]
+    },
+    {
+      name: 'Sách & Văn phòng phẩm',
+      image: 'https://picsum.photos/seed/books/200',
+      children: [
+        { name: 'Sách văn học', image: 'https://picsum.photos/seed/fiction/200' },
+        { name: 'Sách kỹ năng', image: 'https://picsum.photos/seed/nonfiction/200' },
+        { name: 'Dụng cụ học tập', image: 'https://picsum.photos/seed/school/200' },
+        { name: 'Dụng cụ vẽ', image: 'https://picsum.photos/seed/art/200' }
+      ]
+    },
+    {
+      name: 'Thú cưng',
+      image: 'https://picsum.photos/seed/pets/200',
+      children: [
+        { name: 'Thức ăn cho chó', image: 'https://picsum.photos/seed/dogfood/200' },
+        { name: 'Đồ chơi cho mèo', image: 'https://picsum.photos/seed/cattoys/200' },
+        { name: 'Bể cá', image: 'https://picsum.photos/seed/aquarium/200' },
+        { name: 'Lồng chim', image: 'https://picsum.photos/seed/birdcages/200' }
+      ]
+    },
+    {
+      name: 'Mẹ & Bé',
+      image: 'https://picsum.photos/seed/baby/200',
+      children: [
+        { name: 'Quần áo sơ sinh', image: 'https://picsum.photos/seed/baby-clothing/200' },
+        { name: 'Tã bỉm', image: 'https://picsum.photos/seed/diapers/200' },
+        { name: 'Đồ chơi trẻ em', image: 'https://picsum.photos/seed/kid-toys/200' },
+        { name: 'Xe đẩy', image: 'https://picsum.photos/seed/strollers/200' }
+      ]
+    },
+    {
+      name: 'Dịch vụ',
+      image: 'https://picsum.photos/seed/services/200',
+      children: [
+        { name: 'Lắp đặt', image: 'https://picsum.photos/seed/installation/200' },
+        { name: 'Bảo trì', image: 'https://picsum.photos/seed/maintenance/200' },
+        { name: 'Vệ sinh', image: 'https://picsum.photos/seed/cleaning-service/200' },
+        { name: 'Sửa chữa', image: 'https://picsum.photos/seed/repair/200' }
+      ]
+    }
+  ]
+
+  for (const categoryData of categories) {
+    const parent = await prismaService.category.upsert({
+      where: { name: categoryData.name, deletedAt: null },
+      update: { image: categoryData.image },
+      create: { name: categoryData.name, image: categoryData.image }
+    })
+
+    for (const childData of categoryData.children) {
+      await prismaService.category.upsert({
+        where: { name: childData.name, deletedAt: null },
+        update: { image: childData.image, parentCategoryId: parent.id },
+        create: { name: childData.name, image: childData.image, parentCategoryId: parent.id }
+      })
+    }
+  }
 }
 
 main()

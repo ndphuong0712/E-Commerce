@@ -225,7 +225,7 @@ model Brand {
 model Category {
   id               Int       @id @default(autoincrement())
   name             String
-  image            String?
+  image            String
   parentCategoryId Int?
   createdAt        DateTime  @default(now())
   updatedAt        DateTime  @updatedAt
