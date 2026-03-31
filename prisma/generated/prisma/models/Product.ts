@@ -302,7 +302,7 @@ export type ProductWhereInput = {
   updatedBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   variants?: Prisma.VariantListRelationFilter
   skus?: Prisma.SKUListRelationFilter
-  productMedias?: Prisma.ProductMediaListRelationFilter
+  medias?: Prisma.MediaListRelationFilter
   categories?: Prisma.CategoryListRelationFilter
 }
 
@@ -325,7 +325,7 @@ export type ProductOrderByWithRelationInput = {
   updatedBy?: Prisma.UserOrderByWithRelationInput
   variants?: Prisma.VariantOrderByRelationAggregateInput
   skus?: Prisma.SKUOrderByRelationAggregateInput
-  productMedias?: Prisma.ProductMediaOrderByRelationAggregateInput
+  medias?: Prisma.MediaOrderByRelationAggregateInput
   categories?: Prisma.CategoryOrderByRelationAggregateInput
 }
 
@@ -351,7 +351,7 @@ export type ProductWhereUniqueInput = Prisma.AtLeast<{
   updatedBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   variants?: Prisma.VariantListRelationFilter
   skus?: Prisma.SKUListRelationFilter
-  productMedias?: Prisma.ProductMediaListRelationFilter
+  medias?: Prisma.MediaListRelationFilter
   categories?: Prisma.CategoryListRelationFilter
 }, "id">
 
@@ -407,7 +407,7 @@ export type ProductCreateInput = {
   updatedBy: Prisma.UserCreateNestedOneWithoutUpdatedProductsInput
   variants?: Prisma.VariantCreateNestedManyWithoutProductInput
   skus?: Prisma.SKUCreateNestedManyWithoutProductInput
-  productMedias?: Prisma.ProductMediaCreateNestedManyWithoutProductInput
+  medias?: Prisma.MediaCreateNestedManyWithoutProductInput
   categories?: Prisma.CategoryCreateNestedManyWithoutProductsInput
 }
 
@@ -426,7 +426,7 @@ export type ProductUncheckedCreateInput = {
   deletedAt?: Date | string | null
   variants?: Prisma.VariantUncheckedCreateNestedManyWithoutProductInput
   skus?: Prisma.SKUUncheckedCreateNestedManyWithoutProductInput
-  productMedias?: Prisma.ProductMediaUncheckedCreateNestedManyWithoutProductInput
+  medias?: Prisma.MediaUncheckedCreateNestedManyWithoutProductInput
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutProductsInput
 }
 
@@ -444,7 +444,7 @@ export type ProductUpdateInput = {
   updatedBy?: Prisma.UserUpdateOneRequiredWithoutUpdatedProductsNestedInput
   variants?: Prisma.VariantUpdateManyWithoutProductNestedInput
   skus?: Prisma.SKUUpdateManyWithoutProductNestedInput
-  productMedias?: Prisma.ProductMediaUpdateManyWithoutProductNestedInput
+  medias?: Prisma.MediaUpdateManyWithoutProductNestedInput
   categories?: Prisma.CategoryUpdateManyWithoutProductsNestedInput
 }
 
@@ -463,7 +463,7 @@ export type ProductUncheckedUpdateInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   variants?: Prisma.VariantUncheckedUpdateManyWithoutProductNestedInput
   skus?: Prisma.SKUUncheckedUpdateManyWithoutProductNestedInput
-  productMedias?: Prisma.ProductMediaUncheckedUpdateManyWithoutProductNestedInput
+  medias?: Prisma.MediaUncheckedUpdateManyWithoutProductNestedInput
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutProductsNestedInput
 }
 
@@ -585,6 +585,11 @@ export type ProductSumOrderByAggregateInput = {
 export type ProductScalarRelationFilter = {
   is?: Prisma.ProductWhereInput
   isNot?: Prisma.ProductWhereInput
+}
+
+export type ProductNullableScalarRelationFilter = {
+  is?: Prisma.ProductWhereInput | null
+  isNot?: Prisma.ProductWhereInput | null
 }
 
 export type ProductCreateNestedManyWithoutCreatedByInput = {
@@ -829,18 +834,20 @@ export type ProductUpdateOneRequiredWithoutSkusNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutSkusInput, Prisma.ProductUpdateWithoutSkusInput>, Prisma.ProductUncheckedUpdateWithoutSkusInput>
 }
 
-export type ProductCreateNestedOneWithoutProductMediasInput = {
-  create?: Prisma.XOR<Prisma.ProductCreateWithoutProductMediasInput, Prisma.ProductUncheckedCreateWithoutProductMediasInput>
-  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutProductMediasInput
+export type ProductCreateNestedOneWithoutMediasInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutMediasInput, Prisma.ProductUncheckedCreateWithoutMediasInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutMediasInput
   connect?: Prisma.ProductWhereUniqueInput
 }
 
-export type ProductUpdateOneRequiredWithoutProductMediasNestedInput = {
-  create?: Prisma.XOR<Prisma.ProductCreateWithoutProductMediasInput, Prisma.ProductUncheckedCreateWithoutProductMediasInput>
-  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutProductMediasInput
-  upsert?: Prisma.ProductUpsertWithoutProductMediasInput
+export type ProductUpdateOneWithoutMediasNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutMediasInput, Prisma.ProductUncheckedCreateWithoutMediasInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutMediasInput
+  upsert?: Prisma.ProductUpsertWithoutMediasInput
+  disconnect?: Prisma.ProductWhereInput | boolean
+  delete?: Prisma.ProductWhereInput | boolean
   connect?: Prisma.ProductWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutProductMediasInput, Prisma.ProductUpdateWithoutProductMediasInput>, Prisma.ProductUncheckedUpdateWithoutProductMediasInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutMediasInput, Prisma.ProductUpdateWithoutMediasInput>, Prisma.ProductUncheckedUpdateWithoutMediasInput>
 }
 
 export type ProductCreateWithoutCreatedByInput = {
@@ -856,7 +863,7 @@ export type ProductCreateWithoutCreatedByInput = {
   updatedBy: Prisma.UserCreateNestedOneWithoutUpdatedProductsInput
   variants?: Prisma.VariantCreateNestedManyWithoutProductInput
   skus?: Prisma.SKUCreateNestedManyWithoutProductInput
-  productMedias?: Prisma.ProductMediaCreateNestedManyWithoutProductInput
+  medias?: Prisma.MediaCreateNestedManyWithoutProductInput
   categories?: Prisma.CategoryCreateNestedManyWithoutProductsInput
 }
 
@@ -874,7 +881,7 @@ export type ProductUncheckedCreateWithoutCreatedByInput = {
   deletedAt?: Date | string | null
   variants?: Prisma.VariantUncheckedCreateNestedManyWithoutProductInput
   skus?: Prisma.SKUUncheckedCreateNestedManyWithoutProductInput
-  productMedias?: Prisma.ProductMediaUncheckedCreateNestedManyWithoutProductInput
+  medias?: Prisma.MediaUncheckedCreateNestedManyWithoutProductInput
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutProductsInput
 }
 
@@ -901,7 +908,7 @@ export type ProductCreateWithoutUpdatedByInput = {
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedProductsInput
   variants?: Prisma.VariantCreateNestedManyWithoutProductInput
   skus?: Prisma.SKUCreateNestedManyWithoutProductInput
-  productMedias?: Prisma.ProductMediaCreateNestedManyWithoutProductInput
+  medias?: Prisma.MediaCreateNestedManyWithoutProductInput
   categories?: Prisma.CategoryCreateNestedManyWithoutProductsInput
 }
 
@@ -919,7 +926,7 @@ export type ProductUncheckedCreateWithoutUpdatedByInput = {
   deletedAt?: Date | string | null
   variants?: Prisma.VariantUncheckedCreateNestedManyWithoutProductInput
   skus?: Prisma.SKUUncheckedCreateNestedManyWithoutProductInput
-  productMedias?: Prisma.ProductMediaUncheckedCreateNestedManyWithoutProductInput
+  medias?: Prisma.MediaUncheckedCreateNestedManyWithoutProductInput
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutProductsInput
 }
 
@@ -996,7 +1003,7 @@ export type ProductCreateWithoutShopInput = {
   updatedBy: Prisma.UserCreateNestedOneWithoutUpdatedProductsInput
   variants?: Prisma.VariantCreateNestedManyWithoutProductInput
   skus?: Prisma.SKUCreateNestedManyWithoutProductInput
-  productMedias?: Prisma.ProductMediaCreateNestedManyWithoutProductInput
+  medias?: Prisma.MediaCreateNestedManyWithoutProductInput
   categories?: Prisma.CategoryCreateNestedManyWithoutProductsInput
 }
 
@@ -1014,7 +1021,7 @@ export type ProductUncheckedCreateWithoutShopInput = {
   deletedAt?: Date | string | null
   variants?: Prisma.VariantUncheckedCreateNestedManyWithoutProductInput
   skus?: Prisma.SKUUncheckedCreateNestedManyWithoutProductInput
-  productMedias?: Prisma.ProductMediaUncheckedCreateNestedManyWithoutProductInput
+  medias?: Prisma.MediaUncheckedCreateNestedManyWithoutProductInput
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutProductsInput
 }
 
@@ -1057,7 +1064,7 @@ export type ProductCreateWithoutBrandInput = {
   updatedBy: Prisma.UserCreateNestedOneWithoutUpdatedProductsInput
   variants?: Prisma.VariantCreateNestedManyWithoutProductInput
   skus?: Prisma.SKUCreateNestedManyWithoutProductInput
-  productMedias?: Prisma.ProductMediaCreateNestedManyWithoutProductInput
+  medias?: Prisma.MediaCreateNestedManyWithoutProductInput
   categories?: Prisma.CategoryCreateNestedManyWithoutProductsInput
 }
 
@@ -1075,7 +1082,7 @@ export type ProductUncheckedCreateWithoutBrandInput = {
   deletedAt?: Date | string | null
   variants?: Prisma.VariantUncheckedCreateNestedManyWithoutProductInput
   skus?: Prisma.SKUUncheckedCreateNestedManyWithoutProductInput
-  productMedias?: Prisma.ProductMediaUncheckedCreateNestedManyWithoutProductInput
+  medias?: Prisma.MediaUncheckedCreateNestedManyWithoutProductInput
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutProductsInput
 }
 
@@ -1119,7 +1126,7 @@ export type ProductCreateWithoutCategoriesInput = {
   updatedBy: Prisma.UserCreateNestedOneWithoutUpdatedProductsInput
   variants?: Prisma.VariantCreateNestedManyWithoutProductInput
   skus?: Prisma.SKUCreateNestedManyWithoutProductInput
-  productMedias?: Prisma.ProductMediaCreateNestedManyWithoutProductInput
+  medias?: Prisma.MediaCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateWithoutCategoriesInput = {
@@ -1137,7 +1144,7 @@ export type ProductUncheckedCreateWithoutCategoriesInput = {
   deletedAt?: Date | string | null
   variants?: Prisma.VariantUncheckedCreateNestedManyWithoutProductInput
   skus?: Prisma.SKUUncheckedCreateNestedManyWithoutProductInput
-  productMedias?: Prisma.ProductMediaUncheckedCreateNestedManyWithoutProductInput
+  medias?: Prisma.MediaUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductCreateOrConnectWithoutCategoriesInput = {
@@ -1174,7 +1181,7 @@ export type ProductCreateWithoutVariantsInput = {
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedProductsInput
   updatedBy: Prisma.UserCreateNestedOneWithoutUpdatedProductsInput
   skus?: Prisma.SKUCreateNestedManyWithoutProductInput
-  productMedias?: Prisma.ProductMediaCreateNestedManyWithoutProductInput
+  medias?: Prisma.MediaCreateNestedManyWithoutProductInput
   categories?: Prisma.CategoryCreateNestedManyWithoutProductsInput
 }
 
@@ -1192,7 +1199,7 @@ export type ProductUncheckedCreateWithoutVariantsInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   skus?: Prisma.SKUUncheckedCreateNestedManyWithoutProductInput
-  productMedias?: Prisma.ProductMediaUncheckedCreateNestedManyWithoutProductInput
+  medias?: Prisma.MediaUncheckedCreateNestedManyWithoutProductInput
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutProductsInput
 }
 
@@ -1225,7 +1232,7 @@ export type ProductUpdateWithoutVariantsInput = {
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedProductsNestedInput
   updatedBy?: Prisma.UserUpdateOneRequiredWithoutUpdatedProductsNestedInput
   skus?: Prisma.SKUUpdateManyWithoutProductNestedInput
-  productMedias?: Prisma.ProductMediaUpdateManyWithoutProductNestedInput
+  medias?: Prisma.MediaUpdateManyWithoutProductNestedInput
   categories?: Prisma.CategoryUpdateManyWithoutProductsNestedInput
 }
 
@@ -1243,7 +1250,7 @@ export type ProductUncheckedUpdateWithoutVariantsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   skus?: Prisma.SKUUncheckedUpdateManyWithoutProductNestedInput
-  productMedias?: Prisma.ProductMediaUncheckedUpdateManyWithoutProductNestedInput
+  medias?: Prisma.MediaUncheckedUpdateManyWithoutProductNestedInput
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutProductsNestedInput
 }
 
@@ -1260,7 +1267,7 @@ export type ProductCreateWithoutSkusInput = {
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedProductsInput
   updatedBy: Prisma.UserCreateNestedOneWithoutUpdatedProductsInput
   variants?: Prisma.VariantCreateNestedManyWithoutProductInput
-  productMedias?: Prisma.ProductMediaCreateNestedManyWithoutProductInput
+  medias?: Prisma.MediaCreateNestedManyWithoutProductInput
   categories?: Prisma.CategoryCreateNestedManyWithoutProductsInput
 }
 
@@ -1278,7 +1285,7 @@ export type ProductUncheckedCreateWithoutSkusInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   variants?: Prisma.VariantUncheckedCreateNestedManyWithoutProductInput
-  productMedias?: Prisma.ProductMediaUncheckedCreateNestedManyWithoutProductInput
+  medias?: Prisma.MediaUncheckedCreateNestedManyWithoutProductInput
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutProductsInput
 }
 
@@ -1311,7 +1318,7 @@ export type ProductUpdateWithoutSkusInput = {
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedProductsNestedInput
   updatedBy?: Prisma.UserUpdateOneRequiredWithoutUpdatedProductsNestedInput
   variants?: Prisma.VariantUpdateManyWithoutProductNestedInput
-  productMedias?: Prisma.ProductMediaUpdateManyWithoutProductNestedInput
+  medias?: Prisma.MediaUpdateManyWithoutProductNestedInput
   categories?: Prisma.CategoryUpdateManyWithoutProductsNestedInput
 }
 
@@ -1329,11 +1336,11 @@ export type ProductUncheckedUpdateWithoutSkusInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   variants?: Prisma.VariantUncheckedUpdateManyWithoutProductNestedInput
-  productMedias?: Prisma.ProductMediaUncheckedUpdateManyWithoutProductNestedInput
+  medias?: Prisma.MediaUncheckedUpdateManyWithoutProductNestedInput
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutProductsNestedInput
 }
 
-export type ProductCreateWithoutProductMediasInput = {
+export type ProductCreateWithoutMediasInput = {
   name: string
   description?: string
   basePrice: number
@@ -1350,7 +1357,7 @@ export type ProductCreateWithoutProductMediasInput = {
   categories?: Prisma.CategoryCreateNestedManyWithoutProductsInput
 }
 
-export type ProductUncheckedCreateWithoutProductMediasInput = {
+export type ProductUncheckedCreateWithoutMediasInput = {
   id?: number
   name: string
   description?: string
@@ -1368,23 +1375,23 @@ export type ProductUncheckedCreateWithoutProductMediasInput = {
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutProductsInput
 }
 
-export type ProductCreateOrConnectWithoutProductMediasInput = {
+export type ProductCreateOrConnectWithoutMediasInput = {
   where: Prisma.ProductWhereUniqueInput
-  create: Prisma.XOR<Prisma.ProductCreateWithoutProductMediasInput, Prisma.ProductUncheckedCreateWithoutProductMediasInput>
+  create: Prisma.XOR<Prisma.ProductCreateWithoutMediasInput, Prisma.ProductUncheckedCreateWithoutMediasInput>
 }
 
-export type ProductUpsertWithoutProductMediasInput = {
-  update: Prisma.XOR<Prisma.ProductUpdateWithoutProductMediasInput, Prisma.ProductUncheckedUpdateWithoutProductMediasInput>
-  create: Prisma.XOR<Prisma.ProductCreateWithoutProductMediasInput, Prisma.ProductUncheckedCreateWithoutProductMediasInput>
+export type ProductUpsertWithoutMediasInput = {
+  update: Prisma.XOR<Prisma.ProductUpdateWithoutMediasInput, Prisma.ProductUncheckedUpdateWithoutMediasInput>
+  create: Prisma.XOR<Prisma.ProductCreateWithoutMediasInput, Prisma.ProductUncheckedCreateWithoutMediasInput>
   where?: Prisma.ProductWhereInput
 }
 
-export type ProductUpdateToOneWithWhereWithoutProductMediasInput = {
+export type ProductUpdateToOneWithWhereWithoutMediasInput = {
   where?: Prisma.ProductWhereInput
-  data: Prisma.XOR<Prisma.ProductUpdateWithoutProductMediasInput, Prisma.ProductUncheckedUpdateWithoutProductMediasInput>
+  data: Prisma.XOR<Prisma.ProductUpdateWithoutMediasInput, Prisma.ProductUncheckedUpdateWithoutMediasInput>
 }
 
-export type ProductUpdateWithoutProductMediasInput = {
+export type ProductUpdateWithoutMediasInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   basePrice?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1401,7 +1408,7 @@ export type ProductUpdateWithoutProductMediasInput = {
   categories?: Prisma.CategoryUpdateManyWithoutProductsNestedInput
 }
 
-export type ProductUncheckedUpdateWithoutProductMediasInput = {
+export type ProductUncheckedUpdateWithoutMediasInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1460,7 +1467,7 @@ export type ProductUpdateWithoutCreatedByInput = {
   updatedBy?: Prisma.UserUpdateOneRequiredWithoutUpdatedProductsNestedInput
   variants?: Prisma.VariantUpdateManyWithoutProductNestedInput
   skus?: Prisma.SKUUpdateManyWithoutProductNestedInput
-  productMedias?: Prisma.ProductMediaUpdateManyWithoutProductNestedInput
+  medias?: Prisma.MediaUpdateManyWithoutProductNestedInput
   categories?: Prisma.CategoryUpdateManyWithoutProductsNestedInput
 }
 
@@ -1478,7 +1485,7 @@ export type ProductUncheckedUpdateWithoutCreatedByInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   variants?: Prisma.VariantUncheckedUpdateManyWithoutProductNestedInput
   skus?: Prisma.SKUUncheckedUpdateManyWithoutProductNestedInput
-  productMedias?: Prisma.ProductMediaUncheckedUpdateManyWithoutProductNestedInput
+  medias?: Prisma.MediaUncheckedUpdateManyWithoutProductNestedInput
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutProductsNestedInput
 }
 
@@ -1509,7 +1516,7 @@ export type ProductUpdateWithoutUpdatedByInput = {
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedProductsNestedInput
   variants?: Prisma.VariantUpdateManyWithoutProductNestedInput
   skus?: Prisma.SKUUpdateManyWithoutProductNestedInput
-  productMedias?: Prisma.ProductMediaUpdateManyWithoutProductNestedInput
+  medias?: Prisma.MediaUpdateManyWithoutProductNestedInput
   categories?: Prisma.CategoryUpdateManyWithoutProductsNestedInput
 }
 
@@ -1527,7 +1534,7 @@ export type ProductUncheckedUpdateWithoutUpdatedByInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   variants?: Prisma.VariantUncheckedUpdateManyWithoutProductNestedInput
   skus?: Prisma.SKUUncheckedUpdateManyWithoutProductNestedInput
-  productMedias?: Prisma.ProductMediaUncheckedUpdateManyWithoutProductNestedInput
+  medias?: Prisma.MediaUncheckedUpdateManyWithoutProductNestedInput
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutProductsNestedInput
 }
 
@@ -1572,7 +1579,7 @@ export type ProductUpdateWithoutShopInput = {
   updatedBy?: Prisma.UserUpdateOneRequiredWithoutUpdatedProductsNestedInput
   variants?: Prisma.VariantUpdateManyWithoutProductNestedInput
   skus?: Prisma.SKUUpdateManyWithoutProductNestedInput
-  productMedias?: Prisma.ProductMediaUpdateManyWithoutProductNestedInput
+  medias?: Prisma.MediaUpdateManyWithoutProductNestedInput
   categories?: Prisma.CategoryUpdateManyWithoutProductsNestedInput
 }
 
@@ -1590,7 +1597,7 @@ export type ProductUncheckedUpdateWithoutShopInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   variants?: Prisma.VariantUncheckedUpdateManyWithoutProductNestedInput
   skus?: Prisma.SKUUncheckedUpdateManyWithoutProductNestedInput
-  productMedias?: Prisma.ProductMediaUncheckedUpdateManyWithoutProductNestedInput
+  medias?: Prisma.MediaUncheckedUpdateManyWithoutProductNestedInput
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutProductsNestedInput
 }
 
@@ -1635,7 +1642,7 @@ export type ProductUpdateWithoutBrandInput = {
   updatedBy?: Prisma.UserUpdateOneRequiredWithoutUpdatedProductsNestedInput
   variants?: Prisma.VariantUpdateManyWithoutProductNestedInput
   skus?: Prisma.SKUUpdateManyWithoutProductNestedInput
-  productMedias?: Prisma.ProductMediaUpdateManyWithoutProductNestedInput
+  medias?: Prisma.MediaUpdateManyWithoutProductNestedInput
   categories?: Prisma.CategoryUpdateManyWithoutProductsNestedInput
 }
 
@@ -1653,7 +1660,7 @@ export type ProductUncheckedUpdateWithoutBrandInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   variants?: Prisma.VariantUncheckedUpdateManyWithoutProductNestedInput
   skus?: Prisma.SKUUncheckedUpdateManyWithoutProductNestedInput
-  productMedias?: Prisma.ProductMediaUncheckedUpdateManyWithoutProductNestedInput
+  medias?: Prisma.MediaUncheckedUpdateManyWithoutProductNestedInput
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutProductsNestedInput
 }
 
@@ -1685,7 +1692,7 @@ export type ProductUpdateWithoutCategoriesInput = {
   updatedBy?: Prisma.UserUpdateOneRequiredWithoutUpdatedProductsNestedInput
   variants?: Prisma.VariantUpdateManyWithoutProductNestedInput
   skus?: Prisma.SKUUpdateManyWithoutProductNestedInput
-  productMedias?: Prisma.ProductMediaUpdateManyWithoutProductNestedInput
+  medias?: Prisma.MediaUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateWithoutCategoriesInput = {
@@ -1703,7 +1710,7 @@ export type ProductUncheckedUpdateWithoutCategoriesInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   variants?: Prisma.VariantUncheckedUpdateManyWithoutProductNestedInput
   skus?: Prisma.SKUUncheckedUpdateManyWithoutProductNestedInput
-  productMedias?: Prisma.ProductMediaUncheckedUpdateManyWithoutProductNestedInput
+  medias?: Prisma.MediaUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateManyWithoutCategoriesInput = {
@@ -1729,14 +1736,14 @@ export type ProductUncheckedUpdateManyWithoutCategoriesInput = {
 export type ProductCountOutputType = {
   variants: number
   skus: number
-  productMedias: number
+  medias: number
   categories: number
 }
 
 export type ProductCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   variants?: boolean | ProductCountOutputTypeCountVariantsArgs
   skus?: boolean | ProductCountOutputTypeCountSkusArgs
-  productMedias?: boolean | ProductCountOutputTypeCountProductMediasArgs
+  medias?: boolean | ProductCountOutputTypeCountMediasArgs
   categories?: boolean | ProductCountOutputTypeCountCategoriesArgs
 }
 
@@ -1767,8 +1774,8 @@ export type ProductCountOutputTypeCountSkusArgs<ExtArgs extends runtime.Types.Ex
 /**
  * ProductCountOutputType without action
  */
-export type ProductCountOutputTypeCountProductMediasArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.ProductMediaWhereInput
+export type ProductCountOutputTypeCountMediasArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MediaWhereInput
 }
 
 /**
@@ -1798,7 +1805,7 @@ export type ProductSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   updatedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   variants?: boolean | Prisma.Product$variantsArgs<ExtArgs>
   skus?: boolean | Prisma.Product$skusArgs<ExtArgs>
-  productMedias?: boolean | Prisma.Product$productMediasArgs<ExtArgs>
+  medias?: boolean | Prisma.Product$mediasArgs<ExtArgs>
   categories?: boolean | Prisma.Product$categoriesArgs<ExtArgs>
   _count?: boolean | Prisma.ProductCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["product"]>
@@ -1864,7 +1871,7 @@ export type ProductInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   updatedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   variants?: boolean | Prisma.Product$variantsArgs<ExtArgs>
   skus?: boolean | Prisma.Product$skusArgs<ExtArgs>
-  productMedias?: boolean | Prisma.Product$productMediasArgs<ExtArgs>
+  medias?: boolean | Prisma.Product$mediasArgs<ExtArgs>
   categories?: boolean | Prisma.Product$categoriesArgs<ExtArgs>
   _count?: boolean | Prisma.ProductCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -1890,7 +1897,7 @@ export type $ProductPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     updatedBy: Prisma.$UserPayload<ExtArgs>
     variants: Prisma.$VariantPayload<ExtArgs>[]
     skus: Prisma.$SKUPayload<ExtArgs>[]
-    productMedias: Prisma.$ProductMediaPayload<ExtArgs>[]
+    medias: Prisma.$MediaPayload<ExtArgs>[]
     categories: Prisma.$CategoryPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -2306,7 +2313,7 @@ export interface Prisma__ProductClient<T, Null = never, ExtArgs extends runtime.
   updatedBy<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   variants<T extends Prisma.Product$variantsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$variantsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VariantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   skus<T extends Prisma.Product$skusArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$skusArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SKUPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  productMedias<T extends Prisma.Product$productMediasArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$productMediasArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductMediaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  medias<T extends Prisma.Product$mediasArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$mediasArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MediaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   categories<T extends Prisma.Product$categoriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$categoriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CategoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -2812,27 +2819,27 @@ export type Product$skusArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
 }
 
 /**
- * Product.productMedias
+ * Product.medias
  */
-export type Product$productMediasArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Product$mediasArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the ProductMedia
+   * Select specific fields to fetch from the Media
    */
-  select?: Prisma.ProductMediaSelect<ExtArgs> | null
+  select?: Prisma.MediaSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the ProductMedia
+   * Omit specific fields from the Media
    */
-  omit?: Prisma.ProductMediaOmit<ExtArgs> | null
+  omit?: Prisma.MediaOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.ProductMediaInclude<ExtArgs> | null
-  where?: Prisma.ProductMediaWhereInput
-  orderBy?: Prisma.ProductMediaOrderByWithRelationInput | Prisma.ProductMediaOrderByWithRelationInput[]
-  cursor?: Prisma.ProductMediaWhereUniqueInput
+  include?: Prisma.MediaInclude<ExtArgs> | null
+  where?: Prisma.MediaWhereInput
+  orderBy?: Prisma.MediaOrderByWithRelationInput | Prisma.MediaOrderByWithRelationInput[]
+  cursor?: Prisma.MediaWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.ProductMediaScalarFieldEnum | Prisma.ProductMediaScalarFieldEnum[]
+  distinct?: Prisma.MediaScalarFieldEnum | Prisma.MediaScalarFieldEnum[]
 }
 
 /**

@@ -75,10 +75,7 @@ export const ModelName = {
   Review: 'Review',
   Conversation: 'Conversation',
   Message: 'Message',
-  Media: 'Media',
-  ProductMedia: 'ProductMedia',
-  ReviewMedia: 'ReviewMedia',
-  MessageMedia: 'MessageMedia'
+  Media: 'Media'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -141,7 +138,7 @@ export const UserScalarFieldEnum = {
   name: 'name',
   password: 'password',
   phoneNumber: 'phoneNumber',
-  avatarId: 'avatarId',
+  avatar: 'avatar',
   roleId: 'roleId',
   totpSecret: 'totpSecret',
   status: 'status',
@@ -196,7 +193,7 @@ export const ShopScalarFieldEnum = {
   ownerId: 'ownerId',
   name: 'name',
   description: 'description',
-  logoId: 'logoId',
+  logo: 'logo',
   address: 'address',
   status: 'status',
   createdAt: 'createdAt',
@@ -257,6 +254,7 @@ export type BrandScalarFieldEnum = (typeof BrandScalarFieldEnum)[keyof typeof Br
 export const CategoryScalarFieldEnum = {
   id: 'id',
   name: 'name',
+  image: 'image',
   parentCategoryId: 'parentCategoryId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
@@ -317,7 +315,7 @@ export const SKUScalarFieldEnum = {
   value: 'value',
   price: 'price',
   stock: 'stock',
-  imageId: 'imageId',
+  image: 'image',
   productId: 'productId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
@@ -332,7 +330,7 @@ export const ProductSKUSnapshotScalarFieldEnum = {
   productName: 'productName',
   price: 'price',
   skuValue: 'skuValue',
-  imageId: 'imageId',
+  image: 'image',
   version: 'version',
   skuId: 'skuId',
   createdAt: 'createdAt'
@@ -422,40 +420,14 @@ export type MessageScalarFieldEnum = (typeof MessageScalarFieldEnum)[keyof typeo
 export const MediaScalarFieldEnum = {
   id: 'id',
   type: 'type',
-  url: 'url'
+  url: 'url',
+  order: 'order',
+  productId: 'productId',
+  reviewId: 'reviewId',
+  messageId: 'messageId'
 } as const
 
 export type MediaScalarFieldEnum = (typeof MediaScalarFieldEnum)[keyof typeof MediaScalarFieldEnum]
-
-
-export const ProductMediaScalarFieldEnum = {
-  id: 'id',
-  productId: 'productId',
-  mediaId: 'mediaId',
-  order: 'order'
-} as const
-
-export type ProductMediaScalarFieldEnum = (typeof ProductMediaScalarFieldEnum)[keyof typeof ProductMediaScalarFieldEnum]
-
-
-export const ReviewMediaScalarFieldEnum = {
-  id: 'id',
-  reviewId: 'reviewId',
-  mediaId: 'mediaId',
-  order: 'order'
-} as const
-
-export type ReviewMediaScalarFieldEnum = (typeof ReviewMediaScalarFieldEnum)[keyof typeof ReviewMediaScalarFieldEnum]
-
-
-export const MessageMediaScalarFieldEnum = {
-  id: 'id',
-  messageId: 'messageId',
-  mediaId: 'mediaId',
-  order: 'order'
-} as const
-
-export type MessageMediaScalarFieldEnum = (typeof MessageMediaScalarFieldEnum)[keyof typeof MessageMediaScalarFieldEnum]
 
 
 export const SortOrder = {

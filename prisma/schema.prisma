@@ -67,7 +67,7 @@ model User {
   name        String
   password    String
   phoneNumber String?
-  avatarId    Int?       @unique
+  avatar      String?
   roleId      Int
   totpSecret  String?
   status      UserStatus @default(ACTIVE)
@@ -92,7 +92,6 @@ model User {
   reviews               Review[]
   conversations         Conversation[]
   messages              Message[]
-  avatar                Media?          @relation(fields: [avatarId], references: [id])
 
   @@unique([email], where: { deletedAt: null })
 }
@@ -129,7 +128,7 @@ model Device {
 model Address {
   id            Int     @id @default(autoincrement())
   userId        Int
-  name          String
+  name          String  @unique
   receiverName  String
   receiverPhone String
   address       String
@@ -143,7 +142,7 @@ model Shop {
   ownerId     Int
   name        String
   description String     @default("")
-  logoId      Int?       @unique
+  logo        String?
   address     String
   status      ShopStatus @default(ACTIVE)
   createdAt   DateTime   @default(now())
@@ -153,7 +152,6 @@ model Shop {
   shopEmployees ShopEmployee[]
   products      Product[]
   conversations Conversation[]
-  logo          Media?         @relation(fields: [logoId], references: [id])
 }
 
 enum ShopStatus {
@@ -227,6 +225,7 @@ model Brand {
 model Category {
   id               Int       @id @default(autoincrement())
   name             String
+  image            String?
   parentCategoryId Int?
   createdAt        DateTime  @default(now())
   updatedAt        DateTime  @updatedAt
@@ -235,6 +234,8 @@ model Category {
   parentCategory   Category?  @relation("ParentCategory", fields: [parentCategoryId], references: [id])
   childrenCategory Category[] @relation("ParentCategory")
   products         Product[]
+
+  @@unique([name], where: { deletedAt: null })
 }
 
 model Product {
@@ -251,14 +252,14 @@ model Product {
   updatedAt    DateTime  @updatedAt
   deletedAt    DateTime?
 
-  brand         Brand?         @relation(fields: [brandId], references: [id])
-  shop          Shop           @relation(fields: [shopId], references: [id])
-  createdBy     User           @relation("User_Product_Create", fields: [createdById], references: [id])
-  updatedBy     User           @relation("User_Product_Update", fields: [updatedById], references: [id])
-  variants      Variant[]
-  skus          SKU[]
-  productMedias ProductMedia[]
-  categories    Category[]
+  brand      Brand?     @relation(fields: [brandId], references: [id])
+  shop       Shop       @relation(fields: [shopId], references: [id])
+  createdBy  User       @relation("User_Product_Create", fields: [createdById], references: [id])
+  updatedBy  User       @relation("User_Product_Update", fields: [updatedById], references: [id])
+  variants   Variant[]
+  skus       SKU[]
+  medias     Media[]
+  categories Category[]
 }
 
 model Variant {
@@ -298,7 +299,7 @@ model SKU {
   value     String
   price     Float
   stock     Int
-  imageId   Int       @unique
+  image     String
   productId Int
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
@@ -308,7 +309,6 @@ model SKU {
   productSKUSnapshots ProductSKUSnapshot[]
   cartItems           CartItem[]
   variantOptions      VariantOption[]
-  image               Media                @relation(fields: [imageId], references: [id])
 }
 
 model ProductSKUSnapshot {
@@ -316,14 +316,13 @@ model ProductSKUSnapshot {
   productName String
   price       Float
   skuValue    String
-  imageId     Int      @unique
+  image       String
   version     Int
   skuId       Int
   createdAt   DateTime @default(now())
 
   sku        SKU         @relation(fields: [skuId], references: [id])
   orderItems OrderItem[]
-  image      Media       @relation(fields: [imageId], references: [id])
 
   @@unique([skuId, version])
 }
@@ -399,9 +398,9 @@ model Review {
   updatedAt   DateTime  @updatedAt
   deletedAt   DateTime?
 
-  user         User          @relation(fields: [userId], references: [id])
-  OrderItem    OrderItem     @relation(fields: [orderItemId], references: [id])
-  reviewMedias ReviewMedia[]
+  user      User      @relation(fields: [userId], references: [id])
+  OrderItem OrderItem @relation(fields: [orderItemId], references: [id])
+  medias    Media[]
 }
 
 model Conversation {
@@ -427,56 +426,27 @@ model Message {
   createdAt      DateTime  @default(now())
   deletedAt      DateTime?
 
-  conversation            Conversation   @relation("Conversation_Message", fields: [conversationId], references: [id])
-  sender                  User           @relation(fields: [senderId], references: [id])
-  lastMessageConversation Conversation?  @relation("LastMessage")
-  messageMedias           MessageMedia[]
+  conversation            Conversation  @relation("Conversation_Message", fields: [conversationId], references: [id])
+  sender                  User          @relation(fields: [senderId], references: [id])
+  lastMessageConversation Conversation? @relation("LastMessage")
+  medias                  Media[]
 }
 
 model Media {
-  id                 Int                 @id @default(autoincrement())
-  type               MediaType
-  url                String
-  productMedia       ProductMedia?
-  reviewMedia        ReviewMedia?
-  messageMedia       MessageMedia?
-  user               User?
-  shop               Shop?
-  sku                SKU?
-  productSKUSnapShot ProductSKUSnapshot?
+  id        Int       @id @default(autoincrement())
+  type      MediaType
+  url       String
+  order     Int
+  productId Int?
+  reviewId  Int?
+  messageId Int?
+
+  product Product? @relation(fields: [productId], references: [id])
+  review  Review?  @relation(fields: [reviewId], references: [id])
+  message Message? @relation(fields: [messageId], references: [id])
 }
 
 enum MediaType {
   IMAGE
   VIDEO
-}
-
-model ProductMedia {
-  id        Int @id @default(autoincrement())
-  productId Int
-  mediaId   Int @unique
-  order     Int
-
-  product Product @relation(fields: [productId], references: [id])
-  media   Media   @relation(fields: [mediaId], references: [id])
-}
-
-model ReviewMedia {
-  id       Int @id @default(autoincrement())
-  reviewId Int
-  mediaId  Int @unique
-  order    Int
-
-  review Review @relation(fields: [reviewId], references: [id])
-  media  Media  @relation(fields: [mediaId], references: [id])
-}
-
-model MessageMedia {
-  id        Int @id @default(autoincrement())
-  messageId Int
-  mediaId   Int @unique
-  order     Int
-
-  message Message @relation(fields: [messageId], references: [id])
-  media   Media   @relation(fields: [mediaId], references: [id])
 }

@@ -252,17 +252,17 @@ export type AddressOrderByWithRelationInput = {
 
 export type AddressWhereUniqueInput = Prisma.AtLeast<{
   id?: number
+  name?: string
   AND?: Prisma.AddressWhereInput | Prisma.AddressWhereInput[]
   OR?: Prisma.AddressWhereInput[]
   NOT?: Prisma.AddressWhereInput | Prisma.AddressWhereInput[]
   userId?: Prisma.IntFilter<"Address"> | number
-  name?: Prisma.StringFilter<"Address"> | string
   receiverName?: Prisma.StringFilter<"Address"> | string
   receiverPhone?: Prisma.StringFilter<"Address"> | string
   address?: Prisma.StringFilter<"Address"> | string
   isDefault?: Prisma.BoolFilter<"Address"> | boolean
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-}, "id">
+}, "id" | "name">
 
 export type AddressOrderByWithAggregationInput = {
   id?: Prisma.SortOrder

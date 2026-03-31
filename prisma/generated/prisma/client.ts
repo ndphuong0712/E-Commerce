@@ -164,18 +164,3 @@ export type Message = Prisma.MessageModel
  * 
  */
 export type Media = Prisma.MediaModel
-/**
- * Model ProductMedia
- * 
- */
-export type ProductMedia = Prisma.ProductMediaModel
-/**
- * Model ReviewMedia
- * 
- */
-export type ReviewMedia = Prisma.ReviewMediaModel
-/**
- * Model MessageMedia
- * 
- */
-export type MessageMedia = Prisma.MessageMediaModel

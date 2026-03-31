@@ -408,10 +408,7 @@ export const ModelName = {
   Review: 'Review',
   Conversation: 'Conversation',
   Message: 'Message',
-  Media: 'Media',
-  ProductMedia: 'ProductMedia',
-  ReviewMedia: 'ReviewMedia',
-  MessageMedia: 'MessageMedia'
+  Media: 'Media'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -427,7 +424,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "verificationCode" | "role" | "permission" | "user" | "refreshToken" | "device" | "address" | "shop" | "shopPermission" | "shopRole" | "shopEmployee" | "brand" | "category" | "product" | "variant" | "variantOption" | "sKU" | "productSKUSnapshot" | "order" | "orderItem" | "cartItem" | "review" | "conversation" | "message" | "media" | "productMedia" | "reviewMedia" | "messageMedia"
+    modelProps: "verificationCode" | "role" | "permission" | "user" | "refreshToken" | "device" | "address" | "shop" | "shopPermission" | "shopRole" | "shopEmployee" | "brand" | "category" | "product" | "variant" | "variantOption" | "sKU" | "productSKUSnapshot" | "order" | "orderItem" | "cartItem" | "review" | "conversation" | "message" | "media"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2281,228 +2278,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    ProductMedia: {
-      payload: Prisma.$ProductMediaPayload<ExtArgs>
-      fields: Prisma.ProductMediaFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.ProductMediaFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductMediaPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.ProductMediaFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductMediaPayload>
-        }
-        findFirst: {
-          args: Prisma.ProductMediaFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductMediaPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.ProductMediaFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductMediaPayload>
-        }
-        findMany: {
-          args: Prisma.ProductMediaFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductMediaPayload>[]
-        }
-        create: {
-          args: Prisma.ProductMediaCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductMediaPayload>
-        }
-        createMany: {
-          args: Prisma.ProductMediaCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.ProductMediaCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductMediaPayload>[]
-        }
-        delete: {
-          args: Prisma.ProductMediaDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductMediaPayload>
-        }
-        update: {
-          args: Prisma.ProductMediaUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductMediaPayload>
-        }
-        deleteMany: {
-          args: Prisma.ProductMediaDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.ProductMediaUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.ProductMediaUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductMediaPayload>[]
-        }
-        upsert: {
-          args: Prisma.ProductMediaUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductMediaPayload>
-        }
-        aggregate: {
-          args: Prisma.ProductMediaAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateProductMedia>
-        }
-        groupBy: {
-          args: Prisma.ProductMediaGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.ProductMediaGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.ProductMediaCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.ProductMediaCountAggregateOutputType> | number
-        }
-      }
-    }
-    ReviewMedia: {
-      payload: Prisma.$ReviewMediaPayload<ExtArgs>
-      fields: Prisma.ReviewMediaFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.ReviewMediaFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReviewMediaPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.ReviewMediaFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReviewMediaPayload>
-        }
-        findFirst: {
-          args: Prisma.ReviewMediaFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReviewMediaPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.ReviewMediaFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReviewMediaPayload>
-        }
-        findMany: {
-          args: Prisma.ReviewMediaFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReviewMediaPayload>[]
-        }
-        create: {
-          args: Prisma.ReviewMediaCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReviewMediaPayload>
-        }
-        createMany: {
-          args: Prisma.ReviewMediaCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.ReviewMediaCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReviewMediaPayload>[]
-        }
-        delete: {
-          args: Prisma.ReviewMediaDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReviewMediaPayload>
-        }
-        update: {
-          args: Prisma.ReviewMediaUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReviewMediaPayload>
-        }
-        deleteMany: {
-          args: Prisma.ReviewMediaDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.ReviewMediaUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.ReviewMediaUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReviewMediaPayload>[]
-        }
-        upsert: {
-          args: Prisma.ReviewMediaUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReviewMediaPayload>
-        }
-        aggregate: {
-          args: Prisma.ReviewMediaAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateReviewMedia>
-        }
-        groupBy: {
-          args: Prisma.ReviewMediaGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.ReviewMediaGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.ReviewMediaCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.ReviewMediaCountAggregateOutputType> | number
-        }
-      }
-    }
-    MessageMedia: {
-      payload: Prisma.$MessageMediaPayload<ExtArgs>
-      fields: Prisma.MessageMediaFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.MessageMediaFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MessageMediaPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.MessageMediaFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MessageMediaPayload>
-        }
-        findFirst: {
-          args: Prisma.MessageMediaFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MessageMediaPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.MessageMediaFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MessageMediaPayload>
-        }
-        findMany: {
-          args: Prisma.MessageMediaFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MessageMediaPayload>[]
-        }
-        create: {
-          args: Prisma.MessageMediaCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MessageMediaPayload>
-        }
-        createMany: {
-          args: Prisma.MessageMediaCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.MessageMediaCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MessageMediaPayload>[]
-        }
-        delete: {
-          args: Prisma.MessageMediaDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MessageMediaPayload>
-        }
-        update: {
-          args: Prisma.MessageMediaUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MessageMediaPayload>
-        }
-        deleteMany: {
-          args: Prisma.MessageMediaDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.MessageMediaUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.MessageMediaUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MessageMediaPayload>[]
-        }
-        upsert: {
-          args: Prisma.MessageMediaUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MessageMediaPayload>
-        }
-        aggregate: {
-          args: Prisma.MessageMediaAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateMessageMedia>
-        }
-        groupBy: {
-          args: Prisma.MessageMediaGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.MessageMediaGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.MessageMediaCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.MessageMediaCountAggregateOutputType> | number
-        }
-      }
-    }
   }
 } & {
   other: {
@@ -2586,7 +2361,7 @@ export const UserScalarFieldEnum = {
   name: 'name',
   password: 'password',
   phoneNumber: 'phoneNumber',
-  avatarId: 'avatarId',
+  avatar: 'avatar',
   roleId: 'roleId',
   totpSecret: 'totpSecret',
   status: 'status',
@@ -2641,7 +2416,7 @@ export const ShopScalarFieldEnum = {
   ownerId: 'ownerId',
   name: 'name',
   description: 'description',
-  logoId: 'logoId',
+  logo: 'logo',
   address: 'address',
   status: 'status',
   createdAt: 'createdAt',
@@ -2702,6 +2477,7 @@ export type BrandScalarFieldEnum = (typeof BrandScalarFieldEnum)[keyof typeof Br
 export const CategoryScalarFieldEnum = {
   id: 'id',
   name: 'name',
+  image: 'image',
   parentCategoryId: 'parentCategoryId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
@@ -2762,7 +2538,7 @@ export const SKUScalarFieldEnum = {
   value: 'value',
   price: 'price',
   stock: 'stock',
-  imageId: 'imageId',
+  image: 'image',
   productId: 'productId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
@@ -2777,7 +2553,7 @@ export const ProductSKUSnapshotScalarFieldEnum = {
   productName: 'productName',
   price: 'price',
   skuValue: 'skuValue',
-  imageId: 'imageId',
+  image: 'image',
   version: 'version',
   skuId: 'skuId',
   createdAt: 'createdAt'
@@ -2867,40 +2643,14 @@ export type MessageScalarFieldEnum = (typeof MessageScalarFieldEnum)[keyof typeo
 export const MediaScalarFieldEnum = {
   id: 'id',
   type: 'type',
-  url: 'url'
+  url: 'url',
+  order: 'order',
+  productId: 'productId',
+  reviewId: 'reviewId',
+  messageId: 'messageId'
 } as const
 
 export type MediaScalarFieldEnum = (typeof MediaScalarFieldEnum)[keyof typeof MediaScalarFieldEnum]
-
-
-export const ProductMediaScalarFieldEnum = {
-  id: 'id',
-  productId: 'productId',
-  mediaId: 'mediaId',
-  order: 'order'
-} as const
-
-export type ProductMediaScalarFieldEnum = (typeof ProductMediaScalarFieldEnum)[keyof typeof ProductMediaScalarFieldEnum]
-
-
-export const ReviewMediaScalarFieldEnum = {
-  id: 'id',
-  reviewId: 'reviewId',
-  mediaId: 'mediaId',
-  order: 'order'
-} as const
-
-export type ReviewMediaScalarFieldEnum = (typeof ReviewMediaScalarFieldEnum)[keyof typeof ReviewMediaScalarFieldEnum]
-
-
-export const MessageMediaScalarFieldEnum = {
-  id: 'id',
-  messageId: 'messageId',
-  mediaId: 'mediaId',
-  order: 'order'
-} as const
-
-export type MessageMediaScalarFieldEnum = (typeof MessageMediaScalarFieldEnum)[keyof typeof MessageMediaScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -3213,9 +2963,6 @@ export type GlobalOmitConfig = {
   conversation?: Prisma.ConversationOmit
   message?: Prisma.MessageOmit
   media?: Prisma.MediaOmit
-  productMedia?: Prisma.ProductMediaOmit
-  reviewMedia?: Prisma.ReviewMediaOmit
-  messageMedia?: Prisma.MessageMediaOmit
 }
 
 /* Types for Logging */

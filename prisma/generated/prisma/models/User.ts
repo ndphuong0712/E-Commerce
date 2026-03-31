@@ -28,13 +28,11 @@ export type AggregateUser = {
 
 export type UserAvgAggregateOutputType = {
   id: number | null
-  avatarId: number | null
   roleId: number | null
 }
 
 export type UserSumAggregateOutputType = {
   id: number | null
-  avatarId: number | null
   roleId: number | null
 }
 
@@ -44,7 +42,7 @@ export type UserMinAggregateOutputType = {
   name: string | null
   password: string | null
   phoneNumber: string | null
-  avatarId: number | null
+  avatar: string | null
   roleId: number | null
   totpSecret: string | null
   status: $Enums.UserStatus | null
@@ -59,7 +57,7 @@ export type UserMaxAggregateOutputType = {
   name: string | null
   password: string | null
   phoneNumber: string | null
-  avatarId: number | null
+  avatar: string | null
   roleId: number | null
   totpSecret: string | null
   status: $Enums.UserStatus | null
@@ -74,7 +72,7 @@ export type UserCountAggregateOutputType = {
   name: number
   password: number
   phoneNumber: number
-  avatarId: number
+  avatar: number
   roleId: number
   totpSecret: number
   status: number
@@ -87,13 +85,11 @@ export type UserCountAggregateOutputType = {
 
 export type UserAvgAggregateInputType = {
   id?: true
-  avatarId?: true
   roleId?: true
 }
 
 export type UserSumAggregateInputType = {
   id?: true
-  avatarId?: true
   roleId?: true
 }
 
@@ -103,7 +99,7 @@ export type UserMinAggregateInputType = {
   name?: true
   password?: true
   phoneNumber?: true
-  avatarId?: true
+  avatar?: true
   roleId?: true
   totpSecret?: true
   status?: true
@@ -118,7 +114,7 @@ export type UserMaxAggregateInputType = {
   name?: true
   password?: true
   phoneNumber?: true
-  avatarId?: true
+  avatar?: true
   roleId?: true
   totpSecret?: true
   status?: true
@@ -133,7 +129,7 @@ export type UserCountAggregateInputType = {
   name?: true
   password?: true
   phoneNumber?: true
-  avatarId?: true
+  avatar?: true
   roleId?: true
   totpSecret?: true
   status?: true
@@ -235,7 +231,7 @@ export type UserGroupByOutputType = {
   name: string
   password: string
   phoneNumber: string | null
-  avatarId: number | null
+  avatar: string | null
   roleId: number
   totpSecret: string | null
   status: $Enums.UserStatus
@@ -273,7 +269,7 @@ export type UserWhereInput = {
   name?: Prisma.StringFilter<"User"> | string
   password?: Prisma.StringFilter<"User"> | string
   phoneNumber?: Prisma.StringNullableFilter<"User"> | string | null
-  avatarId?: Prisma.IntNullableFilter<"User"> | number | null
+  avatar?: Prisma.StringNullableFilter<"User"> | string | null
   roleId?: Prisma.IntFilter<"User"> | number
   totpSecret?: Prisma.StringNullableFilter<"User"> | string | null
   status?: Prisma.EnumUserStatusFilter<"User"> | $Enums.UserStatus
@@ -297,7 +293,6 @@ export type UserWhereInput = {
   reviews?: Prisma.ReviewListRelationFilter
   conversations?: Prisma.ConversationListRelationFilter
   messages?: Prisma.MessageListRelationFilter
-  avatar?: Prisma.XOR<Prisma.MediaNullableScalarRelationFilter, Prisma.MediaWhereInput> | null
 }
 
 export type UserOrderByWithRelationInput = {
@@ -306,7 +301,7 @@ export type UserOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   password?: Prisma.SortOrder
   phoneNumber?: Prisma.SortOrderInput | Prisma.SortOrder
-  avatarId?: Prisma.SortOrderInput | Prisma.SortOrder
+  avatar?: Prisma.SortOrderInput | Prisma.SortOrder
   roleId?: Prisma.SortOrder
   totpSecret?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -330,19 +325,18 @@ export type UserOrderByWithRelationInput = {
   reviews?: Prisma.ReviewOrderByRelationAggregateInput
   conversations?: Prisma.ConversationOrderByRelationAggregateInput
   messages?: Prisma.MessageOrderByRelationAggregateInput
-  avatar?: Prisma.MediaOrderByWithRelationInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
   id?: number
   email?: string
-  avatarId?: number
   AND?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   OR?: Prisma.UserWhereInput[]
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   name?: Prisma.StringFilter<"User"> | string
   password?: Prisma.StringFilter<"User"> | string
   phoneNumber?: Prisma.StringNullableFilter<"User"> | string | null
+  avatar?: Prisma.StringNullableFilter<"User"> | string | null
   roleId?: Prisma.IntFilter<"User"> | number
   totpSecret?: Prisma.StringNullableFilter<"User"> | string | null
   status?: Prisma.EnumUserStatusFilter<"User"> | $Enums.UserStatus
@@ -366,8 +360,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   reviews?: Prisma.ReviewListRelationFilter
   conversations?: Prisma.ConversationListRelationFilter
   messages?: Prisma.MessageListRelationFilter
-  avatar?: Prisma.XOR<Prisma.MediaNullableScalarRelationFilter, Prisma.MediaWhereInput> | null
-}, "id" | "avatarId" | "email">
+}, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -375,7 +368,7 @@ export type UserOrderByWithAggregationInput = {
   name?: Prisma.SortOrder
   password?: Prisma.SortOrder
   phoneNumber?: Prisma.SortOrderInput | Prisma.SortOrder
-  avatarId?: Prisma.SortOrderInput | Prisma.SortOrder
+  avatar?: Prisma.SortOrderInput | Prisma.SortOrder
   roleId?: Prisma.SortOrder
   totpSecret?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -398,7 +391,7 @@ export type UserScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"User"> | string
   password?: Prisma.StringWithAggregatesFilter<"User"> | string
   phoneNumber?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
-  avatarId?: Prisma.IntNullableWithAggregatesFilter<"User"> | number | null
+  avatar?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   roleId?: Prisma.IntWithAggregatesFilter<"User"> | number
   totpSecret?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   status?: Prisma.EnumUserStatusWithAggregatesFilter<"User"> | $Enums.UserStatus
@@ -412,6 +405,7 @@ export type UserCreateInput = {
   name: string
   password: string
   phoneNumber?: string | null
+  avatar?: string | null
   totpSecret?: string | null
   status?: $Enums.UserStatus
   createdAt?: Date | string
@@ -434,7 +428,6 @@ export type UserCreateInput = {
   reviews?: Prisma.ReviewCreateNestedManyWithoutUserInput
   conversations?: Prisma.ConversationCreateNestedManyWithoutBuyerInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
-  avatar?: Prisma.MediaCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -443,7 +436,7 @@ export type UserUncheckedCreateInput = {
   name: string
   password: string
   phoneNumber?: string | null
-  avatarId?: number | null
+  avatar?: string | null
   roleId: number
   totpSecret?: string | null
   status?: $Enums.UserStatus
@@ -473,6 +466,7 @@ export type UserUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -495,7 +489,6 @@ export type UserUpdateInput = {
   reviews?: Prisma.ReviewUpdateManyWithoutUserNestedInput
   conversations?: Prisma.ConversationUpdateManyWithoutBuyerNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
-  avatar?: Prisma.MediaUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -504,7 +497,7 @@ export type UserUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  avatarId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   roleId?: Prisma.IntFieldUpdateOperationsInput | number
   totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
@@ -535,7 +528,7 @@ export type UserCreateManyInput = {
   name: string
   password: string
   phoneNumber?: string | null
-  avatarId?: number | null
+  avatar?: string | null
   roleId: number
   totpSecret?: string | null
   status?: $Enums.UserStatus
@@ -549,6 +542,7 @@ export type UserUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -562,7 +556,7 @@ export type UserUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  avatarId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   roleId?: Prisma.IntFieldUpdateOperationsInput | number
   totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
@@ -587,7 +581,7 @@ export type UserCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   password?: Prisma.SortOrder
   phoneNumber?: Prisma.SortOrder
-  avatarId?: Prisma.SortOrder
+  avatar?: Prisma.SortOrder
   roleId?: Prisma.SortOrder
   totpSecret?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -598,7 +592,6 @@ export type UserCountOrderByAggregateInput = {
 
 export type UserAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  avatarId?: Prisma.SortOrder
   roleId?: Prisma.SortOrder
 }
 
@@ -608,7 +601,7 @@ export type UserMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   password?: Prisma.SortOrder
   phoneNumber?: Prisma.SortOrder
-  avatarId?: Prisma.SortOrder
+  avatar?: Prisma.SortOrder
   roleId?: Prisma.SortOrder
   totpSecret?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -623,7 +616,7 @@ export type UserMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   password?: Prisma.SortOrder
   phoneNumber?: Prisma.SortOrder
-  avatarId?: Prisma.SortOrder
+  avatar?: Prisma.SortOrder
   roleId?: Prisma.SortOrder
   totpSecret?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -634,18 +627,12 @@ export type UserMinOrderByAggregateInput = {
 
 export type UserSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  avatarId?: Prisma.SortOrder
   roleId?: Prisma.SortOrder
 }
 
 export type UserScalarRelationFilter = {
   is?: Prisma.UserWhereInput
   isNot?: Prisma.UserWhereInput
-}
-
-export type UserNullableScalarRelationFilter = {
-  is?: Prisma.UserWhereInput | null
-  isNot?: Prisma.UserWhereInput | null
 }
 
 export type UserCreateNestedManyWithoutRoleInput = {
@@ -696,14 +683,6 @@ export type NullableStringFieldUpdateOperationsInput = {
 
 export type EnumUserStatusFieldUpdateOperationsInput = {
   set?: $Enums.UserStatus
-}
-
-export type NullableIntFieldUpdateOperationsInput = {
-  set?: number | null
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
 }
 
 export type UserCreateNestedOneWithoutDevicesInput = {
@@ -930,43 +909,12 @@ export type UserUpdateOneRequiredWithoutMessagesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutMessagesInput, Prisma.UserUpdateWithoutMessagesInput>, Prisma.UserUncheckedUpdateWithoutMessagesInput>
 }
 
-export type UserCreateNestedOneWithoutAvatarInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutAvatarInput, Prisma.UserUncheckedCreateWithoutAvatarInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAvatarInput
-  connect?: Prisma.UserWhereUniqueInput
-}
-
-export type UserUncheckedCreateNestedOneWithoutAvatarInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutAvatarInput, Prisma.UserUncheckedCreateWithoutAvatarInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAvatarInput
-  connect?: Prisma.UserWhereUniqueInput
-}
-
-export type UserUpdateOneWithoutAvatarNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutAvatarInput, Prisma.UserUncheckedCreateWithoutAvatarInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAvatarInput
-  upsert?: Prisma.UserUpsertWithoutAvatarInput
-  disconnect?: Prisma.UserWhereInput | boolean
-  delete?: Prisma.UserWhereInput | boolean
-  connect?: Prisma.UserWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAvatarInput, Prisma.UserUpdateWithoutAvatarInput>, Prisma.UserUncheckedUpdateWithoutAvatarInput>
-}
-
-export type UserUncheckedUpdateOneWithoutAvatarNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutAvatarInput, Prisma.UserUncheckedCreateWithoutAvatarInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAvatarInput
-  upsert?: Prisma.UserUpsertWithoutAvatarInput
-  disconnect?: Prisma.UserWhereInput | boolean
-  delete?: Prisma.UserWhereInput | boolean
-  connect?: Prisma.UserWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAvatarInput, Prisma.UserUpdateWithoutAvatarInput>, Prisma.UserUncheckedUpdateWithoutAvatarInput>
-}
-
 export type UserCreateWithoutRoleInput = {
   email: string
   name: string
   password: string
   phoneNumber?: string | null
+  avatar?: string | null
   totpSecret?: string | null
   status?: $Enums.UserStatus
   createdAt?: Date | string
@@ -988,7 +936,6 @@ export type UserCreateWithoutRoleInput = {
   reviews?: Prisma.ReviewCreateNestedManyWithoutUserInput
   conversations?: Prisma.ConversationCreateNestedManyWithoutBuyerInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
-  avatar?: Prisma.MediaCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutRoleInput = {
@@ -997,7 +944,7 @@ export type UserUncheckedCreateWithoutRoleInput = {
   name: string
   password: string
   phoneNumber?: string | null
-  avatarId?: number | null
+  avatar?: string | null
   totpSecret?: string | null
   status?: $Enums.UserStatus
   createdAt?: Date | string
@@ -1056,7 +1003,7 @@ export type UserScalarWhereInput = {
   name?: Prisma.StringFilter<"User"> | string
   password?: Prisma.StringFilter<"User"> | string
   phoneNumber?: Prisma.StringNullableFilter<"User"> | string | null
-  avatarId?: Prisma.IntNullableFilter<"User"> | number | null
+  avatar?: Prisma.StringNullableFilter<"User"> | string | null
   roleId?: Prisma.IntFilter<"User"> | number
   totpSecret?: Prisma.StringNullableFilter<"User"> | string | null
   status?: Prisma.EnumUserStatusFilter<"User"> | $Enums.UserStatus
@@ -1070,6 +1017,7 @@ export type UserCreateWithoutDevicesInput = {
   name: string
   password: string
   phoneNumber?: string | null
+  avatar?: string | null
   totpSecret?: string | null
   status?: $Enums.UserStatus
   createdAt?: Date | string
@@ -1091,7 +1039,6 @@ export type UserCreateWithoutDevicesInput = {
   reviews?: Prisma.ReviewCreateNestedManyWithoutUserInput
   conversations?: Prisma.ConversationCreateNestedManyWithoutBuyerInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
-  avatar?: Prisma.MediaCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutDevicesInput = {
@@ -1100,7 +1047,7 @@ export type UserUncheckedCreateWithoutDevicesInput = {
   name: string
   password: string
   phoneNumber?: string | null
-  avatarId?: number | null
+  avatar?: string | null
   roleId: number
   totpSecret?: string | null
   status?: $Enums.UserStatus
@@ -1145,6 +1092,7 @@ export type UserUpdateWithoutDevicesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1166,7 +1114,6 @@ export type UserUpdateWithoutDevicesInput = {
   reviews?: Prisma.ReviewUpdateManyWithoutUserNestedInput
   conversations?: Prisma.ConversationUpdateManyWithoutBuyerNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
-  avatar?: Prisma.MediaUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDevicesInput = {
@@ -1175,7 +1122,7 @@ export type UserUncheckedUpdateWithoutDevicesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  avatarId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   roleId?: Prisma.IntFieldUpdateOperationsInput | number
   totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
@@ -1204,6 +1151,7 @@ export type UserCreateWithoutAddressesInput = {
   name: string
   password: string
   phoneNumber?: string | null
+  avatar?: string | null
   totpSecret?: string | null
   status?: $Enums.UserStatus
   createdAt?: Date | string
@@ -1225,7 +1173,6 @@ export type UserCreateWithoutAddressesInput = {
   reviews?: Prisma.ReviewCreateNestedManyWithoutUserInput
   conversations?: Prisma.ConversationCreateNestedManyWithoutBuyerInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
-  avatar?: Prisma.MediaCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAddressesInput = {
@@ -1234,7 +1181,7 @@ export type UserUncheckedCreateWithoutAddressesInput = {
   name: string
   password: string
   phoneNumber?: string | null
-  avatarId?: number | null
+  avatar?: string | null
   roleId: number
   totpSecret?: string | null
   status?: $Enums.UserStatus
@@ -1279,6 +1226,7 @@ export type UserUpdateWithoutAddressesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1300,7 +1248,6 @@ export type UserUpdateWithoutAddressesInput = {
   reviews?: Prisma.ReviewUpdateManyWithoutUserNestedInput
   conversations?: Prisma.ConversationUpdateManyWithoutBuyerNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
-  avatar?: Prisma.MediaUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAddressesInput = {
@@ -1309,7 +1256,7 @@ export type UserUncheckedUpdateWithoutAddressesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  avatarId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   roleId?: Prisma.IntFieldUpdateOperationsInput | number
   totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
@@ -1338,6 +1285,7 @@ export type UserCreateWithoutShopsInput = {
   name: string
   password: string
   phoneNumber?: string | null
+  avatar?: string | null
   totpSecret?: string | null
   status?: $Enums.UserStatus
   createdAt?: Date | string
@@ -1359,7 +1307,6 @@ export type UserCreateWithoutShopsInput = {
   reviews?: Prisma.ReviewCreateNestedManyWithoutUserInput
   conversations?: Prisma.ConversationCreateNestedManyWithoutBuyerInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
-  avatar?: Prisma.MediaCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutShopsInput = {
@@ -1368,7 +1315,7 @@ export type UserUncheckedCreateWithoutShopsInput = {
   name: string
   password: string
   phoneNumber?: string | null
-  avatarId?: number | null
+  avatar?: string | null
   roleId: number
   totpSecret?: string | null
   status?: $Enums.UserStatus
@@ -1413,6 +1360,7 @@ export type UserUpdateWithoutShopsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1434,7 +1382,6 @@ export type UserUpdateWithoutShopsInput = {
   reviews?: Prisma.ReviewUpdateManyWithoutUserNestedInput
   conversations?: Prisma.ConversationUpdateManyWithoutBuyerNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
-  avatar?: Prisma.MediaUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutShopsInput = {
@@ -1443,7 +1390,7 @@ export type UserUncheckedUpdateWithoutShopsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  avatarId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   roleId?: Prisma.IntFieldUpdateOperationsInput | number
   totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
@@ -1472,6 +1419,7 @@ export type UserCreateWithoutShopEmployeesInput = {
   name: string
   password: string
   phoneNumber?: string | null
+  avatar?: string | null
   totpSecret?: string | null
   status?: $Enums.UserStatus
   createdAt?: Date | string
@@ -1493,7 +1441,6 @@ export type UserCreateWithoutShopEmployeesInput = {
   reviews?: Prisma.ReviewCreateNestedManyWithoutUserInput
   conversations?: Prisma.ConversationCreateNestedManyWithoutBuyerInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
-  avatar?: Prisma.MediaCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutShopEmployeesInput = {
@@ -1502,7 +1449,7 @@ export type UserUncheckedCreateWithoutShopEmployeesInput = {
   name: string
   password: string
   phoneNumber?: string | null
-  avatarId?: number | null
+  avatar?: string | null
   roleId: number
   totpSecret?: string | null
   status?: $Enums.UserStatus
@@ -1547,6 +1494,7 @@ export type UserUpdateWithoutShopEmployeesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1568,7 +1516,6 @@ export type UserUpdateWithoutShopEmployeesInput = {
   reviews?: Prisma.ReviewUpdateManyWithoutUserNestedInput
   conversations?: Prisma.ConversationUpdateManyWithoutBuyerNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
-  avatar?: Prisma.MediaUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutShopEmployeesInput = {
@@ -1577,7 +1524,7 @@ export type UserUncheckedUpdateWithoutShopEmployeesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  avatarId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   roleId?: Prisma.IntFieldUpdateOperationsInput | number
   totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
@@ -1606,6 +1553,7 @@ export type UserCreateWithoutCreatedProductsInput = {
   name: string
   password: string
   phoneNumber?: string | null
+  avatar?: string | null
   totpSecret?: string | null
   status?: $Enums.UserStatus
   createdAt?: Date | string
@@ -1627,7 +1575,6 @@ export type UserCreateWithoutCreatedProductsInput = {
   reviews?: Prisma.ReviewCreateNestedManyWithoutUserInput
   conversations?: Prisma.ConversationCreateNestedManyWithoutBuyerInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
-  avatar?: Prisma.MediaCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedProductsInput = {
@@ -1636,7 +1583,7 @@ export type UserUncheckedCreateWithoutCreatedProductsInput = {
   name: string
   password: string
   phoneNumber?: string | null
-  avatarId?: number | null
+  avatar?: string | null
   roleId: number
   totpSecret?: string | null
   status?: $Enums.UserStatus
@@ -1670,6 +1617,7 @@ export type UserCreateWithoutUpdatedProductsInput = {
   name: string
   password: string
   phoneNumber?: string | null
+  avatar?: string | null
   totpSecret?: string | null
   status?: $Enums.UserStatus
   createdAt?: Date | string
@@ -1691,7 +1639,6 @@ export type UserCreateWithoutUpdatedProductsInput = {
   reviews?: Prisma.ReviewCreateNestedManyWithoutUserInput
   conversations?: Prisma.ConversationCreateNestedManyWithoutBuyerInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
-  avatar?: Prisma.MediaCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutUpdatedProductsInput = {
@@ -1700,7 +1647,7 @@ export type UserUncheckedCreateWithoutUpdatedProductsInput = {
   name: string
   password: string
   phoneNumber?: string | null
-  avatarId?: number | null
+  avatar?: string | null
   roleId: number
   totpSecret?: string | null
   status?: $Enums.UserStatus
@@ -1745,6 +1692,7 @@ export type UserUpdateWithoutCreatedProductsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1766,7 +1714,6 @@ export type UserUpdateWithoutCreatedProductsInput = {
   reviews?: Prisma.ReviewUpdateManyWithoutUserNestedInput
   conversations?: Prisma.ConversationUpdateManyWithoutBuyerNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
-  avatar?: Prisma.MediaUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedProductsInput = {
@@ -1775,7 +1722,7 @@ export type UserUncheckedUpdateWithoutCreatedProductsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  avatarId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   roleId?: Prisma.IntFieldUpdateOperationsInput | number
   totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
@@ -1815,6 +1762,7 @@ export type UserUpdateWithoutUpdatedProductsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1836,7 +1784,6 @@ export type UserUpdateWithoutUpdatedProductsInput = {
   reviews?: Prisma.ReviewUpdateManyWithoutUserNestedInput
   conversations?: Prisma.ConversationUpdateManyWithoutBuyerNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
-  avatar?: Prisma.MediaUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUpdatedProductsInput = {
@@ -1845,7 +1792,7 @@ export type UserUncheckedUpdateWithoutUpdatedProductsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  avatarId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   roleId?: Prisma.IntFieldUpdateOperationsInput | number
   totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
@@ -1874,6 +1821,7 @@ export type UserCreateWithoutCreatedVariantsInput = {
   name: string
   password: string
   phoneNumber?: string | null
+  avatar?: string | null
   totpSecret?: string | null
   status?: $Enums.UserStatus
   createdAt?: Date | string
@@ -1895,7 +1843,6 @@ export type UserCreateWithoutCreatedVariantsInput = {
   reviews?: Prisma.ReviewCreateNestedManyWithoutUserInput
   conversations?: Prisma.ConversationCreateNestedManyWithoutBuyerInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
-  avatar?: Prisma.MediaCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedVariantsInput = {
@@ -1904,7 +1851,7 @@ export type UserUncheckedCreateWithoutCreatedVariantsInput = {
   name: string
   password: string
   phoneNumber?: string | null
-  avatarId?: number | null
+  avatar?: string | null
   roleId: number
   totpSecret?: string | null
   status?: $Enums.UserStatus
@@ -1938,6 +1885,7 @@ export type UserCreateWithoutUpdatedVariantsInput = {
   name: string
   password: string
   phoneNumber?: string | null
+  avatar?: string | null
   totpSecret?: string | null
   status?: $Enums.UserStatus
   createdAt?: Date | string
@@ -1959,7 +1907,6 @@ export type UserCreateWithoutUpdatedVariantsInput = {
   reviews?: Prisma.ReviewCreateNestedManyWithoutUserInput
   conversations?: Prisma.ConversationCreateNestedManyWithoutBuyerInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
-  avatar?: Prisma.MediaCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutUpdatedVariantsInput = {
@@ -1968,7 +1915,7 @@ export type UserUncheckedCreateWithoutUpdatedVariantsInput = {
   name: string
   password: string
   phoneNumber?: string | null
-  avatarId?: number | null
+  avatar?: string | null
   roleId: number
   totpSecret?: string | null
   status?: $Enums.UserStatus
@@ -2013,6 +1960,7 @@ export type UserUpdateWithoutCreatedVariantsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2034,7 +1982,6 @@ export type UserUpdateWithoutCreatedVariantsInput = {
   reviews?: Prisma.ReviewUpdateManyWithoutUserNestedInput
   conversations?: Prisma.ConversationUpdateManyWithoutBuyerNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
-  avatar?: Prisma.MediaUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedVariantsInput = {
@@ -2043,7 +1990,7 @@ export type UserUncheckedUpdateWithoutCreatedVariantsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  avatarId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   roleId?: Prisma.IntFieldUpdateOperationsInput | number
   totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
@@ -2083,6 +2030,7 @@ export type UserUpdateWithoutUpdatedVariantsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2104,7 +2052,6 @@ export type UserUpdateWithoutUpdatedVariantsInput = {
   reviews?: Prisma.ReviewUpdateManyWithoutUserNestedInput
   conversations?: Prisma.ConversationUpdateManyWithoutBuyerNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
-  avatar?: Prisma.MediaUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUpdatedVariantsInput = {
@@ -2113,7 +2060,7 @@ export type UserUncheckedUpdateWithoutUpdatedVariantsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  avatarId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   roleId?: Prisma.IntFieldUpdateOperationsInput | number
   totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
@@ -2142,6 +2089,7 @@ export type UserCreateWithoutCreatedVariantOptionsInput = {
   name: string
   password: string
   phoneNumber?: string | null
+  avatar?: string | null
   totpSecret?: string | null
   status?: $Enums.UserStatus
   createdAt?: Date | string
@@ -2163,7 +2111,6 @@ export type UserCreateWithoutCreatedVariantOptionsInput = {
   reviews?: Prisma.ReviewCreateNestedManyWithoutUserInput
   conversations?: Prisma.ConversationCreateNestedManyWithoutBuyerInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
-  avatar?: Prisma.MediaCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedVariantOptionsInput = {
@@ -2172,7 +2119,7 @@ export type UserUncheckedCreateWithoutCreatedVariantOptionsInput = {
   name: string
   password: string
   phoneNumber?: string | null
-  avatarId?: number | null
+  avatar?: string | null
   roleId: number
   totpSecret?: string | null
   status?: $Enums.UserStatus
@@ -2206,6 +2153,7 @@ export type UserCreateWithoutUpdatedVariantOptionsInput = {
   name: string
   password: string
   phoneNumber?: string | null
+  avatar?: string | null
   totpSecret?: string | null
   status?: $Enums.UserStatus
   createdAt?: Date | string
@@ -2227,7 +2175,6 @@ export type UserCreateWithoutUpdatedVariantOptionsInput = {
   reviews?: Prisma.ReviewCreateNestedManyWithoutUserInput
   conversations?: Prisma.ConversationCreateNestedManyWithoutBuyerInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
-  avatar?: Prisma.MediaCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutUpdatedVariantOptionsInput = {
@@ -2236,7 +2183,7 @@ export type UserUncheckedCreateWithoutUpdatedVariantOptionsInput = {
   name: string
   password: string
   phoneNumber?: string | null
-  avatarId?: number | null
+  avatar?: string | null
   roleId: number
   totpSecret?: string | null
   status?: $Enums.UserStatus
@@ -2281,6 +2228,7 @@ export type UserUpdateWithoutCreatedVariantOptionsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2302,7 +2250,6 @@ export type UserUpdateWithoutCreatedVariantOptionsInput = {
   reviews?: Prisma.ReviewUpdateManyWithoutUserNestedInput
   conversations?: Prisma.ConversationUpdateManyWithoutBuyerNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
-  avatar?: Prisma.MediaUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedVariantOptionsInput = {
@@ -2311,7 +2258,7 @@ export type UserUncheckedUpdateWithoutCreatedVariantOptionsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  avatarId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   roleId?: Prisma.IntFieldUpdateOperationsInput | number
   totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
@@ -2351,6 +2298,7 @@ export type UserUpdateWithoutUpdatedVariantOptionsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2372,7 +2320,6 @@ export type UserUpdateWithoutUpdatedVariantOptionsInput = {
   reviews?: Prisma.ReviewUpdateManyWithoutUserNestedInput
   conversations?: Prisma.ConversationUpdateManyWithoutBuyerNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
-  avatar?: Prisma.MediaUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUpdatedVariantOptionsInput = {
@@ -2381,7 +2328,7 @@ export type UserUncheckedUpdateWithoutUpdatedVariantOptionsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  avatarId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   roleId?: Prisma.IntFieldUpdateOperationsInput | number
   totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
@@ -2410,6 +2357,7 @@ export type UserCreateWithoutOrdersInput = {
   name: string
   password: string
   phoneNumber?: string | null
+  avatar?: string | null
   totpSecret?: string | null
   status?: $Enums.UserStatus
   createdAt?: Date | string
@@ -2431,7 +2379,6 @@ export type UserCreateWithoutOrdersInput = {
   reviews?: Prisma.ReviewCreateNestedManyWithoutUserInput
   conversations?: Prisma.ConversationCreateNestedManyWithoutBuyerInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
-  avatar?: Prisma.MediaCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutOrdersInput = {
@@ -2440,7 +2387,7 @@ export type UserUncheckedCreateWithoutOrdersInput = {
   name: string
   password: string
   phoneNumber?: string | null
-  avatarId?: number | null
+  avatar?: string | null
   roleId: number
   totpSecret?: string | null
   status?: $Enums.UserStatus
@@ -2474,6 +2421,7 @@ export type UserCreateWithoutUpdatedOrdersInput = {
   name: string
   password: string
   phoneNumber?: string | null
+  avatar?: string | null
   totpSecret?: string | null
   status?: $Enums.UserStatus
   createdAt?: Date | string
@@ -2495,7 +2443,6 @@ export type UserCreateWithoutUpdatedOrdersInput = {
   reviews?: Prisma.ReviewCreateNestedManyWithoutUserInput
   conversations?: Prisma.ConversationCreateNestedManyWithoutBuyerInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
-  avatar?: Prisma.MediaCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutUpdatedOrdersInput = {
@@ -2504,7 +2451,7 @@ export type UserUncheckedCreateWithoutUpdatedOrdersInput = {
   name: string
   password: string
   phoneNumber?: string | null
-  avatarId?: number | null
+  avatar?: string | null
   roleId: number
   totpSecret?: string | null
   status?: $Enums.UserStatus
@@ -2549,6 +2496,7 @@ export type UserUpdateWithoutOrdersInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2570,7 +2518,6 @@ export type UserUpdateWithoutOrdersInput = {
   reviews?: Prisma.ReviewUpdateManyWithoutUserNestedInput
   conversations?: Prisma.ConversationUpdateManyWithoutBuyerNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
-  avatar?: Prisma.MediaUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOrdersInput = {
@@ -2579,7 +2526,7 @@ export type UserUncheckedUpdateWithoutOrdersInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  avatarId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   roleId?: Prisma.IntFieldUpdateOperationsInput | number
   totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
@@ -2619,6 +2566,7 @@ export type UserUpdateWithoutUpdatedOrdersInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2640,7 +2588,6 @@ export type UserUpdateWithoutUpdatedOrdersInput = {
   reviews?: Prisma.ReviewUpdateManyWithoutUserNestedInput
   conversations?: Prisma.ConversationUpdateManyWithoutBuyerNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
-  avatar?: Prisma.MediaUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUpdatedOrdersInput = {
@@ -2649,7 +2596,7 @@ export type UserUncheckedUpdateWithoutUpdatedOrdersInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  avatarId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   roleId?: Prisma.IntFieldUpdateOperationsInput | number
   totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
@@ -2678,6 +2625,7 @@ export type UserCreateWithoutCartItemsInput = {
   name: string
   password: string
   phoneNumber?: string | null
+  avatar?: string | null
   totpSecret?: string | null
   status?: $Enums.UserStatus
   createdAt?: Date | string
@@ -2699,7 +2647,6 @@ export type UserCreateWithoutCartItemsInput = {
   reviews?: Prisma.ReviewCreateNestedManyWithoutUserInput
   conversations?: Prisma.ConversationCreateNestedManyWithoutBuyerInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
-  avatar?: Prisma.MediaCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCartItemsInput = {
@@ -2708,7 +2655,7 @@ export type UserUncheckedCreateWithoutCartItemsInput = {
   name: string
   password: string
   phoneNumber?: string | null
-  avatarId?: number | null
+  avatar?: string | null
   roleId: number
   totpSecret?: string | null
   status?: $Enums.UserStatus
@@ -2753,6 +2700,7 @@ export type UserUpdateWithoutCartItemsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2774,7 +2722,6 @@ export type UserUpdateWithoutCartItemsInput = {
   reviews?: Prisma.ReviewUpdateManyWithoutUserNestedInput
   conversations?: Prisma.ConversationUpdateManyWithoutBuyerNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
-  avatar?: Prisma.MediaUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCartItemsInput = {
@@ -2783,7 +2730,7 @@ export type UserUncheckedUpdateWithoutCartItemsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  avatarId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   roleId?: Prisma.IntFieldUpdateOperationsInput | number
   totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
@@ -2812,6 +2759,7 @@ export type UserCreateWithoutReviewsInput = {
   name: string
   password: string
   phoneNumber?: string | null
+  avatar?: string | null
   totpSecret?: string | null
   status?: $Enums.UserStatus
   createdAt?: Date | string
@@ -2833,7 +2781,6 @@ export type UserCreateWithoutReviewsInput = {
   cartItems?: Prisma.CartItemCreateNestedManyWithoutUserInput
   conversations?: Prisma.ConversationCreateNestedManyWithoutBuyerInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
-  avatar?: Prisma.MediaCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutReviewsInput = {
@@ -2842,7 +2789,7 @@ export type UserUncheckedCreateWithoutReviewsInput = {
   name: string
   password: string
   phoneNumber?: string | null
-  avatarId?: number | null
+  avatar?: string | null
   roleId: number
   totpSecret?: string | null
   status?: $Enums.UserStatus
@@ -2887,6 +2834,7 @@ export type UserUpdateWithoutReviewsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2908,7 +2856,6 @@ export type UserUpdateWithoutReviewsInput = {
   cartItems?: Prisma.CartItemUpdateManyWithoutUserNestedInput
   conversations?: Prisma.ConversationUpdateManyWithoutBuyerNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
-  avatar?: Prisma.MediaUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewsInput = {
@@ -2917,7 +2864,7 @@ export type UserUncheckedUpdateWithoutReviewsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  avatarId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   roleId?: Prisma.IntFieldUpdateOperationsInput | number
   totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
@@ -2946,6 +2893,7 @@ export type UserCreateWithoutConversationsInput = {
   name: string
   password: string
   phoneNumber?: string | null
+  avatar?: string | null
   totpSecret?: string | null
   status?: $Enums.UserStatus
   createdAt?: Date | string
@@ -2967,7 +2915,6 @@ export type UserCreateWithoutConversationsInput = {
   cartItems?: Prisma.CartItemCreateNestedManyWithoutUserInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutUserInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
-  avatar?: Prisma.MediaCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutConversationsInput = {
@@ -2976,7 +2923,7 @@ export type UserUncheckedCreateWithoutConversationsInput = {
   name: string
   password: string
   phoneNumber?: string | null
-  avatarId?: number | null
+  avatar?: string | null
   roleId: number
   totpSecret?: string | null
   status?: $Enums.UserStatus
@@ -3021,6 +2968,7 @@ export type UserUpdateWithoutConversationsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3042,7 +2990,6 @@ export type UserUpdateWithoutConversationsInput = {
   cartItems?: Prisma.CartItemUpdateManyWithoutUserNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutUserNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
-  avatar?: Prisma.MediaUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutConversationsInput = {
@@ -3051,7 +2998,7 @@ export type UserUncheckedUpdateWithoutConversationsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  avatarId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   roleId?: Prisma.IntFieldUpdateOperationsInput | number
   totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
@@ -3080,6 +3027,7 @@ export type UserCreateWithoutMessagesInput = {
   name: string
   password: string
   phoneNumber?: string | null
+  avatar?: string | null
   totpSecret?: string | null
   status?: $Enums.UserStatus
   createdAt?: Date | string
@@ -3101,7 +3049,6 @@ export type UserCreateWithoutMessagesInput = {
   cartItems?: Prisma.CartItemCreateNestedManyWithoutUserInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutUserInput
   conversations?: Prisma.ConversationCreateNestedManyWithoutBuyerInput
-  avatar?: Prisma.MediaCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutMessagesInput = {
@@ -3110,7 +3057,7 @@ export type UserUncheckedCreateWithoutMessagesInput = {
   name: string
   password: string
   phoneNumber?: string | null
-  avatarId?: number | null
+  avatar?: string | null
   roleId: number
   totpSecret?: string | null
   status?: $Enums.UserStatus
@@ -3155,6 +3102,7 @@ export type UserUpdateWithoutMessagesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3176,7 +3124,6 @@ export type UserUpdateWithoutMessagesInput = {
   cartItems?: Prisma.CartItemUpdateManyWithoutUserNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutUserNestedInput
   conversations?: Prisma.ConversationUpdateManyWithoutBuyerNestedInput
-  avatar?: Prisma.MediaUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMessagesInput = {
@@ -3185,7 +3132,7 @@ export type UserUncheckedUpdateWithoutMessagesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  avatarId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   roleId?: Prisma.IntFieldUpdateOperationsInput | number
   totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
@@ -3207,140 +3154,6 @@ export type UserUncheckedUpdateWithoutMessagesInput = {
   cartItems?: Prisma.CartItemUncheckedUpdateManyWithoutUserNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutUserNestedInput
   conversations?: Prisma.ConversationUncheckedUpdateManyWithoutBuyerNestedInput
-}
-
-export type UserCreateWithoutAvatarInput = {
-  email: string
-  name: string
-  password: string
-  phoneNumber?: string | null
-  totpSecret?: string | null
-  status?: $Enums.UserStatus
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  deletedAt?: Date | string | null
-  role: Prisma.RoleCreateNestedOneWithoutUserInput
-  devices?: Prisma.DeviceCreateNestedManyWithoutUserInput
-  addresses?: Prisma.AddressCreateNestedManyWithoutUserInput
-  shops?: Prisma.ShopCreateNestedManyWithoutOwnerInput
-  shopEmployees?: Prisma.ShopEmployeeCreateNestedManyWithoutEmployeeInput
-  createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput
-  updatedProducts?: Prisma.ProductCreateNestedManyWithoutUpdatedByInput
-  createdVariants?: Prisma.VariantCreateNestedManyWithoutCreatedByInput
-  updatedVariants?: Prisma.VariantCreateNestedManyWithoutUpdatedByInput
-  createdVariantOptions?: Prisma.VariantOptionCreateNestedManyWithoutCreatedByInput
-  updatedVariantOptions?: Prisma.VariantOptionCreateNestedManyWithoutUpdatedByInput
-  orders?: Prisma.OrderCreateNestedManyWithoutUserInput
-  updatedOrders?: Prisma.OrderCreateNestedManyWithoutUpdatedByInput
-  cartItems?: Prisma.CartItemCreateNestedManyWithoutUserInput
-  reviews?: Prisma.ReviewCreateNestedManyWithoutUserInput
-  conversations?: Prisma.ConversationCreateNestedManyWithoutBuyerInput
-  messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
-}
-
-export type UserUncheckedCreateWithoutAvatarInput = {
-  id?: number
-  email: string
-  name: string
-  password: string
-  phoneNumber?: string | null
-  roleId: number
-  totpSecret?: string | null
-  status?: $Enums.UserStatus
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  deletedAt?: Date | string | null
-  devices?: Prisma.DeviceUncheckedCreateNestedManyWithoutUserInput
-  addresses?: Prisma.AddressUncheckedCreateNestedManyWithoutUserInput
-  shops?: Prisma.ShopUncheckedCreateNestedManyWithoutOwnerInput
-  shopEmployees?: Prisma.ShopEmployeeUncheckedCreateNestedManyWithoutEmployeeInput
-  createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput
-  updatedProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutUpdatedByInput
-  createdVariants?: Prisma.VariantUncheckedCreateNestedManyWithoutCreatedByInput
-  updatedVariants?: Prisma.VariantUncheckedCreateNestedManyWithoutUpdatedByInput
-  createdVariantOptions?: Prisma.VariantOptionUncheckedCreateNestedManyWithoutCreatedByInput
-  updatedVariantOptions?: Prisma.VariantOptionUncheckedCreateNestedManyWithoutUpdatedByInput
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
-  updatedOrders?: Prisma.OrderUncheckedCreateNestedManyWithoutUpdatedByInput
-  cartItems?: Prisma.CartItemUncheckedCreateNestedManyWithoutUserInput
-  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutUserInput
-  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutBuyerInput
-  messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
-}
-
-export type UserCreateOrConnectWithoutAvatarInput = {
-  where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutAvatarInput, Prisma.UserUncheckedCreateWithoutAvatarInput>
-}
-
-export type UserUpsertWithoutAvatarInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutAvatarInput, Prisma.UserUncheckedUpdateWithoutAvatarInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutAvatarInput, Prisma.UserUncheckedCreateWithoutAvatarInput>
-  where?: Prisma.UserWhereInput
-}
-
-export type UserUpdateToOneWithWhereWithoutAvatarInput = {
-  where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutAvatarInput, Prisma.UserUncheckedUpdateWithoutAvatarInput>
-}
-
-export type UserUpdateWithoutAvatarInput = {
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  password?: Prisma.StringFieldUpdateOperationsInput | string
-  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  role?: Prisma.RoleUpdateOneRequiredWithoutUserNestedInput
-  devices?: Prisma.DeviceUpdateManyWithoutUserNestedInput
-  addresses?: Prisma.AddressUpdateManyWithoutUserNestedInput
-  shops?: Prisma.ShopUpdateManyWithoutOwnerNestedInput
-  shopEmployees?: Prisma.ShopEmployeeUpdateManyWithoutEmployeeNestedInput
-  createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput
-  updatedProducts?: Prisma.ProductUpdateManyWithoutUpdatedByNestedInput
-  createdVariants?: Prisma.VariantUpdateManyWithoutCreatedByNestedInput
-  updatedVariants?: Prisma.VariantUpdateManyWithoutUpdatedByNestedInput
-  createdVariantOptions?: Prisma.VariantOptionUpdateManyWithoutCreatedByNestedInput
-  updatedVariantOptions?: Prisma.VariantOptionUpdateManyWithoutUpdatedByNestedInput
-  orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
-  updatedOrders?: Prisma.OrderUpdateManyWithoutUpdatedByNestedInput
-  cartItems?: Prisma.CartItemUpdateManyWithoutUserNestedInput
-  reviews?: Prisma.ReviewUpdateManyWithoutUserNestedInput
-  conversations?: Prisma.ConversationUpdateManyWithoutBuyerNestedInput
-  messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
-}
-
-export type UserUncheckedUpdateWithoutAvatarInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  password?: Prisma.StringFieldUpdateOperationsInput | string
-  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  roleId?: Prisma.IntFieldUpdateOperationsInput | number
-  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  devices?: Prisma.DeviceUncheckedUpdateManyWithoutUserNestedInput
-  addresses?: Prisma.AddressUncheckedUpdateManyWithoutUserNestedInput
-  shops?: Prisma.ShopUncheckedUpdateManyWithoutOwnerNestedInput
-  shopEmployees?: Prisma.ShopEmployeeUncheckedUpdateManyWithoutEmployeeNestedInput
-  createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput
-  updatedProducts?: Prisma.ProductUncheckedUpdateManyWithoutUpdatedByNestedInput
-  createdVariants?: Prisma.VariantUncheckedUpdateManyWithoutCreatedByNestedInput
-  updatedVariants?: Prisma.VariantUncheckedUpdateManyWithoutUpdatedByNestedInput
-  createdVariantOptions?: Prisma.VariantOptionUncheckedUpdateManyWithoutCreatedByNestedInput
-  updatedVariantOptions?: Prisma.VariantOptionUncheckedUpdateManyWithoutUpdatedByNestedInput
-  orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
-  updatedOrders?: Prisma.OrderUncheckedUpdateManyWithoutUpdatedByNestedInput
-  cartItems?: Prisma.CartItemUncheckedUpdateManyWithoutUserNestedInput
-  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutUserNestedInput
-  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutBuyerNestedInput
-  messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateManyRoleInput = {
@@ -3349,7 +3162,7 @@ export type UserCreateManyRoleInput = {
   name: string
   password: string
   phoneNumber?: string | null
-  avatarId?: number | null
+  avatar?: string | null
   totpSecret?: string | null
   status?: $Enums.UserStatus
   createdAt?: Date | string
@@ -3362,6 +3175,7 @@ export type UserUpdateWithoutRoleInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3383,7 +3197,6 @@ export type UserUpdateWithoutRoleInput = {
   reviews?: Prisma.ReviewUpdateManyWithoutUserNestedInput
   conversations?: Prisma.ConversationUpdateManyWithoutBuyerNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
-  avatar?: Prisma.MediaUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRoleInput = {
@@ -3392,7 +3205,7 @@ export type UserUncheckedUpdateWithoutRoleInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  avatarId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3422,7 +3235,7 @@ export type UserUncheckedUpdateManyWithoutRoleInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  avatarId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3602,7 +3415,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   name?: boolean
   password?: boolean
   phoneNumber?: boolean
-  avatarId?: boolean
+  avatar?: boolean
   roleId?: boolean
   totpSecret?: boolean
   status?: boolean
@@ -3626,7 +3439,6 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   reviews?: boolean | Prisma.User$reviewsArgs<ExtArgs>
   conversations?: boolean | Prisma.User$conversationsArgs<ExtArgs>
   messages?: boolean | Prisma.User$messagesArgs<ExtArgs>
-  avatar?: boolean | Prisma.User$avatarArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -3636,7 +3448,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   name?: boolean
   password?: boolean
   phoneNumber?: boolean
-  avatarId?: boolean
+  avatar?: boolean
   roleId?: boolean
   totpSecret?: boolean
   status?: boolean
@@ -3644,7 +3456,6 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   updatedAt?: boolean
   deletedAt?: boolean
   role?: boolean | Prisma.RoleDefaultArgs<ExtArgs>
-  avatar?: boolean | Prisma.User$avatarArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -3653,7 +3464,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   name?: boolean
   password?: boolean
   phoneNumber?: boolean
-  avatarId?: boolean
+  avatar?: boolean
   roleId?: boolean
   totpSecret?: boolean
   status?: boolean
@@ -3661,7 +3472,6 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   updatedAt?: boolean
   deletedAt?: boolean
   role?: boolean | Prisma.RoleDefaultArgs<ExtArgs>
-  avatar?: boolean | Prisma.User$avatarArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectScalar = {
@@ -3670,7 +3480,7 @@ export type UserSelectScalar = {
   name?: boolean
   password?: boolean
   phoneNumber?: boolean
-  avatarId?: boolean
+  avatar?: boolean
   roleId?: boolean
   totpSecret?: boolean
   status?: boolean
@@ -3679,7 +3489,7 @@ export type UserSelectScalar = {
   deletedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "name" | "password" | "phoneNumber" | "avatarId" | "roleId" | "totpSecret" | "status" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "name" | "password" | "phoneNumber" | "avatar" | "roleId" | "totpSecret" | "status" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   role?: boolean | Prisma.RoleDefaultArgs<ExtArgs>
   devices?: boolean | Prisma.User$devicesArgs<ExtArgs>
@@ -3698,16 +3508,13 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   reviews?: boolean | Prisma.User$reviewsArgs<ExtArgs>
   conversations?: boolean | Prisma.User$conversationsArgs<ExtArgs>
   messages?: boolean | Prisma.User$messagesArgs<ExtArgs>
-  avatar?: boolean | Prisma.User$avatarArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   role?: boolean | Prisma.RoleDefaultArgs<ExtArgs>
-  avatar?: boolean | Prisma.User$avatarArgs<ExtArgs>
 }
 export type UserIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   role?: boolean | Prisma.RoleDefaultArgs<ExtArgs>
-  avatar?: boolean | Prisma.User$avatarArgs<ExtArgs>
 }
 
 export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3730,7 +3537,6 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     reviews: Prisma.$ReviewPayload<ExtArgs>[]
     conversations: Prisma.$ConversationPayload<ExtArgs>[]
     messages: Prisma.$MessagePayload<ExtArgs>[]
-    avatar: Prisma.$MediaPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -3738,7 +3544,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     name: string
     password: string
     phoneNumber: string | null
-    avatarId: number | null
+    avatar: string | null
     roleId: number
     totpSecret: string | null
     status: $Enums.UserStatus
@@ -4156,7 +3962,6 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   reviews<T extends Prisma.User$reviewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reviewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   conversations<T extends Prisma.User$conversationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$conversationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   messages<T extends Prisma.User$messagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$messagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  avatar<T extends Prisma.User$avatarArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$avatarArgs<ExtArgs>>): Prisma.Prisma__MediaClient<runtime.Types.Result.GetResult<Prisma.$MediaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4191,7 +3996,7 @@ export interface UserFieldRefs {
   readonly name: Prisma.FieldRef<"User", 'String'>
   readonly password: Prisma.FieldRef<"User", 'String'>
   readonly phoneNumber: Prisma.FieldRef<"User", 'String'>
-  readonly avatarId: Prisma.FieldRef<"User", 'Int'>
+  readonly avatar: Prisma.FieldRef<"User", 'String'>
   readonly roleId: Prisma.FieldRef<"User", 'Int'>
   readonly totpSecret: Prisma.FieldRef<"User", 'String'>
   readonly status: Prisma.FieldRef<"User", 'UserStatus'>
@@ -4975,25 +4780,6 @@ export type User$messagesArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   distinct?: Prisma.MessageScalarFieldEnum | Prisma.MessageScalarFieldEnum[]
-}
-
-/**
- * User.avatar
- */
-export type User$avatarArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Media
-   */
-  select?: Prisma.MediaSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Media
-   */
-  omit?: Prisma.MediaOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.MediaInclude<ExtArgs> | null
-  where?: Prisma.MediaWhereInput
 }
 
 /**

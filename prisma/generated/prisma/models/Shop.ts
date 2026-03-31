@@ -29,13 +29,11 @@ export type AggregateShop = {
 export type ShopAvgAggregateOutputType = {
   id: number | null
   ownerId: number | null
-  logoId: number | null
 }
 
 export type ShopSumAggregateOutputType = {
   id: number | null
   ownerId: number | null
-  logoId: number | null
 }
 
 export type ShopMinAggregateOutputType = {
@@ -43,7 +41,7 @@ export type ShopMinAggregateOutputType = {
   ownerId: number | null
   name: string | null
   description: string | null
-  logoId: number | null
+  logo: string | null
   address: string | null
   status: $Enums.ShopStatus | null
   createdAt: Date | null
@@ -55,7 +53,7 @@ export type ShopMaxAggregateOutputType = {
   ownerId: number | null
   name: string | null
   description: string | null
-  logoId: number | null
+  logo: string | null
   address: string | null
   status: $Enums.ShopStatus | null
   createdAt: Date | null
@@ -67,7 +65,7 @@ export type ShopCountAggregateOutputType = {
   ownerId: number
   name: number
   description: number
-  logoId: number
+  logo: number
   address: number
   status: number
   createdAt: number
@@ -79,13 +77,11 @@ export type ShopCountAggregateOutputType = {
 export type ShopAvgAggregateInputType = {
   id?: true
   ownerId?: true
-  logoId?: true
 }
 
 export type ShopSumAggregateInputType = {
   id?: true
   ownerId?: true
-  logoId?: true
 }
 
 export type ShopMinAggregateInputType = {
@@ -93,7 +89,7 @@ export type ShopMinAggregateInputType = {
   ownerId?: true
   name?: true
   description?: true
-  logoId?: true
+  logo?: true
   address?: true
   status?: true
   createdAt?: true
@@ -105,7 +101,7 @@ export type ShopMaxAggregateInputType = {
   ownerId?: true
   name?: true
   description?: true
-  logoId?: true
+  logo?: true
   address?: true
   status?: true
   createdAt?: true
@@ -117,7 +113,7 @@ export type ShopCountAggregateInputType = {
   ownerId?: true
   name?: true
   description?: true
-  logoId?: true
+  logo?: true
   address?: true
   status?: true
   createdAt?: true
@@ -216,7 +212,7 @@ export type ShopGroupByOutputType = {
   ownerId: number
   name: string
   description: string
-  logoId: number | null
+  logo: string | null
   address: string
   status: $Enums.ShopStatus
   createdAt: Date
@@ -251,7 +247,7 @@ export type ShopWhereInput = {
   ownerId?: Prisma.IntFilter<"Shop"> | number
   name?: Prisma.StringFilter<"Shop"> | string
   description?: Prisma.StringFilter<"Shop"> | string
-  logoId?: Prisma.IntNullableFilter<"Shop"> | number | null
+  logo?: Prisma.StringNullableFilter<"Shop"> | string | null
   address?: Prisma.StringFilter<"Shop"> | string
   status?: Prisma.EnumShopStatusFilter<"Shop"> | $Enums.ShopStatus
   createdAt?: Prisma.DateTimeFilter<"Shop"> | Date | string
@@ -260,7 +256,6 @@ export type ShopWhereInput = {
   shopEmployees?: Prisma.ShopEmployeeListRelationFilter
   products?: Prisma.ProductListRelationFilter
   conversations?: Prisma.ConversationListRelationFilter
-  logo?: Prisma.XOR<Prisma.MediaNullableScalarRelationFilter, Prisma.MediaWhereInput> | null
 }
 
 export type ShopOrderByWithRelationInput = {
@@ -268,7 +263,7 @@ export type ShopOrderByWithRelationInput = {
   ownerId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
-  logoId?: Prisma.SortOrderInput | Prisma.SortOrder
+  logo?: Prisma.SortOrderInput | Prisma.SortOrder
   address?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -277,18 +272,17 @@ export type ShopOrderByWithRelationInput = {
   shopEmployees?: Prisma.ShopEmployeeOrderByRelationAggregateInput
   products?: Prisma.ProductOrderByRelationAggregateInput
   conversations?: Prisma.ConversationOrderByRelationAggregateInput
-  logo?: Prisma.MediaOrderByWithRelationInput
 }
 
 export type ShopWhereUniqueInput = Prisma.AtLeast<{
   id?: number
-  logoId?: number
   AND?: Prisma.ShopWhereInput | Prisma.ShopWhereInput[]
   OR?: Prisma.ShopWhereInput[]
   NOT?: Prisma.ShopWhereInput | Prisma.ShopWhereInput[]
   ownerId?: Prisma.IntFilter<"Shop"> | number
   name?: Prisma.StringFilter<"Shop"> | string
   description?: Prisma.StringFilter<"Shop"> | string
+  logo?: Prisma.StringNullableFilter<"Shop"> | string | null
   address?: Prisma.StringFilter<"Shop"> | string
   status?: Prisma.EnumShopStatusFilter<"Shop"> | $Enums.ShopStatus
   createdAt?: Prisma.DateTimeFilter<"Shop"> | Date | string
@@ -297,15 +291,14 @@ export type ShopWhereUniqueInput = Prisma.AtLeast<{
   shopEmployees?: Prisma.ShopEmployeeListRelationFilter
   products?: Prisma.ProductListRelationFilter
   conversations?: Prisma.ConversationListRelationFilter
-  logo?: Prisma.XOR<Prisma.MediaNullableScalarRelationFilter, Prisma.MediaWhereInput> | null
-}, "id" | "logoId">
+}, "id">
 
 export type ShopOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
-  logoId?: Prisma.SortOrderInput | Prisma.SortOrder
+  logo?: Prisma.SortOrderInput | Prisma.SortOrder
   address?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -325,7 +318,7 @@ export type ShopScalarWhereWithAggregatesInput = {
   ownerId?: Prisma.IntWithAggregatesFilter<"Shop"> | number
   name?: Prisma.StringWithAggregatesFilter<"Shop"> | string
   description?: Prisma.StringWithAggregatesFilter<"Shop"> | string
-  logoId?: Prisma.IntNullableWithAggregatesFilter<"Shop"> | number | null
+  logo?: Prisma.StringNullableWithAggregatesFilter<"Shop"> | string | null
   address?: Prisma.StringWithAggregatesFilter<"Shop"> | string
   status?: Prisma.EnumShopStatusWithAggregatesFilter<"Shop"> | $Enums.ShopStatus
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Shop"> | Date | string
@@ -335,6 +328,7 @@ export type ShopScalarWhereWithAggregatesInput = {
 export type ShopCreateInput = {
   name: string
   description?: string
+  logo?: string | null
   address: string
   status?: $Enums.ShopStatus
   createdAt?: Date | string
@@ -343,7 +337,6 @@ export type ShopCreateInput = {
   shopEmployees?: Prisma.ShopEmployeeCreateNestedManyWithoutShopInput
   products?: Prisma.ProductCreateNestedManyWithoutShopInput
   conversations?: Prisma.ConversationCreateNestedManyWithoutShopInput
-  logo?: Prisma.MediaCreateNestedOneWithoutShopInput
 }
 
 export type ShopUncheckedCreateInput = {
@@ -351,7 +344,7 @@ export type ShopUncheckedCreateInput = {
   ownerId: number
   name: string
   description?: string
-  logoId?: number | null
+  logo?: string | null
   address: string
   status?: $Enums.ShopStatus
   createdAt?: Date | string
@@ -364,6 +357,7 @@ export type ShopUncheckedCreateInput = {
 export type ShopUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumShopStatusFieldUpdateOperationsInput | $Enums.ShopStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -372,7 +366,6 @@ export type ShopUpdateInput = {
   shopEmployees?: Prisma.ShopEmployeeUpdateManyWithoutShopNestedInput
   products?: Prisma.ProductUpdateManyWithoutShopNestedInput
   conversations?: Prisma.ConversationUpdateManyWithoutShopNestedInput
-  logo?: Prisma.MediaUpdateOneWithoutShopNestedInput
 }
 
 export type ShopUncheckedUpdateInput = {
@@ -380,7 +373,7 @@ export type ShopUncheckedUpdateInput = {
   ownerId?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
-  logoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumShopStatusFieldUpdateOperationsInput | $Enums.ShopStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -395,7 +388,7 @@ export type ShopCreateManyInput = {
   ownerId: number
   name: string
   description?: string
-  logoId?: number | null
+  logo?: string | null
   address: string
   status?: $Enums.ShopStatus
   createdAt?: Date | string
@@ -405,6 +398,7 @@ export type ShopCreateManyInput = {
 export type ShopUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumShopStatusFieldUpdateOperationsInput | $Enums.ShopStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -416,7 +410,7 @@ export type ShopUncheckedUpdateManyInput = {
   ownerId?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
-  logoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumShopStatusFieldUpdateOperationsInput | $Enums.ShopStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -438,7 +432,7 @@ export type ShopCountOrderByAggregateInput = {
   ownerId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
-  logoId?: Prisma.SortOrder
+  logo?: Prisma.SortOrder
   address?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -448,7 +442,6 @@ export type ShopCountOrderByAggregateInput = {
 export type ShopAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
-  logoId?: Prisma.SortOrder
 }
 
 export type ShopMaxOrderByAggregateInput = {
@@ -456,7 +449,7 @@ export type ShopMaxOrderByAggregateInput = {
   ownerId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
-  logoId?: Prisma.SortOrder
+  logo?: Prisma.SortOrder
   address?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -468,7 +461,7 @@ export type ShopMinOrderByAggregateInput = {
   ownerId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
-  logoId?: Prisma.SortOrder
+  logo?: Prisma.SortOrder
   address?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -478,17 +471,11 @@ export type ShopMinOrderByAggregateInput = {
 export type ShopSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
-  logoId?: Prisma.SortOrder
 }
 
 export type ShopScalarRelationFilter = {
   is?: Prisma.ShopWhereInput
   isNot?: Prisma.ShopWhereInput
-}
-
-export type ShopNullableScalarRelationFilter = {
-  is?: Prisma.ShopWhereInput | null
-  isNot?: Prisma.ShopWhereInput | null
 }
 
 export type ShopCreateNestedManyWithoutOwnerInput = {
@@ -579,41 +566,10 @@ export type ShopUpdateOneRequiredWithoutConversationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ShopUpdateToOneWithWhereWithoutConversationsInput, Prisma.ShopUpdateWithoutConversationsInput>, Prisma.ShopUncheckedUpdateWithoutConversationsInput>
 }
 
-export type ShopCreateNestedOneWithoutLogoInput = {
-  create?: Prisma.XOR<Prisma.ShopCreateWithoutLogoInput, Prisma.ShopUncheckedCreateWithoutLogoInput>
-  connectOrCreate?: Prisma.ShopCreateOrConnectWithoutLogoInput
-  connect?: Prisma.ShopWhereUniqueInput
-}
-
-export type ShopUncheckedCreateNestedOneWithoutLogoInput = {
-  create?: Prisma.XOR<Prisma.ShopCreateWithoutLogoInput, Prisma.ShopUncheckedCreateWithoutLogoInput>
-  connectOrCreate?: Prisma.ShopCreateOrConnectWithoutLogoInput
-  connect?: Prisma.ShopWhereUniqueInput
-}
-
-export type ShopUpdateOneWithoutLogoNestedInput = {
-  create?: Prisma.XOR<Prisma.ShopCreateWithoutLogoInput, Prisma.ShopUncheckedCreateWithoutLogoInput>
-  connectOrCreate?: Prisma.ShopCreateOrConnectWithoutLogoInput
-  upsert?: Prisma.ShopUpsertWithoutLogoInput
-  disconnect?: Prisma.ShopWhereInput | boolean
-  delete?: Prisma.ShopWhereInput | boolean
-  connect?: Prisma.ShopWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ShopUpdateToOneWithWhereWithoutLogoInput, Prisma.ShopUpdateWithoutLogoInput>, Prisma.ShopUncheckedUpdateWithoutLogoInput>
-}
-
-export type ShopUncheckedUpdateOneWithoutLogoNestedInput = {
-  create?: Prisma.XOR<Prisma.ShopCreateWithoutLogoInput, Prisma.ShopUncheckedCreateWithoutLogoInput>
-  connectOrCreate?: Prisma.ShopCreateOrConnectWithoutLogoInput
-  upsert?: Prisma.ShopUpsertWithoutLogoInput
-  disconnect?: Prisma.ShopWhereInput | boolean
-  delete?: Prisma.ShopWhereInput | boolean
-  connect?: Prisma.ShopWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ShopUpdateToOneWithWhereWithoutLogoInput, Prisma.ShopUpdateWithoutLogoInput>, Prisma.ShopUncheckedUpdateWithoutLogoInput>
-}
-
 export type ShopCreateWithoutOwnerInput = {
   name: string
   description?: string
+  logo?: string | null
   address: string
   status?: $Enums.ShopStatus
   createdAt?: Date | string
@@ -621,14 +577,13 @@ export type ShopCreateWithoutOwnerInput = {
   shopEmployees?: Prisma.ShopEmployeeCreateNestedManyWithoutShopInput
   products?: Prisma.ProductCreateNestedManyWithoutShopInput
   conversations?: Prisma.ConversationCreateNestedManyWithoutShopInput
-  logo?: Prisma.MediaCreateNestedOneWithoutShopInput
 }
 
 export type ShopUncheckedCreateWithoutOwnerInput = {
   id?: number
   name: string
   description?: string
-  logoId?: number | null
+  logo?: string | null
   address: string
   status?: $Enums.ShopStatus
   createdAt?: Date | string
@@ -672,7 +627,7 @@ export type ShopScalarWhereInput = {
   ownerId?: Prisma.IntFilter<"Shop"> | number
   name?: Prisma.StringFilter<"Shop"> | string
   description?: Prisma.StringFilter<"Shop"> | string
-  logoId?: Prisma.IntNullableFilter<"Shop"> | number | null
+  logo?: Prisma.StringNullableFilter<"Shop"> | string | null
   address?: Prisma.StringFilter<"Shop"> | string
   status?: Prisma.EnumShopStatusFilter<"Shop"> | $Enums.ShopStatus
   createdAt?: Prisma.DateTimeFilter<"Shop"> | Date | string
@@ -682,6 +637,7 @@ export type ShopScalarWhereInput = {
 export type ShopCreateWithoutShopEmployeesInput = {
   name: string
   description?: string
+  logo?: string | null
   address: string
   status?: $Enums.ShopStatus
   createdAt?: Date | string
@@ -689,7 +645,6 @@ export type ShopCreateWithoutShopEmployeesInput = {
   owner: Prisma.UserCreateNestedOneWithoutShopsInput
   products?: Prisma.ProductCreateNestedManyWithoutShopInput
   conversations?: Prisma.ConversationCreateNestedManyWithoutShopInput
-  logo?: Prisma.MediaCreateNestedOneWithoutShopInput
 }
 
 export type ShopUncheckedCreateWithoutShopEmployeesInput = {
@@ -697,7 +652,7 @@ export type ShopUncheckedCreateWithoutShopEmployeesInput = {
   ownerId: number
   name: string
   description?: string
-  logoId?: number | null
+  logo?: string | null
   address: string
   status?: $Enums.ShopStatus
   createdAt?: Date | string
@@ -725,6 +680,7 @@ export type ShopUpdateToOneWithWhereWithoutShopEmployeesInput = {
 export type ShopUpdateWithoutShopEmployeesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumShopStatusFieldUpdateOperationsInput | $Enums.ShopStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -732,7 +688,6 @@ export type ShopUpdateWithoutShopEmployeesInput = {
   owner?: Prisma.UserUpdateOneRequiredWithoutShopsNestedInput
   products?: Prisma.ProductUpdateManyWithoutShopNestedInput
   conversations?: Prisma.ConversationUpdateManyWithoutShopNestedInput
-  logo?: Prisma.MediaUpdateOneWithoutShopNestedInput
 }
 
 export type ShopUncheckedUpdateWithoutShopEmployeesInput = {
@@ -740,7 +695,7 @@ export type ShopUncheckedUpdateWithoutShopEmployeesInput = {
   ownerId?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
-  logoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumShopStatusFieldUpdateOperationsInput | $Enums.ShopStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -752,6 +707,7 @@ export type ShopUncheckedUpdateWithoutShopEmployeesInput = {
 export type ShopCreateWithoutProductsInput = {
   name: string
   description?: string
+  logo?: string | null
   address: string
   status?: $Enums.ShopStatus
   createdAt?: Date | string
@@ -759,7 +715,6 @@ export type ShopCreateWithoutProductsInput = {
   owner: Prisma.UserCreateNestedOneWithoutShopsInput
   shopEmployees?: Prisma.ShopEmployeeCreateNestedManyWithoutShopInput
   conversations?: Prisma.ConversationCreateNestedManyWithoutShopInput
-  logo?: Prisma.MediaCreateNestedOneWithoutShopInput
 }
 
 export type ShopUncheckedCreateWithoutProductsInput = {
@@ -767,7 +722,7 @@ export type ShopUncheckedCreateWithoutProductsInput = {
   ownerId: number
   name: string
   description?: string
-  logoId?: number | null
+  logo?: string | null
   address: string
   status?: $Enums.ShopStatus
   createdAt?: Date | string
@@ -795,6 +750,7 @@ export type ShopUpdateToOneWithWhereWithoutProductsInput = {
 export type ShopUpdateWithoutProductsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumShopStatusFieldUpdateOperationsInput | $Enums.ShopStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -802,7 +758,6 @@ export type ShopUpdateWithoutProductsInput = {
   owner?: Prisma.UserUpdateOneRequiredWithoutShopsNestedInput
   shopEmployees?: Prisma.ShopEmployeeUpdateManyWithoutShopNestedInput
   conversations?: Prisma.ConversationUpdateManyWithoutShopNestedInput
-  logo?: Prisma.MediaUpdateOneWithoutShopNestedInput
 }
 
 export type ShopUncheckedUpdateWithoutProductsInput = {
@@ -810,7 +765,7 @@ export type ShopUncheckedUpdateWithoutProductsInput = {
   ownerId?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
-  logoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumShopStatusFieldUpdateOperationsInput | $Enums.ShopStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -822,6 +777,7 @@ export type ShopUncheckedUpdateWithoutProductsInput = {
 export type ShopCreateWithoutConversationsInput = {
   name: string
   description?: string
+  logo?: string | null
   address: string
   status?: $Enums.ShopStatus
   createdAt?: Date | string
@@ -829,7 +785,6 @@ export type ShopCreateWithoutConversationsInput = {
   owner: Prisma.UserCreateNestedOneWithoutShopsInput
   shopEmployees?: Prisma.ShopEmployeeCreateNestedManyWithoutShopInput
   products?: Prisma.ProductCreateNestedManyWithoutShopInput
-  logo?: Prisma.MediaCreateNestedOneWithoutShopInput
 }
 
 export type ShopUncheckedCreateWithoutConversationsInput = {
@@ -837,7 +792,7 @@ export type ShopUncheckedCreateWithoutConversationsInput = {
   ownerId: number
   name: string
   description?: string
-  logoId?: number | null
+  logo?: string | null
   address: string
   status?: $Enums.ShopStatus
   createdAt?: Date | string
@@ -865,6 +820,7 @@ export type ShopUpdateToOneWithWhereWithoutConversationsInput = {
 export type ShopUpdateWithoutConversationsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumShopStatusFieldUpdateOperationsInput | $Enums.ShopStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -872,7 +828,6 @@ export type ShopUpdateWithoutConversationsInput = {
   owner?: Prisma.UserUpdateOneRequiredWithoutShopsNestedInput
   shopEmployees?: Prisma.ShopEmployeeUpdateManyWithoutShopNestedInput
   products?: Prisma.ProductUpdateManyWithoutShopNestedInput
-  logo?: Prisma.MediaUpdateOneWithoutShopNestedInput
 }
 
 export type ShopUncheckedUpdateWithoutConversationsInput = {
@@ -880,90 +835,20 @@ export type ShopUncheckedUpdateWithoutConversationsInput = {
   ownerId?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
-  logoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumShopStatusFieldUpdateOperationsInput | $Enums.ShopStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   shopEmployees?: Prisma.ShopEmployeeUncheckedUpdateManyWithoutShopNestedInput
   products?: Prisma.ProductUncheckedUpdateManyWithoutShopNestedInput
-}
-
-export type ShopCreateWithoutLogoInput = {
-  name: string
-  description?: string
-  address: string
-  status?: $Enums.ShopStatus
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  owner: Prisma.UserCreateNestedOneWithoutShopsInput
-  shopEmployees?: Prisma.ShopEmployeeCreateNestedManyWithoutShopInput
-  products?: Prisma.ProductCreateNestedManyWithoutShopInput
-  conversations?: Prisma.ConversationCreateNestedManyWithoutShopInput
-}
-
-export type ShopUncheckedCreateWithoutLogoInput = {
-  id?: number
-  ownerId: number
-  name: string
-  description?: string
-  address: string
-  status?: $Enums.ShopStatus
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  shopEmployees?: Prisma.ShopEmployeeUncheckedCreateNestedManyWithoutShopInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutShopInput
-  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutShopInput
-}
-
-export type ShopCreateOrConnectWithoutLogoInput = {
-  where: Prisma.ShopWhereUniqueInput
-  create: Prisma.XOR<Prisma.ShopCreateWithoutLogoInput, Prisma.ShopUncheckedCreateWithoutLogoInput>
-}
-
-export type ShopUpsertWithoutLogoInput = {
-  update: Prisma.XOR<Prisma.ShopUpdateWithoutLogoInput, Prisma.ShopUncheckedUpdateWithoutLogoInput>
-  create: Prisma.XOR<Prisma.ShopCreateWithoutLogoInput, Prisma.ShopUncheckedCreateWithoutLogoInput>
-  where?: Prisma.ShopWhereInput
-}
-
-export type ShopUpdateToOneWithWhereWithoutLogoInput = {
-  where?: Prisma.ShopWhereInput
-  data: Prisma.XOR<Prisma.ShopUpdateWithoutLogoInput, Prisma.ShopUncheckedUpdateWithoutLogoInput>
-}
-
-export type ShopUpdateWithoutLogoInput = {
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.StringFieldUpdateOperationsInput | string
-  address?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumShopStatusFieldUpdateOperationsInput | $Enums.ShopStatus
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  owner?: Prisma.UserUpdateOneRequiredWithoutShopsNestedInput
-  shopEmployees?: Prisma.ShopEmployeeUpdateManyWithoutShopNestedInput
-  products?: Prisma.ProductUpdateManyWithoutShopNestedInput
-  conversations?: Prisma.ConversationUpdateManyWithoutShopNestedInput
-}
-
-export type ShopUncheckedUpdateWithoutLogoInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  ownerId?: Prisma.IntFieldUpdateOperationsInput | number
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.StringFieldUpdateOperationsInput | string
-  address?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumShopStatusFieldUpdateOperationsInput | $Enums.ShopStatus
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  shopEmployees?: Prisma.ShopEmployeeUncheckedUpdateManyWithoutShopNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutShopNestedInput
-  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutShopNestedInput
 }
 
 export type ShopCreateManyOwnerInput = {
   id?: number
   name: string
   description?: string
-  logoId?: number | null
+  logo?: string | null
   address: string
   status?: $Enums.ShopStatus
   createdAt?: Date | string
@@ -973,6 +858,7 @@ export type ShopCreateManyOwnerInput = {
 export type ShopUpdateWithoutOwnerInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumShopStatusFieldUpdateOperationsInput | $Enums.ShopStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -980,14 +866,13 @@ export type ShopUpdateWithoutOwnerInput = {
   shopEmployees?: Prisma.ShopEmployeeUpdateManyWithoutShopNestedInput
   products?: Prisma.ProductUpdateManyWithoutShopNestedInput
   conversations?: Prisma.ConversationUpdateManyWithoutShopNestedInput
-  logo?: Prisma.MediaUpdateOneWithoutShopNestedInput
 }
 
 export type ShopUncheckedUpdateWithoutOwnerInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
-  logoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumShopStatusFieldUpdateOperationsInput | $Enums.ShopStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1001,7 +886,7 @@ export type ShopUncheckedUpdateManyWithoutOwnerInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
-  logoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumShopStatusFieldUpdateOperationsInput | $Enums.ShopStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1062,7 +947,7 @@ export type ShopSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   ownerId?: boolean
   name?: boolean
   description?: boolean
-  logoId?: boolean
+  logo?: boolean
   address?: boolean
   status?: boolean
   createdAt?: boolean
@@ -1071,7 +956,6 @@ export type ShopSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   shopEmployees?: boolean | Prisma.Shop$shopEmployeesArgs<ExtArgs>
   products?: boolean | Prisma.Shop$productsArgs<ExtArgs>
   conversations?: boolean | Prisma.Shop$conversationsArgs<ExtArgs>
-  logo?: boolean | Prisma.Shop$logoArgs<ExtArgs>
   _count?: boolean | Prisma.ShopCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["shop"]>
 
@@ -1080,13 +964,12 @@ export type ShopSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   ownerId?: boolean
   name?: boolean
   description?: boolean
-  logoId?: boolean
+  logo?: boolean
   address?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  logo?: boolean | Prisma.Shop$logoArgs<ExtArgs>
 }, ExtArgs["result"]["shop"]>
 
 export type ShopSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1094,13 +977,12 @@ export type ShopSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   ownerId?: boolean
   name?: boolean
   description?: boolean
-  logoId?: boolean
+  logo?: boolean
   address?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  logo?: boolean | Prisma.Shop$logoArgs<ExtArgs>
 }, ExtArgs["result"]["shop"]>
 
 export type ShopSelectScalar = {
@@ -1108,29 +990,26 @@ export type ShopSelectScalar = {
   ownerId?: boolean
   name?: boolean
   description?: boolean
-  logoId?: boolean
+  logo?: boolean
   address?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ShopOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "ownerId" | "name" | "description" | "logoId" | "address" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["shop"]>
+export type ShopOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "ownerId" | "name" | "description" | "logo" | "address" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["shop"]>
 export type ShopInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   shopEmployees?: boolean | Prisma.Shop$shopEmployeesArgs<ExtArgs>
   products?: boolean | Prisma.Shop$productsArgs<ExtArgs>
   conversations?: boolean | Prisma.Shop$conversationsArgs<ExtArgs>
-  logo?: boolean | Prisma.Shop$logoArgs<ExtArgs>
   _count?: boolean | Prisma.ShopCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ShopIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  logo?: boolean | Prisma.Shop$logoArgs<ExtArgs>
 }
 export type ShopIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  logo?: boolean | Prisma.Shop$logoArgs<ExtArgs>
 }
 
 export type $ShopPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1140,14 +1019,13 @@ export type $ShopPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     shopEmployees: Prisma.$ShopEmployeePayload<ExtArgs>[]
     products: Prisma.$ProductPayload<ExtArgs>[]
     conversations: Prisma.$ConversationPayload<ExtArgs>[]
-    logo: Prisma.$MediaPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     ownerId: number
     name: string
     description: string
-    logoId: number | null
+    logo: string | null
     address: string
     status: $Enums.ShopStatus
     createdAt: Date
@@ -1550,7 +1428,6 @@ export interface Prisma__ShopClient<T, Null = never, ExtArgs extends runtime.Typ
   shopEmployees<T extends Prisma.Shop$shopEmployeesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Shop$shopEmployeesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShopEmployeePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   products<T extends Prisma.Shop$productsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Shop$productsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   conversations<T extends Prisma.Shop$conversationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Shop$conversationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  logo<T extends Prisma.Shop$logoArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Shop$logoArgs<ExtArgs>>): Prisma.Prisma__MediaClient<runtime.Types.Result.GetResult<Prisma.$MediaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1584,7 +1461,7 @@ export interface ShopFieldRefs {
   readonly ownerId: Prisma.FieldRef<"Shop", 'Int'>
   readonly name: Prisma.FieldRef<"Shop", 'String'>
   readonly description: Prisma.FieldRef<"Shop", 'String'>
-  readonly logoId: Prisma.FieldRef<"Shop", 'Int'>
+  readonly logo: Prisma.FieldRef<"Shop", 'String'>
   readonly address: Prisma.FieldRef<"Shop", 'String'>
   readonly status: Prisma.FieldRef<"Shop", 'ShopStatus'>
   readonly createdAt: Prisma.FieldRef<"Shop", 'DateTime'>
@@ -2054,25 +1931,6 @@ export type Shop$conversationsArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.ConversationScalarFieldEnum | Prisma.ConversationScalarFieldEnum[]
-}
-
-/**
- * Shop.logo
- */
-export type Shop$logoArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Media
-   */
-  select?: Prisma.MediaSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Media
-   */
-  omit?: Prisma.MediaOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.MediaInclude<ExtArgs> | null
-  where?: Prisma.MediaWhereInput
 }
 
 /**

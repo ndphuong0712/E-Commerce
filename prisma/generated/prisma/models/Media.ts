@@ -28,56 +28,96 @@ export type AggregateMedia = {
 
 export type MediaAvgAggregateOutputType = {
   id: number | null
+  order: number | null
+  productId: number | null
+  reviewId: number | null
+  messageId: number | null
 }
 
 export type MediaSumAggregateOutputType = {
   id: number | null
+  order: number | null
+  productId: number | null
+  reviewId: number | null
+  messageId: number | null
 }
 
 export type MediaMinAggregateOutputType = {
   id: number | null
   type: $Enums.MediaType | null
   url: string | null
+  order: number | null
+  productId: number | null
+  reviewId: number | null
+  messageId: number | null
 }
 
 export type MediaMaxAggregateOutputType = {
   id: number | null
   type: $Enums.MediaType | null
   url: string | null
+  order: number | null
+  productId: number | null
+  reviewId: number | null
+  messageId: number | null
 }
 
 export type MediaCountAggregateOutputType = {
   id: number
   type: number
   url: number
+  order: number
+  productId: number
+  reviewId: number
+  messageId: number
   _all: number
 }
 
 
 export type MediaAvgAggregateInputType = {
   id?: true
+  order?: true
+  productId?: true
+  reviewId?: true
+  messageId?: true
 }
 
 export type MediaSumAggregateInputType = {
   id?: true
+  order?: true
+  productId?: true
+  reviewId?: true
+  messageId?: true
 }
 
 export type MediaMinAggregateInputType = {
   id?: true
   type?: true
   url?: true
+  order?: true
+  productId?: true
+  reviewId?: true
+  messageId?: true
 }
 
 export type MediaMaxAggregateInputType = {
   id?: true
   type?: true
   url?: true
+  order?: true
+  productId?: true
+  reviewId?: true
+  messageId?: true
 }
 
 export type MediaCountAggregateInputType = {
   id?: true
   type?: true
   url?: true
+  order?: true
+  productId?: true
+  reviewId?: true
+  messageId?: true
   _all?: true
 }
 
@@ -171,6 +211,10 @@ export type MediaGroupByOutputType = {
   id: number
   type: $Enums.MediaType
   url: string
+  order: number
+  productId: number | null
+  reviewId: number | null
+  messageId: number | null
   _count: MediaCountAggregateOutputType | null
   _avg: MediaAvgAggregateOutputType | null
   _sum: MediaSumAggregateOutputType | null
@@ -200,26 +244,26 @@ export type MediaWhereInput = {
   id?: Prisma.IntFilter<"Media"> | number
   type?: Prisma.EnumMediaTypeFilter<"Media"> | $Enums.MediaType
   url?: Prisma.StringFilter<"Media"> | string
-  productMedia?: Prisma.XOR<Prisma.ProductMediaNullableScalarRelationFilter, Prisma.ProductMediaWhereInput> | null
-  reviewMedia?: Prisma.XOR<Prisma.ReviewMediaNullableScalarRelationFilter, Prisma.ReviewMediaWhereInput> | null
-  messageMedia?: Prisma.XOR<Prisma.MessageMediaNullableScalarRelationFilter, Prisma.MessageMediaWhereInput> | null
-  user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
-  shop?: Prisma.XOR<Prisma.ShopNullableScalarRelationFilter, Prisma.ShopWhereInput> | null
-  sku?: Prisma.XOR<Prisma.SKUNullableScalarRelationFilter, Prisma.SKUWhereInput> | null
-  productSKUSnapShot?: Prisma.XOR<Prisma.ProductSKUSnapshotNullableScalarRelationFilter, Prisma.ProductSKUSnapshotWhereInput> | null
+  order?: Prisma.IntFilter<"Media"> | number
+  productId?: Prisma.IntNullableFilter<"Media"> | number | null
+  reviewId?: Prisma.IntNullableFilter<"Media"> | number | null
+  messageId?: Prisma.IntNullableFilter<"Media"> | number | null
+  product?: Prisma.XOR<Prisma.ProductNullableScalarRelationFilter, Prisma.ProductWhereInput> | null
+  review?: Prisma.XOR<Prisma.ReviewNullableScalarRelationFilter, Prisma.ReviewWhereInput> | null
+  message?: Prisma.XOR<Prisma.MessageNullableScalarRelationFilter, Prisma.MessageWhereInput> | null
 }
 
 export type MediaOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   type?: Prisma.SortOrder
   url?: Prisma.SortOrder
-  productMedia?: Prisma.ProductMediaOrderByWithRelationInput
-  reviewMedia?: Prisma.ReviewMediaOrderByWithRelationInput
-  messageMedia?: Prisma.MessageMediaOrderByWithRelationInput
-  user?: Prisma.UserOrderByWithRelationInput
-  shop?: Prisma.ShopOrderByWithRelationInput
-  sku?: Prisma.SKUOrderByWithRelationInput
-  productSKUSnapShot?: Prisma.ProductSKUSnapshotOrderByWithRelationInput
+  order?: Prisma.SortOrder
+  productId?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewId?: Prisma.SortOrderInput | Prisma.SortOrder
+  messageId?: Prisma.SortOrderInput | Prisma.SortOrder
+  product?: Prisma.ProductOrderByWithRelationInput
+  review?: Prisma.ReviewOrderByWithRelationInput
+  message?: Prisma.MessageOrderByWithRelationInput
 }
 
 export type MediaWhereUniqueInput = Prisma.AtLeast<{
@@ -229,19 +273,23 @@ export type MediaWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.MediaWhereInput | Prisma.MediaWhereInput[]
   type?: Prisma.EnumMediaTypeFilter<"Media"> | $Enums.MediaType
   url?: Prisma.StringFilter<"Media"> | string
-  productMedia?: Prisma.XOR<Prisma.ProductMediaNullableScalarRelationFilter, Prisma.ProductMediaWhereInput> | null
-  reviewMedia?: Prisma.XOR<Prisma.ReviewMediaNullableScalarRelationFilter, Prisma.ReviewMediaWhereInput> | null
-  messageMedia?: Prisma.XOR<Prisma.MessageMediaNullableScalarRelationFilter, Prisma.MessageMediaWhereInput> | null
-  user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
-  shop?: Prisma.XOR<Prisma.ShopNullableScalarRelationFilter, Prisma.ShopWhereInput> | null
-  sku?: Prisma.XOR<Prisma.SKUNullableScalarRelationFilter, Prisma.SKUWhereInput> | null
-  productSKUSnapShot?: Prisma.XOR<Prisma.ProductSKUSnapshotNullableScalarRelationFilter, Prisma.ProductSKUSnapshotWhereInput> | null
+  order?: Prisma.IntFilter<"Media"> | number
+  productId?: Prisma.IntNullableFilter<"Media"> | number | null
+  reviewId?: Prisma.IntNullableFilter<"Media"> | number | null
+  messageId?: Prisma.IntNullableFilter<"Media"> | number | null
+  product?: Prisma.XOR<Prisma.ProductNullableScalarRelationFilter, Prisma.ProductWhereInput> | null
+  review?: Prisma.XOR<Prisma.ReviewNullableScalarRelationFilter, Prisma.ReviewWhereInput> | null
+  message?: Prisma.XOR<Prisma.MessageNullableScalarRelationFilter, Prisma.MessageWhereInput> | null
 }, "id">
 
 export type MediaOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   type?: Prisma.SortOrder
   url?: Prisma.SortOrder
+  order?: Prisma.SortOrder
+  productId?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewId?: Prisma.SortOrderInput | Prisma.SortOrder
+  messageId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.MediaCountOrderByAggregateInput
   _avg?: Prisma.MediaAvgOrderByAggregateInput
   _max?: Prisma.MediaMaxOrderByAggregateInput
@@ -256,649 +304,507 @@ export type MediaScalarWhereWithAggregatesInput = {
   id?: Prisma.IntWithAggregatesFilter<"Media"> | number
   type?: Prisma.EnumMediaTypeWithAggregatesFilter<"Media"> | $Enums.MediaType
   url?: Prisma.StringWithAggregatesFilter<"Media"> | string
+  order?: Prisma.IntWithAggregatesFilter<"Media"> | number
+  productId?: Prisma.IntNullableWithAggregatesFilter<"Media"> | number | null
+  reviewId?: Prisma.IntNullableWithAggregatesFilter<"Media"> | number | null
+  messageId?: Prisma.IntNullableWithAggregatesFilter<"Media"> | number | null
 }
 
 export type MediaCreateInput = {
   type: $Enums.MediaType
   url: string
-  productMedia?: Prisma.ProductMediaCreateNestedOneWithoutMediaInput
-  reviewMedia?: Prisma.ReviewMediaCreateNestedOneWithoutMediaInput
-  messageMedia?: Prisma.MessageMediaCreateNestedOneWithoutMediaInput
-  user?: Prisma.UserCreateNestedOneWithoutAvatarInput
-  shop?: Prisma.ShopCreateNestedOneWithoutLogoInput
-  sku?: Prisma.SKUCreateNestedOneWithoutImageInput
-  productSKUSnapShot?: Prisma.ProductSKUSnapshotCreateNestedOneWithoutImageInput
+  order: number
+  product?: Prisma.ProductCreateNestedOneWithoutMediasInput
+  review?: Prisma.ReviewCreateNestedOneWithoutMediasInput
+  message?: Prisma.MessageCreateNestedOneWithoutMediasInput
 }
 
 export type MediaUncheckedCreateInput = {
   id?: number
   type: $Enums.MediaType
   url: string
-  productMedia?: Prisma.ProductMediaUncheckedCreateNestedOneWithoutMediaInput
-  reviewMedia?: Prisma.ReviewMediaUncheckedCreateNestedOneWithoutMediaInput
-  messageMedia?: Prisma.MessageMediaUncheckedCreateNestedOneWithoutMediaInput
-  user?: Prisma.UserUncheckedCreateNestedOneWithoutAvatarInput
-  shop?: Prisma.ShopUncheckedCreateNestedOneWithoutLogoInput
-  sku?: Prisma.SKUUncheckedCreateNestedOneWithoutImageInput
-  productSKUSnapShot?: Prisma.ProductSKUSnapshotUncheckedCreateNestedOneWithoutImageInput
+  order: number
+  productId?: number | null
+  reviewId?: number | null
+  messageId?: number | null
 }
 
 export type MediaUpdateInput = {
   type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
   url?: Prisma.StringFieldUpdateOperationsInput | string
-  productMedia?: Prisma.ProductMediaUpdateOneWithoutMediaNestedInput
-  reviewMedia?: Prisma.ReviewMediaUpdateOneWithoutMediaNestedInput
-  messageMedia?: Prisma.MessageMediaUpdateOneWithoutMediaNestedInput
-  user?: Prisma.UserUpdateOneWithoutAvatarNestedInput
-  shop?: Prisma.ShopUpdateOneWithoutLogoNestedInput
-  sku?: Prisma.SKUUpdateOneWithoutImageNestedInput
-  productSKUSnapShot?: Prisma.ProductSKUSnapshotUpdateOneWithoutImageNestedInput
+  order?: Prisma.IntFieldUpdateOperationsInput | number
+  product?: Prisma.ProductUpdateOneWithoutMediasNestedInput
+  review?: Prisma.ReviewUpdateOneWithoutMediasNestedInput
+  message?: Prisma.MessageUpdateOneWithoutMediasNestedInput
 }
 
 export type MediaUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
   url?: Prisma.StringFieldUpdateOperationsInput | string
-  productMedia?: Prisma.ProductMediaUncheckedUpdateOneWithoutMediaNestedInput
-  reviewMedia?: Prisma.ReviewMediaUncheckedUpdateOneWithoutMediaNestedInput
-  messageMedia?: Prisma.MessageMediaUncheckedUpdateOneWithoutMediaNestedInput
-  user?: Prisma.UserUncheckedUpdateOneWithoutAvatarNestedInput
-  shop?: Prisma.ShopUncheckedUpdateOneWithoutLogoNestedInput
-  sku?: Prisma.SKUUncheckedUpdateOneWithoutImageNestedInput
-  productSKUSnapShot?: Prisma.ProductSKUSnapshotUncheckedUpdateOneWithoutImageNestedInput
+  order?: Prisma.IntFieldUpdateOperationsInput | number
+  productId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reviewId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  messageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type MediaCreateManyInput = {
   id?: number
   type: $Enums.MediaType
   url: string
+  order: number
+  productId?: number | null
+  reviewId?: number | null
+  messageId?: number | null
 }
 
 export type MediaUpdateManyMutationInput = {
   type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
   url?: Prisma.StringFieldUpdateOperationsInput | string
+  order?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type MediaUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
   url?: Prisma.StringFieldUpdateOperationsInput | string
+  order?: Prisma.IntFieldUpdateOperationsInput | number
+  productId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reviewId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  messageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
-export type MediaNullableScalarRelationFilter = {
-  is?: Prisma.MediaWhereInput | null
-  isNot?: Prisma.MediaWhereInput | null
+export type MediaListRelationFilter = {
+  every?: Prisma.MediaWhereInput
+  some?: Prisma.MediaWhereInput
+  none?: Prisma.MediaWhereInput
 }
 
-export type MediaScalarRelationFilter = {
-  is?: Prisma.MediaWhereInput
-  isNot?: Prisma.MediaWhereInput
+export type MediaOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type MediaCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   type?: Prisma.SortOrder
   url?: Prisma.SortOrder
+  order?: Prisma.SortOrder
+  productId?: Prisma.SortOrder
+  reviewId?: Prisma.SortOrder
+  messageId?: Prisma.SortOrder
 }
 
 export type MediaAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  order?: Prisma.SortOrder
+  productId?: Prisma.SortOrder
+  reviewId?: Prisma.SortOrder
+  messageId?: Prisma.SortOrder
 }
 
 export type MediaMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   type?: Prisma.SortOrder
   url?: Prisma.SortOrder
+  order?: Prisma.SortOrder
+  productId?: Prisma.SortOrder
+  reviewId?: Prisma.SortOrder
+  messageId?: Prisma.SortOrder
 }
 
 export type MediaMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   type?: Prisma.SortOrder
   url?: Prisma.SortOrder
+  order?: Prisma.SortOrder
+  productId?: Prisma.SortOrder
+  reviewId?: Prisma.SortOrder
+  messageId?: Prisma.SortOrder
 }
 
 export type MediaSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  order?: Prisma.SortOrder
+  productId?: Prisma.SortOrder
+  reviewId?: Prisma.SortOrder
+  messageId?: Prisma.SortOrder
 }
 
-export type MediaCreateNestedOneWithoutUserInput = {
-  create?: Prisma.XOR<Prisma.MediaCreateWithoutUserInput, Prisma.MediaUncheckedCreateWithoutUserInput>
-  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutUserInput
-  connect?: Prisma.MediaWhereUniqueInput
+export type MediaCreateNestedManyWithoutProductInput = {
+  create?: Prisma.XOR<Prisma.MediaCreateWithoutProductInput, Prisma.MediaUncheckedCreateWithoutProductInput> | Prisma.MediaCreateWithoutProductInput[] | Prisma.MediaUncheckedCreateWithoutProductInput[]
+  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutProductInput | Prisma.MediaCreateOrConnectWithoutProductInput[]
+  createMany?: Prisma.MediaCreateManyProductInputEnvelope
+  connect?: Prisma.MediaWhereUniqueInput | Prisma.MediaWhereUniqueInput[]
 }
 
-export type MediaUpdateOneWithoutUserNestedInput = {
-  create?: Prisma.XOR<Prisma.MediaCreateWithoutUserInput, Prisma.MediaUncheckedCreateWithoutUserInput>
-  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutUserInput
-  upsert?: Prisma.MediaUpsertWithoutUserInput
-  disconnect?: Prisma.MediaWhereInput | boolean
-  delete?: Prisma.MediaWhereInput | boolean
-  connect?: Prisma.MediaWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.MediaUpdateToOneWithWhereWithoutUserInput, Prisma.MediaUpdateWithoutUserInput>, Prisma.MediaUncheckedUpdateWithoutUserInput>
+export type MediaUncheckedCreateNestedManyWithoutProductInput = {
+  create?: Prisma.XOR<Prisma.MediaCreateWithoutProductInput, Prisma.MediaUncheckedCreateWithoutProductInput> | Prisma.MediaCreateWithoutProductInput[] | Prisma.MediaUncheckedCreateWithoutProductInput[]
+  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutProductInput | Prisma.MediaCreateOrConnectWithoutProductInput[]
+  createMany?: Prisma.MediaCreateManyProductInputEnvelope
+  connect?: Prisma.MediaWhereUniqueInput | Prisma.MediaWhereUniqueInput[]
 }
 
-export type MediaCreateNestedOneWithoutShopInput = {
-  create?: Prisma.XOR<Prisma.MediaCreateWithoutShopInput, Prisma.MediaUncheckedCreateWithoutShopInput>
-  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutShopInput
-  connect?: Prisma.MediaWhereUniqueInput
+export type MediaUpdateManyWithoutProductNestedInput = {
+  create?: Prisma.XOR<Prisma.MediaCreateWithoutProductInput, Prisma.MediaUncheckedCreateWithoutProductInput> | Prisma.MediaCreateWithoutProductInput[] | Prisma.MediaUncheckedCreateWithoutProductInput[]
+  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutProductInput | Prisma.MediaCreateOrConnectWithoutProductInput[]
+  upsert?: Prisma.MediaUpsertWithWhereUniqueWithoutProductInput | Prisma.MediaUpsertWithWhereUniqueWithoutProductInput[]
+  createMany?: Prisma.MediaCreateManyProductInputEnvelope
+  set?: Prisma.MediaWhereUniqueInput | Prisma.MediaWhereUniqueInput[]
+  disconnect?: Prisma.MediaWhereUniqueInput | Prisma.MediaWhereUniqueInput[]
+  delete?: Prisma.MediaWhereUniqueInput | Prisma.MediaWhereUniqueInput[]
+  connect?: Prisma.MediaWhereUniqueInput | Prisma.MediaWhereUniqueInput[]
+  update?: Prisma.MediaUpdateWithWhereUniqueWithoutProductInput | Prisma.MediaUpdateWithWhereUniqueWithoutProductInput[]
+  updateMany?: Prisma.MediaUpdateManyWithWhereWithoutProductInput | Prisma.MediaUpdateManyWithWhereWithoutProductInput[]
+  deleteMany?: Prisma.MediaScalarWhereInput | Prisma.MediaScalarWhereInput[]
 }
 
-export type MediaUpdateOneWithoutShopNestedInput = {
-  create?: Prisma.XOR<Prisma.MediaCreateWithoutShopInput, Prisma.MediaUncheckedCreateWithoutShopInput>
-  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutShopInput
-  upsert?: Prisma.MediaUpsertWithoutShopInput
-  disconnect?: Prisma.MediaWhereInput | boolean
-  delete?: Prisma.MediaWhereInput | boolean
-  connect?: Prisma.MediaWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.MediaUpdateToOneWithWhereWithoutShopInput, Prisma.MediaUpdateWithoutShopInput>, Prisma.MediaUncheckedUpdateWithoutShopInput>
+export type MediaUncheckedUpdateManyWithoutProductNestedInput = {
+  create?: Prisma.XOR<Prisma.MediaCreateWithoutProductInput, Prisma.MediaUncheckedCreateWithoutProductInput> | Prisma.MediaCreateWithoutProductInput[] | Prisma.MediaUncheckedCreateWithoutProductInput[]
+  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutProductInput | Prisma.MediaCreateOrConnectWithoutProductInput[]
+  upsert?: Prisma.MediaUpsertWithWhereUniqueWithoutProductInput | Prisma.MediaUpsertWithWhereUniqueWithoutProductInput[]
+  createMany?: Prisma.MediaCreateManyProductInputEnvelope
+  set?: Prisma.MediaWhereUniqueInput | Prisma.MediaWhereUniqueInput[]
+  disconnect?: Prisma.MediaWhereUniqueInput | Prisma.MediaWhereUniqueInput[]
+  delete?: Prisma.MediaWhereUniqueInput | Prisma.MediaWhereUniqueInput[]
+  connect?: Prisma.MediaWhereUniqueInput | Prisma.MediaWhereUniqueInput[]
+  update?: Prisma.MediaUpdateWithWhereUniqueWithoutProductInput | Prisma.MediaUpdateWithWhereUniqueWithoutProductInput[]
+  updateMany?: Prisma.MediaUpdateManyWithWhereWithoutProductInput | Prisma.MediaUpdateManyWithWhereWithoutProductInput[]
+  deleteMany?: Prisma.MediaScalarWhereInput | Prisma.MediaScalarWhereInput[]
 }
 
-export type MediaCreateNestedOneWithoutSkuInput = {
-  create?: Prisma.XOR<Prisma.MediaCreateWithoutSkuInput, Prisma.MediaUncheckedCreateWithoutSkuInput>
-  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutSkuInput
-  connect?: Prisma.MediaWhereUniqueInput
+export type MediaCreateNestedManyWithoutReviewInput = {
+  create?: Prisma.XOR<Prisma.MediaCreateWithoutReviewInput, Prisma.MediaUncheckedCreateWithoutReviewInput> | Prisma.MediaCreateWithoutReviewInput[] | Prisma.MediaUncheckedCreateWithoutReviewInput[]
+  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutReviewInput | Prisma.MediaCreateOrConnectWithoutReviewInput[]
+  createMany?: Prisma.MediaCreateManyReviewInputEnvelope
+  connect?: Prisma.MediaWhereUniqueInput | Prisma.MediaWhereUniqueInput[]
 }
 
-export type MediaUpdateOneRequiredWithoutSkuNestedInput = {
-  create?: Prisma.XOR<Prisma.MediaCreateWithoutSkuInput, Prisma.MediaUncheckedCreateWithoutSkuInput>
-  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutSkuInput
-  upsert?: Prisma.MediaUpsertWithoutSkuInput
-  connect?: Prisma.MediaWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.MediaUpdateToOneWithWhereWithoutSkuInput, Prisma.MediaUpdateWithoutSkuInput>, Prisma.MediaUncheckedUpdateWithoutSkuInput>
+export type MediaUncheckedCreateNestedManyWithoutReviewInput = {
+  create?: Prisma.XOR<Prisma.MediaCreateWithoutReviewInput, Prisma.MediaUncheckedCreateWithoutReviewInput> | Prisma.MediaCreateWithoutReviewInput[] | Prisma.MediaUncheckedCreateWithoutReviewInput[]
+  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutReviewInput | Prisma.MediaCreateOrConnectWithoutReviewInput[]
+  createMany?: Prisma.MediaCreateManyReviewInputEnvelope
+  connect?: Prisma.MediaWhereUniqueInput | Prisma.MediaWhereUniqueInput[]
 }
 
-export type MediaCreateNestedOneWithoutProductSKUSnapShotInput = {
-  create?: Prisma.XOR<Prisma.MediaCreateWithoutProductSKUSnapShotInput, Prisma.MediaUncheckedCreateWithoutProductSKUSnapShotInput>
-  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutProductSKUSnapShotInput
-  connect?: Prisma.MediaWhereUniqueInput
+export type MediaUpdateManyWithoutReviewNestedInput = {
+  create?: Prisma.XOR<Prisma.MediaCreateWithoutReviewInput, Prisma.MediaUncheckedCreateWithoutReviewInput> | Prisma.MediaCreateWithoutReviewInput[] | Prisma.MediaUncheckedCreateWithoutReviewInput[]
+  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutReviewInput | Prisma.MediaCreateOrConnectWithoutReviewInput[]
+  upsert?: Prisma.MediaUpsertWithWhereUniqueWithoutReviewInput | Prisma.MediaUpsertWithWhereUniqueWithoutReviewInput[]
+  createMany?: Prisma.MediaCreateManyReviewInputEnvelope
+  set?: Prisma.MediaWhereUniqueInput | Prisma.MediaWhereUniqueInput[]
+  disconnect?: Prisma.MediaWhereUniqueInput | Prisma.MediaWhereUniqueInput[]
+  delete?: Prisma.MediaWhereUniqueInput | Prisma.MediaWhereUniqueInput[]
+  connect?: Prisma.MediaWhereUniqueInput | Prisma.MediaWhereUniqueInput[]
+  update?: Prisma.MediaUpdateWithWhereUniqueWithoutReviewInput | Prisma.MediaUpdateWithWhereUniqueWithoutReviewInput[]
+  updateMany?: Prisma.MediaUpdateManyWithWhereWithoutReviewInput | Prisma.MediaUpdateManyWithWhereWithoutReviewInput[]
+  deleteMany?: Prisma.MediaScalarWhereInput | Prisma.MediaScalarWhereInput[]
 }
 
-export type MediaUpdateOneRequiredWithoutProductSKUSnapShotNestedInput = {
-  create?: Prisma.XOR<Prisma.MediaCreateWithoutProductSKUSnapShotInput, Prisma.MediaUncheckedCreateWithoutProductSKUSnapShotInput>
-  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutProductSKUSnapShotInput
-  upsert?: Prisma.MediaUpsertWithoutProductSKUSnapShotInput
-  connect?: Prisma.MediaWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.MediaUpdateToOneWithWhereWithoutProductSKUSnapShotInput, Prisma.MediaUpdateWithoutProductSKUSnapShotInput>, Prisma.MediaUncheckedUpdateWithoutProductSKUSnapShotInput>
+export type MediaUncheckedUpdateManyWithoutReviewNestedInput = {
+  create?: Prisma.XOR<Prisma.MediaCreateWithoutReviewInput, Prisma.MediaUncheckedCreateWithoutReviewInput> | Prisma.MediaCreateWithoutReviewInput[] | Prisma.MediaUncheckedCreateWithoutReviewInput[]
+  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutReviewInput | Prisma.MediaCreateOrConnectWithoutReviewInput[]
+  upsert?: Prisma.MediaUpsertWithWhereUniqueWithoutReviewInput | Prisma.MediaUpsertWithWhereUniqueWithoutReviewInput[]
+  createMany?: Prisma.MediaCreateManyReviewInputEnvelope
+  set?: Prisma.MediaWhereUniqueInput | Prisma.MediaWhereUniqueInput[]
+  disconnect?: Prisma.MediaWhereUniqueInput | Prisma.MediaWhereUniqueInput[]
+  delete?: Prisma.MediaWhereUniqueInput | Prisma.MediaWhereUniqueInput[]
+  connect?: Prisma.MediaWhereUniqueInput | Prisma.MediaWhereUniqueInput[]
+  update?: Prisma.MediaUpdateWithWhereUniqueWithoutReviewInput | Prisma.MediaUpdateWithWhereUniqueWithoutReviewInput[]
+  updateMany?: Prisma.MediaUpdateManyWithWhereWithoutReviewInput | Prisma.MediaUpdateManyWithWhereWithoutReviewInput[]
+  deleteMany?: Prisma.MediaScalarWhereInput | Prisma.MediaScalarWhereInput[]
+}
+
+export type MediaCreateNestedManyWithoutMessageInput = {
+  create?: Prisma.XOR<Prisma.MediaCreateWithoutMessageInput, Prisma.MediaUncheckedCreateWithoutMessageInput> | Prisma.MediaCreateWithoutMessageInput[] | Prisma.MediaUncheckedCreateWithoutMessageInput[]
+  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutMessageInput | Prisma.MediaCreateOrConnectWithoutMessageInput[]
+  createMany?: Prisma.MediaCreateManyMessageInputEnvelope
+  connect?: Prisma.MediaWhereUniqueInput | Prisma.MediaWhereUniqueInput[]
+}
+
+export type MediaUncheckedCreateNestedManyWithoutMessageInput = {
+  create?: Prisma.XOR<Prisma.MediaCreateWithoutMessageInput, Prisma.MediaUncheckedCreateWithoutMessageInput> | Prisma.MediaCreateWithoutMessageInput[] | Prisma.MediaUncheckedCreateWithoutMessageInput[]
+  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutMessageInput | Prisma.MediaCreateOrConnectWithoutMessageInput[]
+  createMany?: Prisma.MediaCreateManyMessageInputEnvelope
+  connect?: Prisma.MediaWhereUniqueInput | Prisma.MediaWhereUniqueInput[]
+}
+
+export type MediaUpdateManyWithoutMessageNestedInput = {
+  create?: Prisma.XOR<Prisma.MediaCreateWithoutMessageInput, Prisma.MediaUncheckedCreateWithoutMessageInput> | Prisma.MediaCreateWithoutMessageInput[] | Prisma.MediaUncheckedCreateWithoutMessageInput[]
+  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutMessageInput | Prisma.MediaCreateOrConnectWithoutMessageInput[]
+  upsert?: Prisma.MediaUpsertWithWhereUniqueWithoutMessageInput | Prisma.MediaUpsertWithWhereUniqueWithoutMessageInput[]
+  createMany?: Prisma.MediaCreateManyMessageInputEnvelope
+  set?: Prisma.MediaWhereUniqueInput | Prisma.MediaWhereUniqueInput[]
+  disconnect?: Prisma.MediaWhereUniqueInput | Prisma.MediaWhereUniqueInput[]
+  delete?: Prisma.MediaWhereUniqueInput | Prisma.MediaWhereUniqueInput[]
+  connect?: Prisma.MediaWhereUniqueInput | Prisma.MediaWhereUniqueInput[]
+  update?: Prisma.MediaUpdateWithWhereUniqueWithoutMessageInput | Prisma.MediaUpdateWithWhereUniqueWithoutMessageInput[]
+  updateMany?: Prisma.MediaUpdateManyWithWhereWithoutMessageInput | Prisma.MediaUpdateManyWithWhereWithoutMessageInput[]
+  deleteMany?: Prisma.MediaScalarWhereInput | Prisma.MediaScalarWhereInput[]
+}
+
+export type MediaUncheckedUpdateManyWithoutMessageNestedInput = {
+  create?: Prisma.XOR<Prisma.MediaCreateWithoutMessageInput, Prisma.MediaUncheckedCreateWithoutMessageInput> | Prisma.MediaCreateWithoutMessageInput[] | Prisma.MediaUncheckedCreateWithoutMessageInput[]
+  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutMessageInput | Prisma.MediaCreateOrConnectWithoutMessageInput[]
+  upsert?: Prisma.MediaUpsertWithWhereUniqueWithoutMessageInput | Prisma.MediaUpsertWithWhereUniqueWithoutMessageInput[]
+  createMany?: Prisma.MediaCreateManyMessageInputEnvelope
+  set?: Prisma.MediaWhereUniqueInput | Prisma.MediaWhereUniqueInput[]
+  disconnect?: Prisma.MediaWhereUniqueInput | Prisma.MediaWhereUniqueInput[]
+  delete?: Prisma.MediaWhereUniqueInput | Prisma.MediaWhereUniqueInput[]
+  connect?: Prisma.MediaWhereUniqueInput | Prisma.MediaWhereUniqueInput[]
+  update?: Prisma.MediaUpdateWithWhereUniqueWithoutMessageInput | Prisma.MediaUpdateWithWhereUniqueWithoutMessageInput[]
+  updateMany?: Prisma.MediaUpdateManyWithWhereWithoutMessageInput | Prisma.MediaUpdateManyWithWhereWithoutMessageInput[]
+  deleteMany?: Prisma.MediaScalarWhereInput | Prisma.MediaScalarWhereInput[]
 }
 
 export type EnumMediaTypeFieldUpdateOperationsInput = {
   set?: $Enums.MediaType
 }
 
-export type MediaCreateNestedOneWithoutProductMediaInput = {
-  create?: Prisma.XOR<Prisma.MediaCreateWithoutProductMediaInput, Prisma.MediaUncheckedCreateWithoutProductMediaInput>
-  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutProductMediaInput
-  connect?: Prisma.MediaWhereUniqueInput
-}
-
-export type MediaUpdateOneRequiredWithoutProductMediaNestedInput = {
-  create?: Prisma.XOR<Prisma.MediaCreateWithoutProductMediaInput, Prisma.MediaUncheckedCreateWithoutProductMediaInput>
-  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutProductMediaInput
-  upsert?: Prisma.MediaUpsertWithoutProductMediaInput
-  connect?: Prisma.MediaWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.MediaUpdateToOneWithWhereWithoutProductMediaInput, Prisma.MediaUpdateWithoutProductMediaInput>, Prisma.MediaUncheckedUpdateWithoutProductMediaInput>
-}
-
-export type MediaCreateNestedOneWithoutReviewMediaInput = {
-  create?: Prisma.XOR<Prisma.MediaCreateWithoutReviewMediaInput, Prisma.MediaUncheckedCreateWithoutReviewMediaInput>
-  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutReviewMediaInput
-  connect?: Prisma.MediaWhereUniqueInput
-}
-
-export type MediaUpdateOneRequiredWithoutReviewMediaNestedInput = {
-  create?: Prisma.XOR<Prisma.MediaCreateWithoutReviewMediaInput, Prisma.MediaUncheckedCreateWithoutReviewMediaInput>
-  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutReviewMediaInput
-  upsert?: Prisma.MediaUpsertWithoutReviewMediaInput
-  connect?: Prisma.MediaWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.MediaUpdateToOneWithWhereWithoutReviewMediaInput, Prisma.MediaUpdateWithoutReviewMediaInput>, Prisma.MediaUncheckedUpdateWithoutReviewMediaInput>
-}
-
-export type MediaCreateNestedOneWithoutMessageMediaInput = {
-  create?: Prisma.XOR<Prisma.MediaCreateWithoutMessageMediaInput, Prisma.MediaUncheckedCreateWithoutMessageMediaInput>
-  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutMessageMediaInput
-  connect?: Prisma.MediaWhereUniqueInput
-}
-
-export type MediaUpdateOneRequiredWithoutMessageMediaNestedInput = {
-  create?: Prisma.XOR<Prisma.MediaCreateWithoutMessageMediaInput, Prisma.MediaUncheckedCreateWithoutMessageMediaInput>
-  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutMessageMediaInput
-  upsert?: Prisma.MediaUpsertWithoutMessageMediaInput
-  connect?: Prisma.MediaWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.MediaUpdateToOneWithWhereWithoutMessageMediaInput, Prisma.MediaUpdateWithoutMessageMediaInput>, Prisma.MediaUncheckedUpdateWithoutMessageMediaInput>
-}
-
-export type MediaCreateWithoutUserInput = {
+export type MediaCreateWithoutProductInput = {
   type: $Enums.MediaType
   url: string
-  productMedia?: Prisma.ProductMediaCreateNestedOneWithoutMediaInput
-  reviewMedia?: Prisma.ReviewMediaCreateNestedOneWithoutMediaInput
-  messageMedia?: Prisma.MessageMediaCreateNestedOneWithoutMediaInput
-  shop?: Prisma.ShopCreateNestedOneWithoutLogoInput
-  sku?: Prisma.SKUCreateNestedOneWithoutImageInput
-  productSKUSnapShot?: Prisma.ProductSKUSnapshotCreateNestedOneWithoutImageInput
+  order: number
+  review?: Prisma.ReviewCreateNestedOneWithoutMediasInput
+  message?: Prisma.MessageCreateNestedOneWithoutMediasInput
 }
 
-export type MediaUncheckedCreateWithoutUserInput = {
+export type MediaUncheckedCreateWithoutProductInput = {
   id?: number
   type: $Enums.MediaType
   url: string
-  productMedia?: Prisma.ProductMediaUncheckedCreateNestedOneWithoutMediaInput
-  reviewMedia?: Prisma.ReviewMediaUncheckedCreateNestedOneWithoutMediaInput
-  messageMedia?: Prisma.MessageMediaUncheckedCreateNestedOneWithoutMediaInput
-  shop?: Prisma.ShopUncheckedCreateNestedOneWithoutLogoInput
-  sku?: Prisma.SKUUncheckedCreateNestedOneWithoutImageInput
-  productSKUSnapShot?: Prisma.ProductSKUSnapshotUncheckedCreateNestedOneWithoutImageInput
+  order: number
+  reviewId?: number | null
+  messageId?: number | null
 }
 
-export type MediaCreateOrConnectWithoutUserInput = {
+export type MediaCreateOrConnectWithoutProductInput = {
   where: Prisma.MediaWhereUniqueInput
-  create: Prisma.XOR<Prisma.MediaCreateWithoutUserInput, Prisma.MediaUncheckedCreateWithoutUserInput>
+  create: Prisma.XOR<Prisma.MediaCreateWithoutProductInput, Prisma.MediaUncheckedCreateWithoutProductInput>
 }
 
-export type MediaUpsertWithoutUserInput = {
-  update: Prisma.XOR<Prisma.MediaUpdateWithoutUserInput, Prisma.MediaUncheckedUpdateWithoutUserInput>
-  create: Prisma.XOR<Prisma.MediaCreateWithoutUserInput, Prisma.MediaUncheckedCreateWithoutUserInput>
-  where?: Prisma.MediaWhereInput
+export type MediaCreateManyProductInputEnvelope = {
+  data: Prisma.MediaCreateManyProductInput | Prisma.MediaCreateManyProductInput[]
+  skipDuplicates?: boolean
 }
 
-export type MediaUpdateToOneWithWhereWithoutUserInput = {
-  where?: Prisma.MediaWhereInput
-  data: Prisma.XOR<Prisma.MediaUpdateWithoutUserInput, Prisma.MediaUncheckedUpdateWithoutUserInput>
+export type MediaUpsertWithWhereUniqueWithoutProductInput = {
+  where: Prisma.MediaWhereUniqueInput
+  update: Prisma.XOR<Prisma.MediaUpdateWithoutProductInput, Prisma.MediaUncheckedUpdateWithoutProductInput>
+  create: Prisma.XOR<Prisma.MediaCreateWithoutProductInput, Prisma.MediaUncheckedCreateWithoutProductInput>
 }
 
-export type MediaUpdateWithoutUserInput = {
-  type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
-  url?: Prisma.StringFieldUpdateOperationsInput | string
-  productMedia?: Prisma.ProductMediaUpdateOneWithoutMediaNestedInput
-  reviewMedia?: Prisma.ReviewMediaUpdateOneWithoutMediaNestedInput
-  messageMedia?: Prisma.MessageMediaUpdateOneWithoutMediaNestedInput
-  shop?: Prisma.ShopUpdateOneWithoutLogoNestedInput
-  sku?: Prisma.SKUUpdateOneWithoutImageNestedInput
-  productSKUSnapShot?: Prisma.ProductSKUSnapshotUpdateOneWithoutImageNestedInput
+export type MediaUpdateWithWhereUniqueWithoutProductInput = {
+  where: Prisma.MediaWhereUniqueInput
+  data: Prisma.XOR<Prisma.MediaUpdateWithoutProductInput, Prisma.MediaUncheckedUpdateWithoutProductInput>
 }
 
-export type MediaUncheckedUpdateWithoutUserInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
-  url?: Prisma.StringFieldUpdateOperationsInput | string
-  productMedia?: Prisma.ProductMediaUncheckedUpdateOneWithoutMediaNestedInput
-  reviewMedia?: Prisma.ReviewMediaUncheckedUpdateOneWithoutMediaNestedInput
-  messageMedia?: Prisma.MessageMediaUncheckedUpdateOneWithoutMediaNestedInput
-  shop?: Prisma.ShopUncheckedUpdateOneWithoutLogoNestedInput
-  sku?: Prisma.SKUUncheckedUpdateOneWithoutImageNestedInput
-  productSKUSnapShot?: Prisma.ProductSKUSnapshotUncheckedUpdateOneWithoutImageNestedInput
+export type MediaUpdateManyWithWhereWithoutProductInput = {
+  where: Prisma.MediaScalarWhereInput
+  data: Prisma.XOR<Prisma.MediaUpdateManyMutationInput, Prisma.MediaUncheckedUpdateManyWithoutProductInput>
 }
 
-export type MediaCreateWithoutShopInput = {
+export type MediaScalarWhereInput = {
+  AND?: Prisma.MediaScalarWhereInput | Prisma.MediaScalarWhereInput[]
+  OR?: Prisma.MediaScalarWhereInput[]
+  NOT?: Prisma.MediaScalarWhereInput | Prisma.MediaScalarWhereInput[]
+  id?: Prisma.IntFilter<"Media"> | number
+  type?: Prisma.EnumMediaTypeFilter<"Media"> | $Enums.MediaType
+  url?: Prisma.StringFilter<"Media"> | string
+  order?: Prisma.IntFilter<"Media"> | number
+  productId?: Prisma.IntNullableFilter<"Media"> | number | null
+  reviewId?: Prisma.IntNullableFilter<"Media"> | number | null
+  messageId?: Prisma.IntNullableFilter<"Media"> | number | null
+}
+
+export type MediaCreateWithoutReviewInput = {
   type: $Enums.MediaType
   url: string
-  productMedia?: Prisma.ProductMediaCreateNestedOneWithoutMediaInput
-  reviewMedia?: Prisma.ReviewMediaCreateNestedOneWithoutMediaInput
-  messageMedia?: Prisma.MessageMediaCreateNestedOneWithoutMediaInput
-  user?: Prisma.UserCreateNestedOneWithoutAvatarInput
-  sku?: Prisma.SKUCreateNestedOneWithoutImageInput
-  productSKUSnapShot?: Prisma.ProductSKUSnapshotCreateNestedOneWithoutImageInput
+  order: number
+  product?: Prisma.ProductCreateNestedOneWithoutMediasInput
+  message?: Prisma.MessageCreateNestedOneWithoutMediasInput
 }
 
-export type MediaUncheckedCreateWithoutShopInput = {
+export type MediaUncheckedCreateWithoutReviewInput = {
   id?: number
   type: $Enums.MediaType
   url: string
-  productMedia?: Prisma.ProductMediaUncheckedCreateNestedOneWithoutMediaInput
-  reviewMedia?: Prisma.ReviewMediaUncheckedCreateNestedOneWithoutMediaInput
-  messageMedia?: Prisma.MessageMediaUncheckedCreateNestedOneWithoutMediaInput
-  user?: Prisma.UserUncheckedCreateNestedOneWithoutAvatarInput
-  sku?: Prisma.SKUUncheckedCreateNestedOneWithoutImageInput
-  productSKUSnapShot?: Prisma.ProductSKUSnapshotUncheckedCreateNestedOneWithoutImageInput
+  order: number
+  productId?: number | null
+  messageId?: number | null
 }
 
-export type MediaCreateOrConnectWithoutShopInput = {
+export type MediaCreateOrConnectWithoutReviewInput = {
   where: Prisma.MediaWhereUniqueInput
-  create: Prisma.XOR<Prisma.MediaCreateWithoutShopInput, Prisma.MediaUncheckedCreateWithoutShopInput>
+  create: Prisma.XOR<Prisma.MediaCreateWithoutReviewInput, Prisma.MediaUncheckedCreateWithoutReviewInput>
 }
 
-export type MediaUpsertWithoutShopInput = {
-  update: Prisma.XOR<Prisma.MediaUpdateWithoutShopInput, Prisma.MediaUncheckedUpdateWithoutShopInput>
-  create: Prisma.XOR<Prisma.MediaCreateWithoutShopInput, Prisma.MediaUncheckedCreateWithoutShopInput>
-  where?: Prisma.MediaWhereInput
+export type MediaCreateManyReviewInputEnvelope = {
+  data: Prisma.MediaCreateManyReviewInput | Prisma.MediaCreateManyReviewInput[]
+  skipDuplicates?: boolean
 }
 
-export type MediaUpdateToOneWithWhereWithoutShopInput = {
-  where?: Prisma.MediaWhereInput
-  data: Prisma.XOR<Prisma.MediaUpdateWithoutShopInput, Prisma.MediaUncheckedUpdateWithoutShopInput>
+export type MediaUpsertWithWhereUniqueWithoutReviewInput = {
+  where: Prisma.MediaWhereUniqueInput
+  update: Prisma.XOR<Prisma.MediaUpdateWithoutReviewInput, Prisma.MediaUncheckedUpdateWithoutReviewInput>
+  create: Prisma.XOR<Prisma.MediaCreateWithoutReviewInput, Prisma.MediaUncheckedCreateWithoutReviewInput>
 }
 
-export type MediaUpdateWithoutShopInput = {
-  type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
-  url?: Prisma.StringFieldUpdateOperationsInput | string
-  productMedia?: Prisma.ProductMediaUpdateOneWithoutMediaNestedInput
-  reviewMedia?: Prisma.ReviewMediaUpdateOneWithoutMediaNestedInput
-  messageMedia?: Prisma.MessageMediaUpdateOneWithoutMediaNestedInput
-  user?: Prisma.UserUpdateOneWithoutAvatarNestedInput
-  sku?: Prisma.SKUUpdateOneWithoutImageNestedInput
-  productSKUSnapShot?: Prisma.ProductSKUSnapshotUpdateOneWithoutImageNestedInput
+export type MediaUpdateWithWhereUniqueWithoutReviewInput = {
+  where: Prisma.MediaWhereUniqueInput
+  data: Prisma.XOR<Prisma.MediaUpdateWithoutReviewInput, Prisma.MediaUncheckedUpdateWithoutReviewInput>
 }
 
-export type MediaUncheckedUpdateWithoutShopInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
-  url?: Prisma.StringFieldUpdateOperationsInput | string
-  productMedia?: Prisma.ProductMediaUncheckedUpdateOneWithoutMediaNestedInput
-  reviewMedia?: Prisma.ReviewMediaUncheckedUpdateOneWithoutMediaNestedInput
-  messageMedia?: Prisma.MessageMediaUncheckedUpdateOneWithoutMediaNestedInput
-  user?: Prisma.UserUncheckedUpdateOneWithoutAvatarNestedInput
-  sku?: Prisma.SKUUncheckedUpdateOneWithoutImageNestedInput
-  productSKUSnapShot?: Prisma.ProductSKUSnapshotUncheckedUpdateOneWithoutImageNestedInput
+export type MediaUpdateManyWithWhereWithoutReviewInput = {
+  where: Prisma.MediaScalarWhereInput
+  data: Prisma.XOR<Prisma.MediaUpdateManyMutationInput, Prisma.MediaUncheckedUpdateManyWithoutReviewInput>
 }
 
-export type MediaCreateWithoutSkuInput = {
+export type MediaCreateWithoutMessageInput = {
   type: $Enums.MediaType
   url: string
-  productMedia?: Prisma.ProductMediaCreateNestedOneWithoutMediaInput
-  reviewMedia?: Prisma.ReviewMediaCreateNestedOneWithoutMediaInput
-  messageMedia?: Prisma.MessageMediaCreateNestedOneWithoutMediaInput
-  user?: Prisma.UserCreateNestedOneWithoutAvatarInput
-  shop?: Prisma.ShopCreateNestedOneWithoutLogoInput
-  productSKUSnapShot?: Prisma.ProductSKUSnapshotCreateNestedOneWithoutImageInput
+  order: number
+  product?: Prisma.ProductCreateNestedOneWithoutMediasInput
+  review?: Prisma.ReviewCreateNestedOneWithoutMediasInput
 }
 
-export type MediaUncheckedCreateWithoutSkuInput = {
+export type MediaUncheckedCreateWithoutMessageInput = {
   id?: number
   type: $Enums.MediaType
   url: string
-  productMedia?: Prisma.ProductMediaUncheckedCreateNestedOneWithoutMediaInput
-  reviewMedia?: Prisma.ReviewMediaUncheckedCreateNestedOneWithoutMediaInput
-  messageMedia?: Prisma.MessageMediaUncheckedCreateNestedOneWithoutMediaInput
-  user?: Prisma.UserUncheckedCreateNestedOneWithoutAvatarInput
-  shop?: Prisma.ShopUncheckedCreateNestedOneWithoutLogoInput
-  productSKUSnapShot?: Prisma.ProductSKUSnapshotUncheckedCreateNestedOneWithoutImageInput
+  order: number
+  productId?: number | null
+  reviewId?: number | null
 }
 
-export type MediaCreateOrConnectWithoutSkuInput = {
+export type MediaCreateOrConnectWithoutMessageInput = {
   where: Prisma.MediaWhereUniqueInput
-  create: Prisma.XOR<Prisma.MediaCreateWithoutSkuInput, Prisma.MediaUncheckedCreateWithoutSkuInput>
+  create: Prisma.XOR<Prisma.MediaCreateWithoutMessageInput, Prisma.MediaUncheckedCreateWithoutMessageInput>
 }
 
-export type MediaUpsertWithoutSkuInput = {
-  update: Prisma.XOR<Prisma.MediaUpdateWithoutSkuInput, Prisma.MediaUncheckedUpdateWithoutSkuInput>
-  create: Prisma.XOR<Prisma.MediaCreateWithoutSkuInput, Prisma.MediaUncheckedCreateWithoutSkuInput>
-  where?: Prisma.MediaWhereInput
+export type MediaCreateManyMessageInputEnvelope = {
+  data: Prisma.MediaCreateManyMessageInput | Prisma.MediaCreateManyMessageInput[]
+  skipDuplicates?: boolean
 }
 
-export type MediaUpdateToOneWithWhereWithoutSkuInput = {
-  where?: Prisma.MediaWhereInput
-  data: Prisma.XOR<Prisma.MediaUpdateWithoutSkuInput, Prisma.MediaUncheckedUpdateWithoutSkuInput>
+export type MediaUpsertWithWhereUniqueWithoutMessageInput = {
+  where: Prisma.MediaWhereUniqueInput
+  update: Prisma.XOR<Prisma.MediaUpdateWithoutMessageInput, Prisma.MediaUncheckedUpdateWithoutMessageInput>
+  create: Prisma.XOR<Prisma.MediaCreateWithoutMessageInput, Prisma.MediaUncheckedCreateWithoutMessageInput>
 }
 
-export type MediaUpdateWithoutSkuInput = {
-  type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
-  url?: Prisma.StringFieldUpdateOperationsInput | string
-  productMedia?: Prisma.ProductMediaUpdateOneWithoutMediaNestedInput
-  reviewMedia?: Prisma.ReviewMediaUpdateOneWithoutMediaNestedInput
-  messageMedia?: Prisma.MessageMediaUpdateOneWithoutMediaNestedInput
-  user?: Prisma.UserUpdateOneWithoutAvatarNestedInput
-  shop?: Prisma.ShopUpdateOneWithoutLogoNestedInput
-  productSKUSnapShot?: Prisma.ProductSKUSnapshotUpdateOneWithoutImageNestedInput
+export type MediaUpdateWithWhereUniqueWithoutMessageInput = {
+  where: Prisma.MediaWhereUniqueInput
+  data: Prisma.XOR<Prisma.MediaUpdateWithoutMessageInput, Prisma.MediaUncheckedUpdateWithoutMessageInput>
 }
 
-export type MediaUncheckedUpdateWithoutSkuInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
-  url?: Prisma.StringFieldUpdateOperationsInput | string
-  productMedia?: Prisma.ProductMediaUncheckedUpdateOneWithoutMediaNestedInput
-  reviewMedia?: Prisma.ReviewMediaUncheckedUpdateOneWithoutMediaNestedInput
-  messageMedia?: Prisma.MessageMediaUncheckedUpdateOneWithoutMediaNestedInput
-  user?: Prisma.UserUncheckedUpdateOneWithoutAvatarNestedInput
-  shop?: Prisma.ShopUncheckedUpdateOneWithoutLogoNestedInput
-  productSKUSnapShot?: Prisma.ProductSKUSnapshotUncheckedUpdateOneWithoutImageNestedInput
+export type MediaUpdateManyWithWhereWithoutMessageInput = {
+  where: Prisma.MediaScalarWhereInput
+  data: Prisma.XOR<Prisma.MediaUpdateManyMutationInput, Prisma.MediaUncheckedUpdateManyWithoutMessageInput>
 }
 
-export type MediaCreateWithoutProductSKUSnapShotInput = {
-  type: $Enums.MediaType
-  url: string
-  productMedia?: Prisma.ProductMediaCreateNestedOneWithoutMediaInput
-  reviewMedia?: Prisma.ReviewMediaCreateNestedOneWithoutMediaInput
-  messageMedia?: Prisma.MessageMediaCreateNestedOneWithoutMediaInput
-  user?: Prisma.UserCreateNestedOneWithoutAvatarInput
-  shop?: Prisma.ShopCreateNestedOneWithoutLogoInput
-  sku?: Prisma.SKUCreateNestedOneWithoutImageInput
-}
-
-export type MediaUncheckedCreateWithoutProductSKUSnapShotInput = {
+export type MediaCreateManyProductInput = {
   id?: number
   type: $Enums.MediaType
   url: string
-  productMedia?: Prisma.ProductMediaUncheckedCreateNestedOneWithoutMediaInput
-  reviewMedia?: Prisma.ReviewMediaUncheckedCreateNestedOneWithoutMediaInput
-  messageMedia?: Prisma.MessageMediaUncheckedCreateNestedOneWithoutMediaInput
-  user?: Prisma.UserUncheckedCreateNestedOneWithoutAvatarInput
-  shop?: Prisma.ShopUncheckedCreateNestedOneWithoutLogoInput
-  sku?: Prisma.SKUUncheckedCreateNestedOneWithoutImageInput
+  order: number
+  reviewId?: number | null
+  messageId?: number | null
 }
 
-export type MediaCreateOrConnectWithoutProductSKUSnapShotInput = {
-  where: Prisma.MediaWhereUniqueInput
-  create: Prisma.XOR<Prisma.MediaCreateWithoutProductSKUSnapShotInput, Prisma.MediaUncheckedCreateWithoutProductSKUSnapShotInput>
-}
-
-export type MediaUpsertWithoutProductSKUSnapShotInput = {
-  update: Prisma.XOR<Prisma.MediaUpdateWithoutProductSKUSnapShotInput, Prisma.MediaUncheckedUpdateWithoutProductSKUSnapShotInput>
-  create: Prisma.XOR<Prisma.MediaCreateWithoutProductSKUSnapShotInput, Prisma.MediaUncheckedCreateWithoutProductSKUSnapShotInput>
-  where?: Prisma.MediaWhereInput
-}
-
-export type MediaUpdateToOneWithWhereWithoutProductSKUSnapShotInput = {
-  where?: Prisma.MediaWhereInput
-  data: Prisma.XOR<Prisma.MediaUpdateWithoutProductSKUSnapShotInput, Prisma.MediaUncheckedUpdateWithoutProductSKUSnapShotInput>
-}
-
-export type MediaUpdateWithoutProductSKUSnapShotInput = {
+export type MediaUpdateWithoutProductInput = {
   type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
   url?: Prisma.StringFieldUpdateOperationsInput | string
-  productMedia?: Prisma.ProductMediaUpdateOneWithoutMediaNestedInput
-  reviewMedia?: Prisma.ReviewMediaUpdateOneWithoutMediaNestedInput
-  messageMedia?: Prisma.MessageMediaUpdateOneWithoutMediaNestedInput
-  user?: Prisma.UserUpdateOneWithoutAvatarNestedInput
-  shop?: Prisma.ShopUpdateOneWithoutLogoNestedInput
-  sku?: Prisma.SKUUpdateOneWithoutImageNestedInput
+  order?: Prisma.IntFieldUpdateOperationsInput | number
+  review?: Prisma.ReviewUpdateOneWithoutMediasNestedInput
+  message?: Prisma.MessageUpdateOneWithoutMediasNestedInput
 }
 
-export type MediaUncheckedUpdateWithoutProductSKUSnapShotInput = {
+export type MediaUncheckedUpdateWithoutProductInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
   url?: Prisma.StringFieldUpdateOperationsInput | string
-  productMedia?: Prisma.ProductMediaUncheckedUpdateOneWithoutMediaNestedInput
-  reviewMedia?: Prisma.ReviewMediaUncheckedUpdateOneWithoutMediaNestedInput
-  messageMedia?: Prisma.MessageMediaUncheckedUpdateOneWithoutMediaNestedInput
-  user?: Prisma.UserUncheckedUpdateOneWithoutAvatarNestedInput
-  shop?: Prisma.ShopUncheckedUpdateOneWithoutLogoNestedInput
-  sku?: Prisma.SKUUncheckedUpdateOneWithoutImageNestedInput
+  order?: Prisma.IntFieldUpdateOperationsInput | number
+  reviewId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  messageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
-export type MediaCreateWithoutProductMediaInput = {
-  type: $Enums.MediaType
-  url: string
-  reviewMedia?: Prisma.ReviewMediaCreateNestedOneWithoutMediaInput
-  messageMedia?: Prisma.MessageMediaCreateNestedOneWithoutMediaInput
-  user?: Prisma.UserCreateNestedOneWithoutAvatarInput
-  shop?: Prisma.ShopCreateNestedOneWithoutLogoInput
-  sku?: Prisma.SKUCreateNestedOneWithoutImageInput
-  productSKUSnapShot?: Prisma.ProductSKUSnapshotCreateNestedOneWithoutImageInput
+export type MediaUncheckedUpdateManyWithoutProductInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
+  url?: Prisma.StringFieldUpdateOperationsInput | string
+  order?: Prisma.IntFieldUpdateOperationsInput | number
+  reviewId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  messageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
-export type MediaUncheckedCreateWithoutProductMediaInput = {
+export type MediaCreateManyReviewInput = {
   id?: number
   type: $Enums.MediaType
   url: string
-  reviewMedia?: Prisma.ReviewMediaUncheckedCreateNestedOneWithoutMediaInput
-  messageMedia?: Prisma.MessageMediaUncheckedCreateNestedOneWithoutMediaInput
-  user?: Prisma.UserUncheckedCreateNestedOneWithoutAvatarInput
-  shop?: Prisma.ShopUncheckedCreateNestedOneWithoutLogoInput
-  sku?: Prisma.SKUUncheckedCreateNestedOneWithoutImageInput
-  productSKUSnapShot?: Prisma.ProductSKUSnapshotUncheckedCreateNestedOneWithoutImageInput
+  order: number
+  productId?: number | null
+  messageId?: number | null
 }
 
-export type MediaCreateOrConnectWithoutProductMediaInput = {
-  where: Prisma.MediaWhereUniqueInput
-  create: Prisma.XOR<Prisma.MediaCreateWithoutProductMediaInput, Prisma.MediaUncheckedCreateWithoutProductMediaInput>
-}
-
-export type MediaUpsertWithoutProductMediaInput = {
-  update: Prisma.XOR<Prisma.MediaUpdateWithoutProductMediaInput, Prisma.MediaUncheckedUpdateWithoutProductMediaInput>
-  create: Prisma.XOR<Prisma.MediaCreateWithoutProductMediaInput, Prisma.MediaUncheckedCreateWithoutProductMediaInput>
-  where?: Prisma.MediaWhereInput
-}
-
-export type MediaUpdateToOneWithWhereWithoutProductMediaInput = {
-  where?: Prisma.MediaWhereInput
-  data: Prisma.XOR<Prisma.MediaUpdateWithoutProductMediaInput, Prisma.MediaUncheckedUpdateWithoutProductMediaInput>
-}
-
-export type MediaUpdateWithoutProductMediaInput = {
+export type MediaUpdateWithoutReviewInput = {
   type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
   url?: Prisma.StringFieldUpdateOperationsInput | string
-  reviewMedia?: Prisma.ReviewMediaUpdateOneWithoutMediaNestedInput
-  messageMedia?: Prisma.MessageMediaUpdateOneWithoutMediaNestedInput
-  user?: Prisma.UserUpdateOneWithoutAvatarNestedInput
-  shop?: Prisma.ShopUpdateOneWithoutLogoNestedInput
-  sku?: Prisma.SKUUpdateOneWithoutImageNestedInput
-  productSKUSnapShot?: Prisma.ProductSKUSnapshotUpdateOneWithoutImageNestedInput
+  order?: Prisma.IntFieldUpdateOperationsInput | number
+  product?: Prisma.ProductUpdateOneWithoutMediasNestedInput
+  message?: Prisma.MessageUpdateOneWithoutMediasNestedInput
 }
 
-export type MediaUncheckedUpdateWithoutProductMediaInput = {
+export type MediaUncheckedUpdateWithoutReviewInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
   url?: Prisma.StringFieldUpdateOperationsInput | string
-  reviewMedia?: Prisma.ReviewMediaUncheckedUpdateOneWithoutMediaNestedInput
-  messageMedia?: Prisma.MessageMediaUncheckedUpdateOneWithoutMediaNestedInput
-  user?: Prisma.UserUncheckedUpdateOneWithoutAvatarNestedInput
-  shop?: Prisma.ShopUncheckedUpdateOneWithoutLogoNestedInput
-  sku?: Prisma.SKUUncheckedUpdateOneWithoutImageNestedInput
-  productSKUSnapShot?: Prisma.ProductSKUSnapshotUncheckedUpdateOneWithoutImageNestedInput
+  order?: Prisma.IntFieldUpdateOperationsInput | number
+  productId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  messageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
-export type MediaCreateWithoutReviewMediaInput = {
-  type: $Enums.MediaType
-  url: string
-  productMedia?: Prisma.ProductMediaCreateNestedOneWithoutMediaInput
-  messageMedia?: Prisma.MessageMediaCreateNestedOneWithoutMediaInput
-  user?: Prisma.UserCreateNestedOneWithoutAvatarInput
-  shop?: Prisma.ShopCreateNestedOneWithoutLogoInput
-  sku?: Prisma.SKUCreateNestedOneWithoutImageInput
-  productSKUSnapShot?: Prisma.ProductSKUSnapshotCreateNestedOneWithoutImageInput
+export type MediaUncheckedUpdateManyWithoutReviewInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
+  url?: Prisma.StringFieldUpdateOperationsInput | string
+  order?: Prisma.IntFieldUpdateOperationsInput | number
+  productId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  messageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
-export type MediaUncheckedCreateWithoutReviewMediaInput = {
+export type MediaCreateManyMessageInput = {
   id?: number
   type: $Enums.MediaType
   url: string
-  productMedia?: Prisma.ProductMediaUncheckedCreateNestedOneWithoutMediaInput
-  messageMedia?: Prisma.MessageMediaUncheckedCreateNestedOneWithoutMediaInput
-  user?: Prisma.UserUncheckedCreateNestedOneWithoutAvatarInput
-  shop?: Prisma.ShopUncheckedCreateNestedOneWithoutLogoInput
-  sku?: Prisma.SKUUncheckedCreateNestedOneWithoutImageInput
-  productSKUSnapShot?: Prisma.ProductSKUSnapshotUncheckedCreateNestedOneWithoutImageInput
+  order: number
+  productId?: number | null
+  reviewId?: number | null
 }
 
-export type MediaCreateOrConnectWithoutReviewMediaInput = {
-  where: Prisma.MediaWhereUniqueInput
-  create: Prisma.XOR<Prisma.MediaCreateWithoutReviewMediaInput, Prisma.MediaUncheckedCreateWithoutReviewMediaInput>
-}
-
-export type MediaUpsertWithoutReviewMediaInput = {
-  update: Prisma.XOR<Prisma.MediaUpdateWithoutReviewMediaInput, Prisma.MediaUncheckedUpdateWithoutReviewMediaInput>
-  create: Prisma.XOR<Prisma.MediaCreateWithoutReviewMediaInput, Prisma.MediaUncheckedCreateWithoutReviewMediaInput>
-  where?: Prisma.MediaWhereInput
-}
-
-export type MediaUpdateToOneWithWhereWithoutReviewMediaInput = {
-  where?: Prisma.MediaWhereInput
-  data: Prisma.XOR<Prisma.MediaUpdateWithoutReviewMediaInput, Prisma.MediaUncheckedUpdateWithoutReviewMediaInput>
-}
-
-export type MediaUpdateWithoutReviewMediaInput = {
+export type MediaUpdateWithoutMessageInput = {
   type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
   url?: Prisma.StringFieldUpdateOperationsInput | string
-  productMedia?: Prisma.ProductMediaUpdateOneWithoutMediaNestedInput
-  messageMedia?: Prisma.MessageMediaUpdateOneWithoutMediaNestedInput
-  user?: Prisma.UserUpdateOneWithoutAvatarNestedInput
-  shop?: Prisma.ShopUpdateOneWithoutLogoNestedInput
-  sku?: Prisma.SKUUpdateOneWithoutImageNestedInput
-  productSKUSnapShot?: Prisma.ProductSKUSnapshotUpdateOneWithoutImageNestedInput
+  order?: Prisma.IntFieldUpdateOperationsInput | number
+  product?: Prisma.ProductUpdateOneWithoutMediasNestedInput
+  review?: Prisma.ReviewUpdateOneWithoutMediasNestedInput
 }
 
-export type MediaUncheckedUpdateWithoutReviewMediaInput = {
+export type MediaUncheckedUpdateWithoutMessageInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
   url?: Prisma.StringFieldUpdateOperationsInput | string
-  productMedia?: Prisma.ProductMediaUncheckedUpdateOneWithoutMediaNestedInput
-  messageMedia?: Prisma.MessageMediaUncheckedUpdateOneWithoutMediaNestedInput
-  user?: Prisma.UserUncheckedUpdateOneWithoutAvatarNestedInput
-  shop?: Prisma.ShopUncheckedUpdateOneWithoutLogoNestedInput
-  sku?: Prisma.SKUUncheckedUpdateOneWithoutImageNestedInput
-  productSKUSnapShot?: Prisma.ProductSKUSnapshotUncheckedUpdateOneWithoutImageNestedInput
+  order?: Prisma.IntFieldUpdateOperationsInput | number
+  productId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reviewId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
-export type MediaCreateWithoutMessageMediaInput = {
-  type: $Enums.MediaType
-  url: string
-  productMedia?: Prisma.ProductMediaCreateNestedOneWithoutMediaInput
-  reviewMedia?: Prisma.ReviewMediaCreateNestedOneWithoutMediaInput
-  user?: Prisma.UserCreateNestedOneWithoutAvatarInput
-  shop?: Prisma.ShopCreateNestedOneWithoutLogoInput
-  sku?: Prisma.SKUCreateNestedOneWithoutImageInput
-  productSKUSnapShot?: Prisma.ProductSKUSnapshotCreateNestedOneWithoutImageInput
-}
-
-export type MediaUncheckedCreateWithoutMessageMediaInput = {
-  id?: number
-  type: $Enums.MediaType
-  url: string
-  productMedia?: Prisma.ProductMediaUncheckedCreateNestedOneWithoutMediaInput
-  reviewMedia?: Prisma.ReviewMediaUncheckedCreateNestedOneWithoutMediaInput
-  user?: Prisma.UserUncheckedCreateNestedOneWithoutAvatarInput
-  shop?: Prisma.ShopUncheckedCreateNestedOneWithoutLogoInput
-  sku?: Prisma.SKUUncheckedCreateNestedOneWithoutImageInput
-  productSKUSnapShot?: Prisma.ProductSKUSnapshotUncheckedCreateNestedOneWithoutImageInput
-}
-
-export type MediaCreateOrConnectWithoutMessageMediaInput = {
-  where: Prisma.MediaWhereUniqueInput
-  create: Prisma.XOR<Prisma.MediaCreateWithoutMessageMediaInput, Prisma.MediaUncheckedCreateWithoutMessageMediaInput>
-}
-
-export type MediaUpsertWithoutMessageMediaInput = {
-  update: Prisma.XOR<Prisma.MediaUpdateWithoutMessageMediaInput, Prisma.MediaUncheckedUpdateWithoutMessageMediaInput>
-  create: Prisma.XOR<Prisma.MediaCreateWithoutMessageMediaInput, Prisma.MediaUncheckedCreateWithoutMessageMediaInput>
-  where?: Prisma.MediaWhereInput
-}
-
-export type MediaUpdateToOneWithWhereWithoutMessageMediaInput = {
-  where?: Prisma.MediaWhereInput
-  data: Prisma.XOR<Prisma.MediaUpdateWithoutMessageMediaInput, Prisma.MediaUncheckedUpdateWithoutMessageMediaInput>
-}
-
-export type MediaUpdateWithoutMessageMediaInput = {
-  type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
-  url?: Prisma.StringFieldUpdateOperationsInput | string
-  productMedia?: Prisma.ProductMediaUpdateOneWithoutMediaNestedInput
-  reviewMedia?: Prisma.ReviewMediaUpdateOneWithoutMediaNestedInput
-  user?: Prisma.UserUpdateOneWithoutAvatarNestedInput
-  shop?: Prisma.ShopUpdateOneWithoutLogoNestedInput
-  sku?: Prisma.SKUUpdateOneWithoutImageNestedInput
-  productSKUSnapShot?: Prisma.ProductSKUSnapshotUpdateOneWithoutImageNestedInput
-}
-
-export type MediaUncheckedUpdateWithoutMessageMediaInput = {
+export type MediaUncheckedUpdateManyWithoutMessageInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
   url?: Prisma.StringFieldUpdateOperationsInput | string
-  productMedia?: Prisma.ProductMediaUncheckedUpdateOneWithoutMediaNestedInput
-  reviewMedia?: Prisma.ReviewMediaUncheckedUpdateOneWithoutMediaNestedInput
-  user?: Prisma.UserUncheckedUpdateOneWithoutAvatarNestedInput
-  shop?: Prisma.ShopUncheckedUpdateOneWithoutLogoNestedInput
-  sku?: Prisma.SKUUncheckedUpdateOneWithoutImageNestedInput
-  productSKUSnapShot?: Prisma.ProductSKUSnapshotUncheckedUpdateOneWithoutImageNestedInput
+  order?: Prisma.IntFieldUpdateOperationsInput | number
+  productId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reviewId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 
@@ -907,61 +813,83 @@ export type MediaSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   id?: boolean
   type?: boolean
   url?: boolean
-  productMedia?: boolean | Prisma.Media$productMediaArgs<ExtArgs>
-  reviewMedia?: boolean | Prisma.Media$reviewMediaArgs<ExtArgs>
-  messageMedia?: boolean | Prisma.Media$messageMediaArgs<ExtArgs>
-  user?: boolean | Prisma.Media$userArgs<ExtArgs>
-  shop?: boolean | Prisma.Media$shopArgs<ExtArgs>
-  sku?: boolean | Prisma.Media$skuArgs<ExtArgs>
-  productSKUSnapShot?: boolean | Prisma.Media$productSKUSnapShotArgs<ExtArgs>
+  order?: boolean
+  productId?: boolean
+  reviewId?: boolean
+  messageId?: boolean
+  product?: boolean | Prisma.Media$productArgs<ExtArgs>
+  review?: boolean | Prisma.Media$reviewArgs<ExtArgs>
+  message?: boolean | Prisma.Media$messageArgs<ExtArgs>
 }, ExtArgs["result"]["media"]>
 
 export type MediaSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   type?: boolean
   url?: boolean
+  order?: boolean
+  productId?: boolean
+  reviewId?: boolean
+  messageId?: boolean
+  product?: boolean | Prisma.Media$productArgs<ExtArgs>
+  review?: boolean | Prisma.Media$reviewArgs<ExtArgs>
+  message?: boolean | Prisma.Media$messageArgs<ExtArgs>
 }, ExtArgs["result"]["media"]>
 
 export type MediaSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   type?: boolean
   url?: boolean
+  order?: boolean
+  productId?: boolean
+  reviewId?: boolean
+  messageId?: boolean
+  product?: boolean | Prisma.Media$productArgs<ExtArgs>
+  review?: boolean | Prisma.Media$reviewArgs<ExtArgs>
+  message?: boolean | Prisma.Media$messageArgs<ExtArgs>
 }, ExtArgs["result"]["media"]>
 
 export type MediaSelectScalar = {
   id?: boolean
   type?: boolean
   url?: boolean
+  order?: boolean
+  productId?: boolean
+  reviewId?: boolean
+  messageId?: boolean
 }
 
-export type MediaOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "type" | "url", ExtArgs["result"]["media"]>
+export type MediaOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "type" | "url" | "order" | "productId" | "reviewId" | "messageId", ExtArgs["result"]["media"]>
 export type MediaInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  productMedia?: boolean | Prisma.Media$productMediaArgs<ExtArgs>
-  reviewMedia?: boolean | Prisma.Media$reviewMediaArgs<ExtArgs>
-  messageMedia?: boolean | Prisma.Media$messageMediaArgs<ExtArgs>
-  user?: boolean | Prisma.Media$userArgs<ExtArgs>
-  shop?: boolean | Prisma.Media$shopArgs<ExtArgs>
-  sku?: boolean | Prisma.Media$skuArgs<ExtArgs>
-  productSKUSnapShot?: boolean | Prisma.Media$productSKUSnapShotArgs<ExtArgs>
+  product?: boolean | Prisma.Media$productArgs<ExtArgs>
+  review?: boolean | Prisma.Media$reviewArgs<ExtArgs>
+  message?: boolean | Prisma.Media$messageArgs<ExtArgs>
 }
-export type MediaIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type MediaIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type MediaIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  product?: boolean | Prisma.Media$productArgs<ExtArgs>
+  review?: boolean | Prisma.Media$reviewArgs<ExtArgs>
+  message?: boolean | Prisma.Media$messageArgs<ExtArgs>
+}
+export type MediaIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  product?: boolean | Prisma.Media$productArgs<ExtArgs>
+  review?: boolean | Prisma.Media$reviewArgs<ExtArgs>
+  message?: boolean | Prisma.Media$messageArgs<ExtArgs>
+}
 
 export type $MediaPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Media"
   objects: {
-    productMedia: Prisma.$ProductMediaPayload<ExtArgs> | null
-    reviewMedia: Prisma.$ReviewMediaPayload<ExtArgs> | null
-    messageMedia: Prisma.$MessageMediaPayload<ExtArgs> | null
-    user: Prisma.$UserPayload<ExtArgs> | null
-    shop: Prisma.$ShopPayload<ExtArgs> | null
-    sku: Prisma.$SKUPayload<ExtArgs> | null
-    productSKUSnapShot: Prisma.$ProductSKUSnapshotPayload<ExtArgs> | null
+    product: Prisma.$ProductPayload<ExtArgs> | null
+    review: Prisma.$ReviewPayload<ExtArgs> | null
+    message: Prisma.$MessagePayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     type: $Enums.MediaType
     url: string
+    order: number
+    productId: number | null
+    reviewId: number | null
+    messageId: number | null
   }, ExtArgs["result"]["media"]>
   composites: {}
 }
@@ -1356,13 +1284,9 @@ readonly fields: MediaFieldRefs;
  */
 export interface Prisma__MediaClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  productMedia<T extends Prisma.Media$productMediaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Media$productMediaArgs<ExtArgs>>): Prisma.Prisma__ProductMediaClient<runtime.Types.Result.GetResult<Prisma.$ProductMediaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  reviewMedia<T extends Prisma.Media$reviewMediaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Media$reviewMediaArgs<ExtArgs>>): Prisma.Prisma__ReviewMediaClient<runtime.Types.Result.GetResult<Prisma.$ReviewMediaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  messageMedia<T extends Prisma.Media$messageMediaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Media$messageMediaArgs<ExtArgs>>): Prisma.Prisma__MessageMediaClient<runtime.Types.Result.GetResult<Prisma.$MessageMediaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  user<T extends Prisma.Media$userArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Media$userArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  shop<T extends Prisma.Media$shopArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Media$shopArgs<ExtArgs>>): Prisma.Prisma__ShopClient<runtime.Types.Result.GetResult<Prisma.$ShopPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  sku<T extends Prisma.Media$skuArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Media$skuArgs<ExtArgs>>): Prisma.Prisma__SKUClient<runtime.Types.Result.GetResult<Prisma.$SKUPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  productSKUSnapShot<T extends Prisma.Media$productSKUSnapShotArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Media$productSKUSnapShotArgs<ExtArgs>>): Prisma.Prisma__ProductSKUSnapshotClient<runtime.Types.Result.GetResult<Prisma.$ProductSKUSnapshotPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  product<T extends Prisma.Media$productArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Media$productArgs<ExtArgs>>): Prisma.Prisma__ProductClient<runtime.Types.Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  review<T extends Prisma.Media$reviewArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Media$reviewArgs<ExtArgs>>): Prisma.Prisma__ReviewClient<runtime.Types.Result.GetResult<Prisma.$ReviewPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  message<T extends Prisma.Media$messageArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Media$messageArgs<ExtArgs>>): Prisma.Prisma__MessageClient<runtime.Types.Result.GetResult<Prisma.$MessagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1395,6 +1319,10 @@ export interface MediaFieldRefs {
   readonly id: Prisma.FieldRef<"Media", 'Int'>
   readonly type: Prisma.FieldRef<"Media", 'MediaType'>
   readonly url: Prisma.FieldRef<"Media", 'String'>
+  readonly order: Prisma.FieldRef<"Media", 'Int'>
+  readonly productId: Prisma.FieldRef<"Media", 'Int'>
+  readonly reviewId: Prisma.FieldRef<"Media", 'Int'>
+  readonly messageId: Prisma.FieldRef<"Media", 'Int'>
 }
     
 
@@ -1644,6 +1572,10 @@ export type MediaCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extension
    */
   data: Prisma.MediaCreateManyInput | Prisma.MediaCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MediaIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1714,6 +1646,10 @@ export type MediaUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extension
    * Limit how many Media to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MediaIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1783,136 +1719,60 @@ export type MediaDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
 }
 
 /**
- * Media.productMedia
+ * Media.product
  */
-export type Media$productMediaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Media$productArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the ProductMedia
+   * Select specific fields to fetch from the Product
    */
-  select?: Prisma.ProductMediaSelect<ExtArgs> | null
+  select?: Prisma.ProductSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the ProductMedia
+   * Omit specific fields from the Product
    */
-  omit?: Prisma.ProductMediaOmit<ExtArgs> | null
+  omit?: Prisma.ProductOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.ProductMediaInclude<ExtArgs> | null
-  where?: Prisma.ProductMediaWhereInput
+  include?: Prisma.ProductInclude<ExtArgs> | null
+  where?: Prisma.ProductWhereInput
 }
 
 /**
- * Media.reviewMedia
+ * Media.review
  */
-export type Media$reviewMediaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Media$reviewArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the ReviewMedia
+   * Select specific fields to fetch from the Review
    */
-  select?: Prisma.ReviewMediaSelect<ExtArgs> | null
+  select?: Prisma.ReviewSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the ReviewMedia
+   * Omit specific fields from the Review
    */
-  omit?: Prisma.ReviewMediaOmit<ExtArgs> | null
+  omit?: Prisma.ReviewOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.ReviewMediaInclude<ExtArgs> | null
-  where?: Prisma.ReviewMediaWhereInput
+  include?: Prisma.ReviewInclude<ExtArgs> | null
+  where?: Prisma.ReviewWhereInput
 }
 
 /**
- * Media.messageMedia
+ * Media.message
  */
-export type Media$messageMediaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Media$messageArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the MessageMedia
+   * Select specific fields to fetch from the Message
    */
-  select?: Prisma.MessageMediaSelect<ExtArgs> | null
+  select?: Prisma.MessageSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the MessageMedia
+   * Omit specific fields from the Message
    */
-  omit?: Prisma.MessageMediaOmit<ExtArgs> | null
+  omit?: Prisma.MessageOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.MessageMediaInclude<ExtArgs> | null
-  where?: Prisma.MessageMediaWhereInput
-}
-
-/**
- * Media.user
- */
-export type Media$userArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the User
-   */
-  select?: Prisma.UserSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the User
-   */
-  omit?: Prisma.UserOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.UserInclude<ExtArgs> | null
-  where?: Prisma.UserWhereInput
-}
-
-/**
- * Media.shop
- */
-export type Media$shopArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Shop
-   */
-  select?: Prisma.ShopSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Shop
-   */
-  omit?: Prisma.ShopOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ShopInclude<ExtArgs> | null
-  where?: Prisma.ShopWhereInput
-}
-
-/**
- * Media.sku
- */
-export type Media$skuArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the SKU
-   */
-  select?: Prisma.SKUSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the SKU
-   */
-  omit?: Prisma.SKUOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.SKUInclude<ExtArgs> | null
-  where?: Prisma.SKUWhereInput
-}
-
-/**
- * Media.productSKUSnapShot
- */
-export type Media$productSKUSnapShotArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the ProductSKUSnapshot
-   */
-  select?: Prisma.ProductSKUSnapshotSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the ProductSKUSnapshot
-   */
-  omit?: Prisma.ProductSKUSnapshotOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ProductSKUSnapshotInclude<ExtArgs> | null
-  where?: Prisma.ProductSKUSnapshotWhereInput
+  include?: Prisma.MessageInclude<ExtArgs> | null
+  where?: Prisma.MessageWhereInput
 }
 
 /**

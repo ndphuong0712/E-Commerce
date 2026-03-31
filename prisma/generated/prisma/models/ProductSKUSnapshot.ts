@@ -29,7 +29,6 @@ export type AggregateProductSKUSnapshot = {
 export type ProductSKUSnapshotAvgAggregateOutputType = {
   id: number | null
   price: number | null
-  imageId: number | null
   version: number | null
   skuId: number | null
 }
@@ -37,7 +36,6 @@ export type ProductSKUSnapshotAvgAggregateOutputType = {
 export type ProductSKUSnapshotSumAggregateOutputType = {
   id: number | null
   price: number | null
-  imageId: number | null
   version: number | null
   skuId: number | null
 }
@@ -47,7 +45,7 @@ export type ProductSKUSnapshotMinAggregateOutputType = {
   productName: string | null
   price: number | null
   skuValue: string | null
-  imageId: number | null
+  image: string | null
   version: number | null
   skuId: number | null
   createdAt: Date | null
@@ -58,7 +56,7 @@ export type ProductSKUSnapshotMaxAggregateOutputType = {
   productName: string | null
   price: number | null
   skuValue: string | null
-  imageId: number | null
+  image: string | null
   version: number | null
   skuId: number | null
   createdAt: Date | null
@@ -69,7 +67,7 @@ export type ProductSKUSnapshotCountAggregateOutputType = {
   productName: number
   price: number
   skuValue: number
-  imageId: number
+  image: number
   version: number
   skuId: number
   createdAt: number
@@ -80,7 +78,6 @@ export type ProductSKUSnapshotCountAggregateOutputType = {
 export type ProductSKUSnapshotAvgAggregateInputType = {
   id?: true
   price?: true
-  imageId?: true
   version?: true
   skuId?: true
 }
@@ -88,7 +85,6 @@ export type ProductSKUSnapshotAvgAggregateInputType = {
 export type ProductSKUSnapshotSumAggregateInputType = {
   id?: true
   price?: true
-  imageId?: true
   version?: true
   skuId?: true
 }
@@ -98,7 +94,7 @@ export type ProductSKUSnapshotMinAggregateInputType = {
   productName?: true
   price?: true
   skuValue?: true
-  imageId?: true
+  image?: true
   version?: true
   skuId?: true
   createdAt?: true
@@ -109,7 +105,7 @@ export type ProductSKUSnapshotMaxAggregateInputType = {
   productName?: true
   price?: true
   skuValue?: true
-  imageId?: true
+  image?: true
   version?: true
   skuId?: true
   createdAt?: true
@@ -120,7 +116,7 @@ export type ProductSKUSnapshotCountAggregateInputType = {
   productName?: true
   price?: true
   skuValue?: true
-  imageId?: true
+  image?: true
   version?: true
   skuId?: true
   createdAt?: true
@@ -218,7 +214,7 @@ export type ProductSKUSnapshotGroupByOutputType = {
   productName: string
   price: number
   skuValue: string
-  imageId: number
+  image: string
   version: number
   skuId: number
   createdAt: Date
@@ -252,13 +248,12 @@ export type ProductSKUSnapshotWhereInput = {
   productName?: Prisma.StringFilter<"ProductSKUSnapshot"> | string
   price?: Prisma.FloatFilter<"ProductSKUSnapshot"> | number
   skuValue?: Prisma.StringFilter<"ProductSKUSnapshot"> | string
-  imageId?: Prisma.IntFilter<"ProductSKUSnapshot"> | number
+  image?: Prisma.StringFilter<"ProductSKUSnapshot"> | string
   version?: Prisma.IntFilter<"ProductSKUSnapshot"> | number
   skuId?: Prisma.IntFilter<"ProductSKUSnapshot"> | number
   createdAt?: Prisma.DateTimeFilter<"ProductSKUSnapshot"> | Date | string
   sku?: Prisma.XOR<Prisma.SKUScalarRelationFilter, Prisma.SKUWhereInput>
   orderItems?: Prisma.OrderItemListRelationFilter
-  image?: Prisma.XOR<Prisma.MediaScalarRelationFilter, Prisma.MediaWhereInput>
 }
 
 export type ProductSKUSnapshotOrderByWithRelationInput = {
@@ -266,18 +261,16 @@ export type ProductSKUSnapshotOrderByWithRelationInput = {
   productName?: Prisma.SortOrder
   price?: Prisma.SortOrder
   skuValue?: Prisma.SortOrder
-  imageId?: Prisma.SortOrder
+  image?: Prisma.SortOrder
   version?: Prisma.SortOrder
   skuId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   sku?: Prisma.SKUOrderByWithRelationInput
   orderItems?: Prisma.OrderItemOrderByRelationAggregateInput
-  image?: Prisma.MediaOrderByWithRelationInput
 }
 
 export type ProductSKUSnapshotWhereUniqueInput = Prisma.AtLeast<{
   id?: number
-  imageId?: number
   skuId_version?: Prisma.ProductSKUSnapshotSkuIdVersionCompoundUniqueInput
   AND?: Prisma.ProductSKUSnapshotWhereInput | Prisma.ProductSKUSnapshotWhereInput[]
   OR?: Prisma.ProductSKUSnapshotWhereInput[]
@@ -285,20 +278,20 @@ export type ProductSKUSnapshotWhereUniqueInput = Prisma.AtLeast<{
   productName?: Prisma.StringFilter<"ProductSKUSnapshot"> | string
   price?: Prisma.FloatFilter<"ProductSKUSnapshot"> | number
   skuValue?: Prisma.StringFilter<"ProductSKUSnapshot"> | string
+  image?: Prisma.StringFilter<"ProductSKUSnapshot"> | string
   version?: Prisma.IntFilter<"ProductSKUSnapshot"> | number
   skuId?: Prisma.IntFilter<"ProductSKUSnapshot"> | number
   createdAt?: Prisma.DateTimeFilter<"ProductSKUSnapshot"> | Date | string
   sku?: Prisma.XOR<Prisma.SKUScalarRelationFilter, Prisma.SKUWhereInput>
   orderItems?: Prisma.OrderItemListRelationFilter
-  image?: Prisma.XOR<Prisma.MediaScalarRelationFilter, Prisma.MediaWhereInput>
-}, "id" | "imageId" | "skuId_version">
+}, "id" | "skuId_version">
 
 export type ProductSKUSnapshotOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   productName?: Prisma.SortOrder
   price?: Prisma.SortOrder
   skuValue?: Prisma.SortOrder
-  imageId?: Prisma.SortOrder
+  image?: Prisma.SortOrder
   version?: Prisma.SortOrder
   skuId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -317,7 +310,7 @@ export type ProductSKUSnapshotScalarWhereWithAggregatesInput = {
   productName?: Prisma.StringWithAggregatesFilter<"ProductSKUSnapshot"> | string
   price?: Prisma.FloatWithAggregatesFilter<"ProductSKUSnapshot"> | number
   skuValue?: Prisma.StringWithAggregatesFilter<"ProductSKUSnapshot"> | string
-  imageId?: Prisma.IntWithAggregatesFilter<"ProductSKUSnapshot"> | number
+  image?: Prisma.StringWithAggregatesFilter<"ProductSKUSnapshot"> | string
   version?: Prisma.IntWithAggregatesFilter<"ProductSKUSnapshot"> | number
   skuId?: Prisma.IntWithAggregatesFilter<"ProductSKUSnapshot"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ProductSKUSnapshot"> | Date | string
@@ -327,11 +320,11 @@ export type ProductSKUSnapshotCreateInput = {
   productName: string
   price: number
   skuValue: string
+  image: string
   version: number
   createdAt?: Date | string
   sku: Prisma.SKUCreateNestedOneWithoutProductSKUSnapshotsInput
   orderItems?: Prisma.OrderItemCreateNestedManyWithoutProductSKUSnapshotInput
-  image: Prisma.MediaCreateNestedOneWithoutProductSKUSnapShotInput
 }
 
 export type ProductSKUSnapshotUncheckedCreateInput = {
@@ -339,7 +332,7 @@ export type ProductSKUSnapshotUncheckedCreateInput = {
   productName: string
   price: number
   skuValue: string
-  imageId: number
+  image: string
   version: number
   skuId: number
   createdAt?: Date | string
@@ -350,11 +343,11 @@ export type ProductSKUSnapshotUpdateInput = {
   productName?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   skuValue?: Prisma.StringFieldUpdateOperationsInput | string
+  image?: Prisma.StringFieldUpdateOperationsInput | string
   version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sku?: Prisma.SKUUpdateOneRequiredWithoutProductSKUSnapshotsNestedInput
   orderItems?: Prisma.OrderItemUpdateManyWithoutProductSKUSnapshotNestedInput
-  image?: Prisma.MediaUpdateOneRequiredWithoutProductSKUSnapShotNestedInput
 }
 
 export type ProductSKUSnapshotUncheckedUpdateInput = {
@@ -362,7 +355,7 @@ export type ProductSKUSnapshotUncheckedUpdateInput = {
   productName?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   skuValue?: Prisma.StringFieldUpdateOperationsInput | string
-  imageId?: Prisma.IntFieldUpdateOperationsInput | number
+  image?: Prisma.StringFieldUpdateOperationsInput | string
   version?: Prisma.IntFieldUpdateOperationsInput | number
   skuId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -374,7 +367,7 @@ export type ProductSKUSnapshotCreateManyInput = {
   productName: string
   price: number
   skuValue: string
-  imageId: number
+  image: string
   version: number
   skuId: number
   createdAt?: Date | string
@@ -384,6 +377,7 @@ export type ProductSKUSnapshotUpdateManyMutationInput = {
   productName?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   skuValue?: Prisma.StringFieldUpdateOperationsInput | string
+  image?: Prisma.StringFieldUpdateOperationsInput | string
   version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -393,7 +387,7 @@ export type ProductSKUSnapshotUncheckedUpdateManyInput = {
   productName?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   skuValue?: Prisma.StringFieldUpdateOperationsInput | string
-  imageId?: Prisma.IntFieldUpdateOperationsInput | number
+  image?: Prisma.StringFieldUpdateOperationsInput | string
   version?: Prisma.IntFieldUpdateOperationsInput | number
   skuId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -419,7 +413,7 @@ export type ProductSKUSnapshotCountOrderByAggregateInput = {
   productName?: Prisma.SortOrder
   price?: Prisma.SortOrder
   skuValue?: Prisma.SortOrder
-  imageId?: Prisma.SortOrder
+  image?: Prisma.SortOrder
   version?: Prisma.SortOrder
   skuId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -428,7 +422,6 @@ export type ProductSKUSnapshotCountOrderByAggregateInput = {
 export type ProductSKUSnapshotAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   price?: Prisma.SortOrder
-  imageId?: Prisma.SortOrder
   version?: Prisma.SortOrder
   skuId?: Prisma.SortOrder
 }
@@ -438,7 +431,7 @@ export type ProductSKUSnapshotMaxOrderByAggregateInput = {
   productName?: Prisma.SortOrder
   price?: Prisma.SortOrder
   skuValue?: Prisma.SortOrder
-  imageId?: Prisma.SortOrder
+  image?: Prisma.SortOrder
   version?: Prisma.SortOrder
   skuId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -449,7 +442,7 @@ export type ProductSKUSnapshotMinOrderByAggregateInput = {
   productName?: Prisma.SortOrder
   price?: Prisma.SortOrder
   skuValue?: Prisma.SortOrder
-  imageId?: Prisma.SortOrder
+  image?: Prisma.SortOrder
   version?: Prisma.SortOrder
   skuId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -458,7 +451,6 @@ export type ProductSKUSnapshotMinOrderByAggregateInput = {
 export type ProductSKUSnapshotSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   price?: Prisma.SortOrder
-  imageId?: Prisma.SortOrder
   version?: Prisma.SortOrder
   skuId?: Prisma.SortOrder
 }
@@ -466,11 +458,6 @@ export type ProductSKUSnapshotSumOrderByAggregateInput = {
 export type ProductSKUSnapshotScalarRelationFilter = {
   is?: Prisma.ProductSKUSnapshotWhereInput
   isNot?: Prisma.ProductSKUSnapshotWhereInput
-}
-
-export type ProductSKUSnapshotNullableScalarRelationFilter = {
-  is?: Prisma.ProductSKUSnapshotWhereInput | null
-  isNot?: Prisma.ProductSKUSnapshotWhereInput | null
 }
 
 export type ProductSKUSnapshotCreateNestedManyWithoutSkuInput = {
@@ -529,46 +516,14 @@ export type ProductSKUSnapshotUpdateOneRequiredWithoutOrderItemsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProductSKUSnapshotUpdateToOneWithWhereWithoutOrderItemsInput, Prisma.ProductSKUSnapshotUpdateWithoutOrderItemsInput>, Prisma.ProductSKUSnapshotUncheckedUpdateWithoutOrderItemsInput>
 }
 
-export type ProductSKUSnapshotCreateNestedOneWithoutImageInput = {
-  create?: Prisma.XOR<Prisma.ProductSKUSnapshotCreateWithoutImageInput, Prisma.ProductSKUSnapshotUncheckedCreateWithoutImageInput>
-  connectOrCreate?: Prisma.ProductSKUSnapshotCreateOrConnectWithoutImageInput
-  connect?: Prisma.ProductSKUSnapshotWhereUniqueInput
-}
-
-export type ProductSKUSnapshotUncheckedCreateNestedOneWithoutImageInput = {
-  create?: Prisma.XOR<Prisma.ProductSKUSnapshotCreateWithoutImageInput, Prisma.ProductSKUSnapshotUncheckedCreateWithoutImageInput>
-  connectOrCreate?: Prisma.ProductSKUSnapshotCreateOrConnectWithoutImageInput
-  connect?: Prisma.ProductSKUSnapshotWhereUniqueInput
-}
-
-export type ProductSKUSnapshotUpdateOneWithoutImageNestedInput = {
-  create?: Prisma.XOR<Prisma.ProductSKUSnapshotCreateWithoutImageInput, Prisma.ProductSKUSnapshotUncheckedCreateWithoutImageInput>
-  connectOrCreate?: Prisma.ProductSKUSnapshotCreateOrConnectWithoutImageInput
-  upsert?: Prisma.ProductSKUSnapshotUpsertWithoutImageInput
-  disconnect?: Prisma.ProductSKUSnapshotWhereInput | boolean
-  delete?: Prisma.ProductSKUSnapshotWhereInput | boolean
-  connect?: Prisma.ProductSKUSnapshotWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductSKUSnapshotUpdateToOneWithWhereWithoutImageInput, Prisma.ProductSKUSnapshotUpdateWithoutImageInput>, Prisma.ProductSKUSnapshotUncheckedUpdateWithoutImageInput>
-}
-
-export type ProductSKUSnapshotUncheckedUpdateOneWithoutImageNestedInput = {
-  create?: Prisma.XOR<Prisma.ProductSKUSnapshotCreateWithoutImageInput, Prisma.ProductSKUSnapshotUncheckedCreateWithoutImageInput>
-  connectOrCreate?: Prisma.ProductSKUSnapshotCreateOrConnectWithoutImageInput
-  upsert?: Prisma.ProductSKUSnapshotUpsertWithoutImageInput
-  disconnect?: Prisma.ProductSKUSnapshotWhereInput | boolean
-  delete?: Prisma.ProductSKUSnapshotWhereInput | boolean
-  connect?: Prisma.ProductSKUSnapshotWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductSKUSnapshotUpdateToOneWithWhereWithoutImageInput, Prisma.ProductSKUSnapshotUpdateWithoutImageInput>, Prisma.ProductSKUSnapshotUncheckedUpdateWithoutImageInput>
-}
-
 export type ProductSKUSnapshotCreateWithoutSkuInput = {
   productName: string
   price: number
   skuValue: string
+  image: string
   version: number
   createdAt?: Date | string
   orderItems?: Prisma.OrderItemCreateNestedManyWithoutProductSKUSnapshotInput
-  image: Prisma.MediaCreateNestedOneWithoutProductSKUSnapShotInput
 }
 
 export type ProductSKUSnapshotUncheckedCreateWithoutSkuInput = {
@@ -576,7 +531,7 @@ export type ProductSKUSnapshotUncheckedCreateWithoutSkuInput = {
   productName: string
   price: number
   skuValue: string
-  imageId: number
+  image: string
   version: number
   createdAt?: Date | string
   orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutProductSKUSnapshotInput
@@ -616,7 +571,7 @@ export type ProductSKUSnapshotScalarWhereInput = {
   productName?: Prisma.StringFilter<"ProductSKUSnapshot"> | string
   price?: Prisma.FloatFilter<"ProductSKUSnapshot"> | number
   skuValue?: Prisma.StringFilter<"ProductSKUSnapshot"> | string
-  imageId?: Prisma.IntFilter<"ProductSKUSnapshot"> | number
+  image?: Prisma.StringFilter<"ProductSKUSnapshot"> | string
   version?: Prisma.IntFilter<"ProductSKUSnapshot"> | number
   skuId?: Prisma.IntFilter<"ProductSKUSnapshot"> | number
   createdAt?: Prisma.DateTimeFilter<"ProductSKUSnapshot"> | Date | string
@@ -626,10 +581,10 @@ export type ProductSKUSnapshotCreateWithoutOrderItemsInput = {
   productName: string
   price: number
   skuValue: string
+  image: string
   version: number
   createdAt?: Date | string
   sku: Prisma.SKUCreateNestedOneWithoutProductSKUSnapshotsInput
-  image: Prisma.MediaCreateNestedOneWithoutProductSKUSnapShotInput
 }
 
 export type ProductSKUSnapshotUncheckedCreateWithoutOrderItemsInput = {
@@ -637,7 +592,7 @@ export type ProductSKUSnapshotUncheckedCreateWithoutOrderItemsInput = {
   productName: string
   price: number
   skuValue: string
-  imageId: number
+  image: string
   version: number
   skuId: number
   createdAt?: Date | string
@@ -663,10 +618,10 @@ export type ProductSKUSnapshotUpdateWithoutOrderItemsInput = {
   productName?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   skuValue?: Prisma.StringFieldUpdateOperationsInput | string
+  image?: Prisma.StringFieldUpdateOperationsInput | string
   version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sku?: Prisma.SKUUpdateOneRequiredWithoutProductSKUSnapshotsNestedInput
-  image?: Prisma.MediaUpdateOneRequiredWithoutProductSKUSnapShotNestedInput
 }
 
 export type ProductSKUSnapshotUncheckedUpdateWithoutOrderItemsInput = {
@@ -674,68 +629,10 @@ export type ProductSKUSnapshotUncheckedUpdateWithoutOrderItemsInput = {
   productName?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   skuValue?: Prisma.StringFieldUpdateOperationsInput | string
-  imageId?: Prisma.IntFieldUpdateOperationsInput | number
+  image?: Prisma.StringFieldUpdateOperationsInput | string
   version?: Prisma.IntFieldUpdateOperationsInput | number
   skuId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type ProductSKUSnapshotCreateWithoutImageInput = {
-  productName: string
-  price: number
-  skuValue: string
-  version: number
-  createdAt?: Date | string
-  sku: Prisma.SKUCreateNestedOneWithoutProductSKUSnapshotsInput
-  orderItems?: Prisma.OrderItemCreateNestedManyWithoutProductSKUSnapshotInput
-}
-
-export type ProductSKUSnapshotUncheckedCreateWithoutImageInput = {
-  id?: number
-  productName: string
-  price: number
-  skuValue: string
-  version: number
-  skuId: number
-  createdAt?: Date | string
-  orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutProductSKUSnapshotInput
-}
-
-export type ProductSKUSnapshotCreateOrConnectWithoutImageInput = {
-  where: Prisma.ProductSKUSnapshotWhereUniqueInput
-  create: Prisma.XOR<Prisma.ProductSKUSnapshotCreateWithoutImageInput, Prisma.ProductSKUSnapshotUncheckedCreateWithoutImageInput>
-}
-
-export type ProductSKUSnapshotUpsertWithoutImageInput = {
-  update: Prisma.XOR<Prisma.ProductSKUSnapshotUpdateWithoutImageInput, Prisma.ProductSKUSnapshotUncheckedUpdateWithoutImageInput>
-  create: Prisma.XOR<Prisma.ProductSKUSnapshotCreateWithoutImageInput, Prisma.ProductSKUSnapshotUncheckedCreateWithoutImageInput>
-  where?: Prisma.ProductSKUSnapshotWhereInput
-}
-
-export type ProductSKUSnapshotUpdateToOneWithWhereWithoutImageInput = {
-  where?: Prisma.ProductSKUSnapshotWhereInput
-  data: Prisma.XOR<Prisma.ProductSKUSnapshotUpdateWithoutImageInput, Prisma.ProductSKUSnapshotUncheckedUpdateWithoutImageInput>
-}
-
-export type ProductSKUSnapshotUpdateWithoutImageInput = {
-  productName?: Prisma.StringFieldUpdateOperationsInput | string
-  price?: Prisma.FloatFieldUpdateOperationsInput | number
-  skuValue?: Prisma.StringFieldUpdateOperationsInput | string
-  version?: Prisma.IntFieldUpdateOperationsInput | number
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  sku?: Prisma.SKUUpdateOneRequiredWithoutProductSKUSnapshotsNestedInput
-  orderItems?: Prisma.OrderItemUpdateManyWithoutProductSKUSnapshotNestedInput
-}
-
-export type ProductSKUSnapshotUncheckedUpdateWithoutImageInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  productName?: Prisma.StringFieldUpdateOperationsInput | string
-  price?: Prisma.FloatFieldUpdateOperationsInput | number
-  skuValue?: Prisma.StringFieldUpdateOperationsInput | string
-  version?: Prisma.IntFieldUpdateOperationsInput | number
-  skuId?: Prisma.IntFieldUpdateOperationsInput | number
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutProductSKUSnapshotNestedInput
 }
 
 export type ProductSKUSnapshotCreateManySkuInput = {
@@ -743,7 +640,7 @@ export type ProductSKUSnapshotCreateManySkuInput = {
   productName: string
   price: number
   skuValue: string
-  imageId: number
+  image: string
   version: number
   createdAt?: Date | string
 }
@@ -752,10 +649,10 @@ export type ProductSKUSnapshotUpdateWithoutSkuInput = {
   productName?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   skuValue?: Prisma.StringFieldUpdateOperationsInput | string
+  image?: Prisma.StringFieldUpdateOperationsInput | string
   version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   orderItems?: Prisma.OrderItemUpdateManyWithoutProductSKUSnapshotNestedInput
-  image?: Prisma.MediaUpdateOneRequiredWithoutProductSKUSnapShotNestedInput
 }
 
 export type ProductSKUSnapshotUncheckedUpdateWithoutSkuInput = {
@@ -763,7 +660,7 @@ export type ProductSKUSnapshotUncheckedUpdateWithoutSkuInput = {
   productName?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   skuValue?: Prisma.StringFieldUpdateOperationsInput | string
-  imageId?: Prisma.IntFieldUpdateOperationsInput | number
+  image?: Prisma.StringFieldUpdateOperationsInput | string
   version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutProductSKUSnapshotNestedInput
@@ -774,7 +671,7 @@ export type ProductSKUSnapshotUncheckedUpdateManyWithoutSkuInput = {
   productName?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   skuValue?: Prisma.StringFieldUpdateOperationsInput | string
-  imageId?: Prisma.IntFieldUpdateOperationsInput | number
+  image?: Prisma.StringFieldUpdateOperationsInput | string
   version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -815,13 +712,12 @@ export type ProductSKUSnapshotSelect<ExtArgs extends runtime.Types.Extensions.In
   productName?: boolean
   price?: boolean
   skuValue?: boolean
-  imageId?: boolean
+  image?: boolean
   version?: boolean
   skuId?: boolean
   createdAt?: boolean
   sku?: boolean | Prisma.SKUDefaultArgs<ExtArgs>
   orderItems?: boolean | Prisma.ProductSKUSnapshot$orderItemsArgs<ExtArgs>
-  image?: boolean | Prisma.MediaDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.ProductSKUSnapshotCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["productSKUSnapshot"]>
 
@@ -830,12 +726,11 @@ export type ProductSKUSnapshotSelectCreateManyAndReturn<ExtArgs extends runtime.
   productName?: boolean
   price?: boolean
   skuValue?: boolean
-  imageId?: boolean
+  image?: boolean
   version?: boolean
   skuId?: boolean
   createdAt?: boolean
   sku?: boolean | Prisma.SKUDefaultArgs<ExtArgs>
-  image?: boolean | Prisma.MediaDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["productSKUSnapshot"]>
 
 export type ProductSKUSnapshotSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -843,12 +738,11 @@ export type ProductSKUSnapshotSelectUpdateManyAndReturn<ExtArgs extends runtime.
   productName?: boolean
   price?: boolean
   skuValue?: boolean
-  imageId?: boolean
+  image?: boolean
   version?: boolean
   skuId?: boolean
   createdAt?: boolean
   sku?: boolean | Prisma.SKUDefaultArgs<ExtArgs>
-  image?: boolean | Prisma.MediaDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["productSKUSnapshot"]>
 
 export type ProductSKUSnapshotSelectScalar = {
@@ -856,26 +750,23 @@ export type ProductSKUSnapshotSelectScalar = {
   productName?: boolean
   price?: boolean
   skuValue?: boolean
-  imageId?: boolean
+  image?: boolean
   version?: boolean
   skuId?: boolean
   createdAt?: boolean
 }
 
-export type ProductSKUSnapshotOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "productName" | "price" | "skuValue" | "imageId" | "version" | "skuId" | "createdAt", ExtArgs["result"]["productSKUSnapshot"]>
+export type ProductSKUSnapshotOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "productName" | "price" | "skuValue" | "image" | "version" | "skuId" | "createdAt", ExtArgs["result"]["productSKUSnapshot"]>
 export type ProductSKUSnapshotInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   sku?: boolean | Prisma.SKUDefaultArgs<ExtArgs>
   orderItems?: boolean | Prisma.ProductSKUSnapshot$orderItemsArgs<ExtArgs>
-  image?: boolean | Prisma.MediaDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.ProductSKUSnapshotCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ProductSKUSnapshotIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   sku?: boolean | Prisma.SKUDefaultArgs<ExtArgs>
-  image?: boolean | Prisma.MediaDefaultArgs<ExtArgs>
 }
 export type ProductSKUSnapshotIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   sku?: boolean | Prisma.SKUDefaultArgs<ExtArgs>
-  image?: boolean | Prisma.MediaDefaultArgs<ExtArgs>
 }
 
 export type $ProductSKUSnapshotPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -883,14 +774,13 @@ export type $ProductSKUSnapshotPayload<ExtArgs extends runtime.Types.Extensions.
   objects: {
     sku: Prisma.$SKUPayload<ExtArgs>
     orderItems: Prisma.$OrderItemPayload<ExtArgs>[]
-    image: Prisma.$MediaPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     productName: string
     price: number
     skuValue: string
-    imageId: number
+    image: string
     version: number
     skuId: number
     createdAt: Date
@@ -1290,7 +1180,6 @@ export interface Prisma__ProductSKUSnapshotClient<T, Null = never, ExtArgs exten
   readonly [Symbol.toStringTag]: "PrismaPromise"
   sku<T extends Prisma.SKUDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SKUDefaultArgs<ExtArgs>>): Prisma.Prisma__SKUClient<runtime.Types.Result.GetResult<Prisma.$SKUPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   orderItems<T extends Prisma.ProductSKUSnapshot$orderItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductSKUSnapshot$orderItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  image<T extends Prisma.MediaDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MediaDefaultArgs<ExtArgs>>): Prisma.Prisma__MediaClient<runtime.Types.Result.GetResult<Prisma.$MediaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1324,7 +1213,7 @@ export interface ProductSKUSnapshotFieldRefs {
   readonly productName: Prisma.FieldRef<"ProductSKUSnapshot", 'String'>
   readonly price: Prisma.FieldRef<"ProductSKUSnapshot", 'Float'>
   readonly skuValue: Prisma.FieldRef<"ProductSKUSnapshot", 'String'>
-  readonly imageId: Prisma.FieldRef<"ProductSKUSnapshot", 'Int'>
+  readonly image: Prisma.FieldRef<"ProductSKUSnapshot", 'String'>
   readonly version: Prisma.FieldRef<"ProductSKUSnapshot", 'Int'>
   readonly skuId: Prisma.FieldRef<"ProductSKUSnapshot", 'Int'>
   readonly createdAt: Prisma.FieldRef<"ProductSKUSnapshot", 'DateTime'>
