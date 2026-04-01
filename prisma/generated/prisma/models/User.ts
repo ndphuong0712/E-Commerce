@@ -280,7 +280,7 @@ export type UserWhereInput = {
   devices?: Prisma.DeviceListRelationFilter
   addresses?: Prisma.AddressListRelationFilter
   shops?: Prisma.ShopListRelationFilter
-  shopEmployees?: Prisma.ShopEmployeeListRelationFilter
+  shopMembers?: Prisma.ShopMemberListRelationFilter
   createdProducts?: Prisma.ProductListRelationFilter
   updatedProducts?: Prisma.ProductListRelationFilter
   createdVariants?: Prisma.VariantListRelationFilter
@@ -312,7 +312,7 @@ export type UserOrderByWithRelationInput = {
   devices?: Prisma.DeviceOrderByRelationAggregateInput
   addresses?: Prisma.AddressOrderByRelationAggregateInput
   shops?: Prisma.ShopOrderByRelationAggregateInput
-  shopEmployees?: Prisma.ShopEmployeeOrderByRelationAggregateInput
+  shopMembers?: Prisma.ShopMemberOrderByRelationAggregateInput
   createdProducts?: Prisma.ProductOrderByRelationAggregateInput
   updatedProducts?: Prisma.ProductOrderByRelationAggregateInput
   createdVariants?: Prisma.VariantOrderByRelationAggregateInput
@@ -347,7 +347,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   devices?: Prisma.DeviceListRelationFilter
   addresses?: Prisma.AddressListRelationFilter
   shops?: Prisma.ShopListRelationFilter
-  shopEmployees?: Prisma.ShopEmployeeListRelationFilter
+  shopMembers?: Prisma.ShopMemberListRelationFilter
   createdProducts?: Prisma.ProductListRelationFilter
   updatedProducts?: Prisma.ProductListRelationFilter
   createdVariants?: Prisma.VariantListRelationFilter
@@ -415,7 +415,7 @@ export type UserCreateInput = {
   devices?: Prisma.DeviceCreateNestedManyWithoutUserInput
   addresses?: Prisma.AddressCreateNestedManyWithoutUserInput
   shops?: Prisma.ShopCreateNestedManyWithoutOwnerInput
-  shopEmployees?: Prisma.ShopEmployeeCreateNestedManyWithoutEmployeeInput
+  shopMembers?: Prisma.ShopMemberCreateNestedManyWithoutEmployeeInput
   createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductCreateNestedManyWithoutUpdatedByInput
   createdVariants?: Prisma.VariantCreateNestedManyWithoutCreatedByInput
@@ -446,7 +446,7 @@ export type UserUncheckedCreateInput = {
   devices?: Prisma.DeviceUncheckedCreateNestedManyWithoutUserInput
   addresses?: Prisma.AddressUncheckedCreateNestedManyWithoutUserInput
   shops?: Prisma.ShopUncheckedCreateNestedManyWithoutOwnerInput
-  shopEmployees?: Prisma.ShopEmployeeUncheckedCreateNestedManyWithoutEmployeeInput
+  shopMembers?: Prisma.ShopMemberUncheckedCreateNestedManyWithoutEmployeeInput
   createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutUpdatedByInput
   createdVariants?: Prisma.VariantUncheckedCreateNestedManyWithoutCreatedByInput
@@ -476,7 +476,7 @@ export type UserUpdateInput = {
   devices?: Prisma.DeviceUpdateManyWithoutUserNestedInput
   addresses?: Prisma.AddressUpdateManyWithoutUserNestedInput
   shops?: Prisma.ShopUpdateManyWithoutOwnerNestedInput
-  shopEmployees?: Prisma.ShopEmployeeUpdateManyWithoutEmployeeNestedInput
+  shopMembers?: Prisma.ShopMemberUpdateManyWithoutEmployeeNestedInput
   createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUpdateManyWithoutUpdatedByNestedInput
   createdVariants?: Prisma.VariantUpdateManyWithoutCreatedByNestedInput
@@ -507,7 +507,7 @@ export type UserUncheckedUpdateInput = {
   devices?: Prisma.DeviceUncheckedUpdateManyWithoutUserNestedInput
   addresses?: Prisma.AddressUncheckedUpdateManyWithoutUserNestedInput
   shops?: Prisma.ShopUncheckedUpdateManyWithoutOwnerNestedInput
-  shopEmployees?: Prisma.ShopEmployeeUncheckedUpdateManyWithoutEmployeeNestedInput
+  shopMembers?: Prisma.ShopMemberUncheckedUpdateManyWithoutEmployeeNestedInput
   createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUncheckedUpdateManyWithoutUpdatedByNestedInput
   createdVariants?: Prisma.VariantUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -727,18 +727,18 @@ export type UserUpdateOneRequiredWithoutShopsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutShopsInput, Prisma.UserUpdateWithoutShopsInput>, Prisma.UserUncheckedUpdateWithoutShopsInput>
 }
 
-export type UserCreateNestedOneWithoutShopEmployeesInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutShopEmployeesInput, Prisma.UserUncheckedCreateWithoutShopEmployeesInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutShopEmployeesInput
+export type UserCreateNestedOneWithoutShopMembersInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutShopMembersInput, Prisma.UserUncheckedCreateWithoutShopMembersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutShopMembersInput
   connect?: Prisma.UserWhereUniqueInput
 }
 
-export type UserUpdateOneRequiredWithoutShopEmployeesNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutShopEmployeesInput, Prisma.UserUncheckedCreateWithoutShopEmployeesInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutShopEmployeesInput
-  upsert?: Prisma.UserUpsertWithoutShopEmployeesInput
+export type UserUpdateOneRequiredWithoutShopMembersNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutShopMembersInput, Prisma.UserUncheckedCreateWithoutShopMembersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutShopMembersInput
+  upsert?: Prisma.UserUpsertWithoutShopMembersInput
   connect?: Prisma.UserWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutShopEmployeesInput, Prisma.UserUpdateWithoutShopEmployeesInput>, Prisma.UserUncheckedUpdateWithoutShopEmployeesInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutShopMembersInput, Prisma.UserUpdateWithoutShopMembersInput>, Prisma.UserUncheckedUpdateWithoutShopMembersInput>
 }
 
 export type UserCreateNestedOneWithoutCreatedProductsInput = {
@@ -923,7 +923,7 @@ export type UserCreateWithoutRoleInput = {
   devices?: Prisma.DeviceCreateNestedManyWithoutUserInput
   addresses?: Prisma.AddressCreateNestedManyWithoutUserInput
   shops?: Prisma.ShopCreateNestedManyWithoutOwnerInput
-  shopEmployees?: Prisma.ShopEmployeeCreateNestedManyWithoutEmployeeInput
+  shopMembers?: Prisma.ShopMemberCreateNestedManyWithoutEmployeeInput
   createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductCreateNestedManyWithoutUpdatedByInput
   createdVariants?: Prisma.VariantCreateNestedManyWithoutCreatedByInput
@@ -953,7 +953,7 @@ export type UserUncheckedCreateWithoutRoleInput = {
   devices?: Prisma.DeviceUncheckedCreateNestedManyWithoutUserInput
   addresses?: Prisma.AddressUncheckedCreateNestedManyWithoutUserInput
   shops?: Prisma.ShopUncheckedCreateNestedManyWithoutOwnerInput
-  shopEmployees?: Prisma.ShopEmployeeUncheckedCreateNestedManyWithoutEmployeeInput
+  shopMembers?: Prisma.ShopMemberUncheckedCreateNestedManyWithoutEmployeeInput
   createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutUpdatedByInput
   createdVariants?: Prisma.VariantUncheckedCreateNestedManyWithoutCreatedByInput
@@ -1026,7 +1026,7 @@ export type UserCreateWithoutDevicesInput = {
   role: Prisma.RoleCreateNestedOneWithoutUserInput
   addresses?: Prisma.AddressCreateNestedManyWithoutUserInput
   shops?: Prisma.ShopCreateNestedManyWithoutOwnerInput
-  shopEmployees?: Prisma.ShopEmployeeCreateNestedManyWithoutEmployeeInput
+  shopMembers?: Prisma.ShopMemberCreateNestedManyWithoutEmployeeInput
   createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductCreateNestedManyWithoutUpdatedByInput
   createdVariants?: Prisma.VariantCreateNestedManyWithoutCreatedByInput
@@ -1056,7 +1056,7 @@ export type UserUncheckedCreateWithoutDevicesInput = {
   deletedAt?: Date | string | null
   addresses?: Prisma.AddressUncheckedCreateNestedManyWithoutUserInput
   shops?: Prisma.ShopUncheckedCreateNestedManyWithoutOwnerInput
-  shopEmployees?: Prisma.ShopEmployeeUncheckedCreateNestedManyWithoutEmployeeInput
+  shopMembers?: Prisma.ShopMemberUncheckedCreateNestedManyWithoutEmployeeInput
   createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutUpdatedByInput
   createdVariants?: Prisma.VariantUncheckedCreateNestedManyWithoutCreatedByInput
@@ -1101,7 +1101,7 @@ export type UserUpdateWithoutDevicesInput = {
   role?: Prisma.RoleUpdateOneRequiredWithoutUserNestedInput
   addresses?: Prisma.AddressUpdateManyWithoutUserNestedInput
   shops?: Prisma.ShopUpdateManyWithoutOwnerNestedInput
-  shopEmployees?: Prisma.ShopEmployeeUpdateManyWithoutEmployeeNestedInput
+  shopMembers?: Prisma.ShopMemberUpdateManyWithoutEmployeeNestedInput
   createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUpdateManyWithoutUpdatedByNestedInput
   createdVariants?: Prisma.VariantUpdateManyWithoutCreatedByNestedInput
@@ -1131,7 +1131,7 @@ export type UserUncheckedUpdateWithoutDevicesInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   addresses?: Prisma.AddressUncheckedUpdateManyWithoutUserNestedInput
   shops?: Prisma.ShopUncheckedUpdateManyWithoutOwnerNestedInput
-  shopEmployees?: Prisma.ShopEmployeeUncheckedUpdateManyWithoutEmployeeNestedInput
+  shopMembers?: Prisma.ShopMemberUncheckedUpdateManyWithoutEmployeeNestedInput
   createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUncheckedUpdateManyWithoutUpdatedByNestedInput
   createdVariants?: Prisma.VariantUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -1160,7 +1160,7 @@ export type UserCreateWithoutAddressesInput = {
   role: Prisma.RoleCreateNestedOneWithoutUserInput
   devices?: Prisma.DeviceCreateNestedManyWithoutUserInput
   shops?: Prisma.ShopCreateNestedManyWithoutOwnerInput
-  shopEmployees?: Prisma.ShopEmployeeCreateNestedManyWithoutEmployeeInput
+  shopMembers?: Prisma.ShopMemberCreateNestedManyWithoutEmployeeInput
   createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductCreateNestedManyWithoutUpdatedByInput
   createdVariants?: Prisma.VariantCreateNestedManyWithoutCreatedByInput
@@ -1190,7 +1190,7 @@ export type UserUncheckedCreateWithoutAddressesInput = {
   deletedAt?: Date | string | null
   devices?: Prisma.DeviceUncheckedCreateNestedManyWithoutUserInput
   shops?: Prisma.ShopUncheckedCreateNestedManyWithoutOwnerInput
-  shopEmployees?: Prisma.ShopEmployeeUncheckedCreateNestedManyWithoutEmployeeInput
+  shopMembers?: Prisma.ShopMemberUncheckedCreateNestedManyWithoutEmployeeInput
   createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutUpdatedByInput
   createdVariants?: Prisma.VariantUncheckedCreateNestedManyWithoutCreatedByInput
@@ -1235,7 +1235,7 @@ export type UserUpdateWithoutAddressesInput = {
   role?: Prisma.RoleUpdateOneRequiredWithoutUserNestedInput
   devices?: Prisma.DeviceUpdateManyWithoutUserNestedInput
   shops?: Prisma.ShopUpdateManyWithoutOwnerNestedInput
-  shopEmployees?: Prisma.ShopEmployeeUpdateManyWithoutEmployeeNestedInput
+  shopMembers?: Prisma.ShopMemberUpdateManyWithoutEmployeeNestedInput
   createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUpdateManyWithoutUpdatedByNestedInput
   createdVariants?: Prisma.VariantUpdateManyWithoutCreatedByNestedInput
@@ -1265,7 +1265,7 @@ export type UserUncheckedUpdateWithoutAddressesInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   devices?: Prisma.DeviceUncheckedUpdateManyWithoutUserNestedInput
   shops?: Prisma.ShopUncheckedUpdateManyWithoutOwnerNestedInput
-  shopEmployees?: Prisma.ShopEmployeeUncheckedUpdateManyWithoutEmployeeNestedInput
+  shopMembers?: Prisma.ShopMemberUncheckedUpdateManyWithoutEmployeeNestedInput
   createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUncheckedUpdateManyWithoutUpdatedByNestedInput
   createdVariants?: Prisma.VariantUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -1294,7 +1294,7 @@ export type UserCreateWithoutShopsInput = {
   role: Prisma.RoleCreateNestedOneWithoutUserInput
   devices?: Prisma.DeviceCreateNestedManyWithoutUserInput
   addresses?: Prisma.AddressCreateNestedManyWithoutUserInput
-  shopEmployees?: Prisma.ShopEmployeeCreateNestedManyWithoutEmployeeInput
+  shopMembers?: Prisma.ShopMemberCreateNestedManyWithoutEmployeeInput
   createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductCreateNestedManyWithoutUpdatedByInput
   createdVariants?: Prisma.VariantCreateNestedManyWithoutCreatedByInput
@@ -1324,7 +1324,7 @@ export type UserUncheckedCreateWithoutShopsInput = {
   deletedAt?: Date | string | null
   devices?: Prisma.DeviceUncheckedCreateNestedManyWithoutUserInput
   addresses?: Prisma.AddressUncheckedCreateNestedManyWithoutUserInput
-  shopEmployees?: Prisma.ShopEmployeeUncheckedCreateNestedManyWithoutEmployeeInput
+  shopMembers?: Prisma.ShopMemberUncheckedCreateNestedManyWithoutEmployeeInput
   createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutUpdatedByInput
   createdVariants?: Prisma.VariantUncheckedCreateNestedManyWithoutCreatedByInput
@@ -1369,7 +1369,7 @@ export type UserUpdateWithoutShopsInput = {
   role?: Prisma.RoleUpdateOneRequiredWithoutUserNestedInput
   devices?: Prisma.DeviceUpdateManyWithoutUserNestedInput
   addresses?: Prisma.AddressUpdateManyWithoutUserNestedInput
-  shopEmployees?: Prisma.ShopEmployeeUpdateManyWithoutEmployeeNestedInput
+  shopMembers?: Prisma.ShopMemberUpdateManyWithoutEmployeeNestedInput
   createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUpdateManyWithoutUpdatedByNestedInput
   createdVariants?: Prisma.VariantUpdateManyWithoutCreatedByNestedInput
@@ -1399,7 +1399,7 @@ export type UserUncheckedUpdateWithoutShopsInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   devices?: Prisma.DeviceUncheckedUpdateManyWithoutUserNestedInput
   addresses?: Prisma.AddressUncheckedUpdateManyWithoutUserNestedInput
-  shopEmployees?: Prisma.ShopEmployeeUncheckedUpdateManyWithoutEmployeeNestedInput
+  shopMembers?: Prisma.ShopMemberUncheckedUpdateManyWithoutEmployeeNestedInput
   createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUncheckedUpdateManyWithoutUpdatedByNestedInput
   createdVariants?: Prisma.VariantUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -1414,7 +1414,7 @@ export type UserUncheckedUpdateWithoutShopsInput = {
   messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
-export type UserCreateWithoutShopEmployeesInput = {
+export type UserCreateWithoutShopMembersInput = {
   email: string
   name: string
   password: string
@@ -1443,7 +1443,7 @@ export type UserCreateWithoutShopEmployeesInput = {
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
 }
 
-export type UserUncheckedCreateWithoutShopEmployeesInput = {
+export type UserUncheckedCreateWithoutShopMembersInput = {
   id?: number
   email: string
   name: string
@@ -1473,23 +1473,23 @@ export type UserUncheckedCreateWithoutShopEmployeesInput = {
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
-export type UserCreateOrConnectWithoutShopEmployeesInput = {
+export type UserCreateOrConnectWithoutShopMembersInput = {
   where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutShopEmployeesInput, Prisma.UserUncheckedCreateWithoutShopEmployeesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutShopMembersInput, Prisma.UserUncheckedCreateWithoutShopMembersInput>
 }
 
-export type UserUpsertWithoutShopEmployeesInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutShopEmployeesInput, Prisma.UserUncheckedUpdateWithoutShopEmployeesInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutShopEmployeesInput, Prisma.UserUncheckedCreateWithoutShopEmployeesInput>
+export type UserUpsertWithoutShopMembersInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutShopMembersInput, Prisma.UserUncheckedUpdateWithoutShopMembersInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutShopMembersInput, Prisma.UserUncheckedCreateWithoutShopMembersInput>
   where?: Prisma.UserWhereInput
 }
 
-export type UserUpdateToOneWithWhereWithoutShopEmployeesInput = {
+export type UserUpdateToOneWithWhereWithoutShopMembersInput = {
   where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutShopEmployeesInput, Prisma.UserUncheckedUpdateWithoutShopEmployeesInput>
+  data: Prisma.XOR<Prisma.UserUpdateWithoutShopMembersInput, Prisma.UserUncheckedUpdateWithoutShopMembersInput>
 }
 
-export type UserUpdateWithoutShopEmployeesInput = {
+export type UserUpdateWithoutShopMembersInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1518,7 +1518,7 @@ export type UserUpdateWithoutShopEmployeesInput = {
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
 }
 
-export type UserUncheckedUpdateWithoutShopEmployeesInput = {
+export type UserUncheckedUpdateWithoutShopMembersInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   email?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1563,7 +1563,7 @@ export type UserCreateWithoutCreatedProductsInput = {
   devices?: Prisma.DeviceCreateNestedManyWithoutUserInput
   addresses?: Prisma.AddressCreateNestedManyWithoutUserInput
   shops?: Prisma.ShopCreateNestedManyWithoutOwnerInput
-  shopEmployees?: Prisma.ShopEmployeeCreateNestedManyWithoutEmployeeInput
+  shopMembers?: Prisma.ShopMemberCreateNestedManyWithoutEmployeeInput
   updatedProducts?: Prisma.ProductCreateNestedManyWithoutUpdatedByInput
   createdVariants?: Prisma.VariantCreateNestedManyWithoutCreatedByInput
   updatedVariants?: Prisma.VariantCreateNestedManyWithoutUpdatedByInput
@@ -1593,7 +1593,7 @@ export type UserUncheckedCreateWithoutCreatedProductsInput = {
   devices?: Prisma.DeviceUncheckedCreateNestedManyWithoutUserInput
   addresses?: Prisma.AddressUncheckedCreateNestedManyWithoutUserInput
   shops?: Prisma.ShopUncheckedCreateNestedManyWithoutOwnerInput
-  shopEmployees?: Prisma.ShopEmployeeUncheckedCreateNestedManyWithoutEmployeeInput
+  shopMembers?: Prisma.ShopMemberUncheckedCreateNestedManyWithoutEmployeeInput
   updatedProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutUpdatedByInput
   createdVariants?: Prisma.VariantUncheckedCreateNestedManyWithoutCreatedByInput
   updatedVariants?: Prisma.VariantUncheckedCreateNestedManyWithoutUpdatedByInput
@@ -1627,7 +1627,7 @@ export type UserCreateWithoutUpdatedProductsInput = {
   devices?: Prisma.DeviceCreateNestedManyWithoutUserInput
   addresses?: Prisma.AddressCreateNestedManyWithoutUserInput
   shops?: Prisma.ShopCreateNestedManyWithoutOwnerInput
-  shopEmployees?: Prisma.ShopEmployeeCreateNestedManyWithoutEmployeeInput
+  shopMembers?: Prisma.ShopMemberCreateNestedManyWithoutEmployeeInput
   createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput
   createdVariants?: Prisma.VariantCreateNestedManyWithoutCreatedByInput
   updatedVariants?: Prisma.VariantCreateNestedManyWithoutUpdatedByInput
@@ -1657,7 +1657,7 @@ export type UserUncheckedCreateWithoutUpdatedProductsInput = {
   devices?: Prisma.DeviceUncheckedCreateNestedManyWithoutUserInput
   addresses?: Prisma.AddressUncheckedCreateNestedManyWithoutUserInput
   shops?: Prisma.ShopUncheckedCreateNestedManyWithoutOwnerInput
-  shopEmployees?: Prisma.ShopEmployeeUncheckedCreateNestedManyWithoutEmployeeInput
+  shopMembers?: Prisma.ShopMemberUncheckedCreateNestedManyWithoutEmployeeInput
   createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput
   createdVariants?: Prisma.VariantUncheckedCreateNestedManyWithoutCreatedByInput
   updatedVariants?: Prisma.VariantUncheckedCreateNestedManyWithoutUpdatedByInput
@@ -1702,7 +1702,7 @@ export type UserUpdateWithoutCreatedProductsInput = {
   devices?: Prisma.DeviceUpdateManyWithoutUserNestedInput
   addresses?: Prisma.AddressUpdateManyWithoutUserNestedInput
   shops?: Prisma.ShopUpdateManyWithoutOwnerNestedInput
-  shopEmployees?: Prisma.ShopEmployeeUpdateManyWithoutEmployeeNestedInput
+  shopMembers?: Prisma.ShopMemberUpdateManyWithoutEmployeeNestedInput
   updatedProducts?: Prisma.ProductUpdateManyWithoutUpdatedByNestedInput
   createdVariants?: Prisma.VariantUpdateManyWithoutCreatedByNestedInput
   updatedVariants?: Prisma.VariantUpdateManyWithoutUpdatedByNestedInput
@@ -1732,7 +1732,7 @@ export type UserUncheckedUpdateWithoutCreatedProductsInput = {
   devices?: Prisma.DeviceUncheckedUpdateManyWithoutUserNestedInput
   addresses?: Prisma.AddressUncheckedUpdateManyWithoutUserNestedInput
   shops?: Prisma.ShopUncheckedUpdateManyWithoutOwnerNestedInput
-  shopEmployees?: Prisma.ShopEmployeeUncheckedUpdateManyWithoutEmployeeNestedInput
+  shopMembers?: Prisma.ShopMemberUncheckedUpdateManyWithoutEmployeeNestedInput
   updatedProducts?: Prisma.ProductUncheckedUpdateManyWithoutUpdatedByNestedInput
   createdVariants?: Prisma.VariantUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedVariants?: Prisma.VariantUncheckedUpdateManyWithoutUpdatedByNestedInput
@@ -1772,7 +1772,7 @@ export type UserUpdateWithoutUpdatedProductsInput = {
   devices?: Prisma.DeviceUpdateManyWithoutUserNestedInput
   addresses?: Prisma.AddressUpdateManyWithoutUserNestedInput
   shops?: Prisma.ShopUpdateManyWithoutOwnerNestedInput
-  shopEmployees?: Prisma.ShopEmployeeUpdateManyWithoutEmployeeNestedInput
+  shopMembers?: Prisma.ShopMemberUpdateManyWithoutEmployeeNestedInput
   createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput
   createdVariants?: Prisma.VariantUpdateManyWithoutCreatedByNestedInput
   updatedVariants?: Prisma.VariantUpdateManyWithoutUpdatedByNestedInput
@@ -1802,7 +1802,7 @@ export type UserUncheckedUpdateWithoutUpdatedProductsInput = {
   devices?: Prisma.DeviceUncheckedUpdateManyWithoutUserNestedInput
   addresses?: Prisma.AddressUncheckedUpdateManyWithoutUserNestedInput
   shops?: Prisma.ShopUncheckedUpdateManyWithoutOwnerNestedInput
-  shopEmployees?: Prisma.ShopEmployeeUncheckedUpdateManyWithoutEmployeeNestedInput
+  shopMembers?: Prisma.ShopMemberUncheckedUpdateManyWithoutEmployeeNestedInput
   createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput
   createdVariants?: Prisma.VariantUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedVariants?: Prisma.VariantUncheckedUpdateManyWithoutUpdatedByNestedInput
@@ -1831,7 +1831,7 @@ export type UserCreateWithoutCreatedVariantsInput = {
   devices?: Prisma.DeviceCreateNestedManyWithoutUserInput
   addresses?: Prisma.AddressCreateNestedManyWithoutUserInput
   shops?: Prisma.ShopCreateNestedManyWithoutOwnerInput
-  shopEmployees?: Prisma.ShopEmployeeCreateNestedManyWithoutEmployeeInput
+  shopMembers?: Prisma.ShopMemberCreateNestedManyWithoutEmployeeInput
   createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductCreateNestedManyWithoutUpdatedByInput
   updatedVariants?: Prisma.VariantCreateNestedManyWithoutUpdatedByInput
@@ -1861,7 +1861,7 @@ export type UserUncheckedCreateWithoutCreatedVariantsInput = {
   devices?: Prisma.DeviceUncheckedCreateNestedManyWithoutUserInput
   addresses?: Prisma.AddressUncheckedCreateNestedManyWithoutUserInput
   shops?: Prisma.ShopUncheckedCreateNestedManyWithoutOwnerInput
-  shopEmployees?: Prisma.ShopEmployeeUncheckedCreateNestedManyWithoutEmployeeInput
+  shopMembers?: Prisma.ShopMemberUncheckedCreateNestedManyWithoutEmployeeInput
   createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutUpdatedByInput
   updatedVariants?: Prisma.VariantUncheckedCreateNestedManyWithoutUpdatedByInput
@@ -1895,7 +1895,7 @@ export type UserCreateWithoutUpdatedVariantsInput = {
   devices?: Prisma.DeviceCreateNestedManyWithoutUserInput
   addresses?: Prisma.AddressCreateNestedManyWithoutUserInput
   shops?: Prisma.ShopCreateNestedManyWithoutOwnerInput
-  shopEmployees?: Prisma.ShopEmployeeCreateNestedManyWithoutEmployeeInput
+  shopMembers?: Prisma.ShopMemberCreateNestedManyWithoutEmployeeInput
   createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductCreateNestedManyWithoutUpdatedByInput
   createdVariants?: Prisma.VariantCreateNestedManyWithoutCreatedByInput
@@ -1925,7 +1925,7 @@ export type UserUncheckedCreateWithoutUpdatedVariantsInput = {
   devices?: Prisma.DeviceUncheckedCreateNestedManyWithoutUserInput
   addresses?: Prisma.AddressUncheckedCreateNestedManyWithoutUserInput
   shops?: Prisma.ShopUncheckedCreateNestedManyWithoutOwnerInput
-  shopEmployees?: Prisma.ShopEmployeeUncheckedCreateNestedManyWithoutEmployeeInput
+  shopMembers?: Prisma.ShopMemberUncheckedCreateNestedManyWithoutEmployeeInput
   createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutUpdatedByInput
   createdVariants?: Prisma.VariantUncheckedCreateNestedManyWithoutCreatedByInput
@@ -1970,7 +1970,7 @@ export type UserUpdateWithoutCreatedVariantsInput = {
   devices?: Prisma.DeviceUpdateManyWithoutUserNestedInput
   addresses?: Prisma.AddressUpdateManyWithoutUserNestedInput
   shops?: Prisma.ShopUpdateManyWithoutOwnerNestedInput
-  shopEmployees?: Prisma.ShopEmployeeUpdateManyWithoutEmployeeNestedInput
+  shopMembers?: Prisma.ShopMemberUpdateManyWithoutEmployeeNestedInput
   createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUpdateManyWithoutUpdatedByNestedInput
   updatedVariants?: Prisma.VariantUpdateManyWithoutUpdatedByNestedInput
@@ -2000,7 +2000,7 @@ export type UserUncheckedUpdateWithoutCreatedVariantsInput = {
   devices?: Prisma.DeviceUncheckedUpdateManyWithoutUserNestedInput
   addresses?: Prisma.AddressUncheckedUpdateManyWithoutUserNestedInput
   shops?: Prisma.ShopUncheckedUpdateManyWithoutOwnerNestedInput
-  shopEmployees?: Prisma.ShopEmployeeUncheckedUpdateManyWithoutEmployeeNestedInput
+  shopMembers?: Prisma.ShopMemberUncheckedUpdateManyWithoutEmployeeNestedInput
   createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUncheckedUpdateManyWithoutUpdatedByNestedInput
   updatedVariants?: Prisma.VariantUncheckedUpdateManyWithoutUpdatedByNestedInput
@@ -2040,7 +2040,7 @@ export type UserUpdateWithoutUpdatedVariantsInput = {
   devices?: Prisma.DeviceUpdateManyWithoutUserNestedInput
   addresses?: Prisma.AddressUpdateManyWithoutUserNestedInput
   shops?: Prisma.ShopUpdateManyWithoutOwnerNestedInput
-  shopEmployees?: Prisma.ShopEmployeeUpdateManyWithoutEmployeeNestedInput
+  shopMembers?: Prisma.ShopMemberUpdateManyWithoutEmployeeNestedInput
   createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUpdateManyWithoutUpdatedByNestedInput
   createdVariants?: Prisma.VariantUpdateManyWithoutCreatedByNestedInput
@@ -2070,7 +2070,7 @@ export type UserUncheckedUpdateWithoutUpdatedVariantsInput = {
   devices?: Prisma.DeviceUncheckedUpdateManyWithoutUserNestedInput
   addresses?: Prisma.AddressUncheckedUpdateManyWithoutUserNestedInput
   shops?: Prisma.ShopUncheckedUpdateManyWithoutOwnerNestedInput
-  shopEmployees?: Prisma.ShopEmployeeUncheckedUpdateManyWithoutEmployeeNestedInput
+  shopMembers?: Prisma.ShopMemberUncheckedUpdateManyWithoutEmployeeNestedInput
   createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUncheckedUpdateManyWithoutUpdatedByNestedInput
   createdVariants?: Prisma.VariantUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -2099,7 +2099,7 @@ export type UserCreateWithoutCreatedVariantOptionsInput = {
   devices?: Prisma.DeviceCreateNestedManyWithoutUserInput
   addresses?: Prisma.AddressCreateNestedManyWithoutUserInput
   shops?: Prisma.ShopCreateNestedManyWithoutOwnerInput
-  shopEmployees?: Prisma.ShopEmployeeCreateNestedManyWithoutEmployeeInput
+  shopMembers?: Prisma.ShopMemberCreateNestedManyWithoutEmployeeInput
   createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductCreateNestedManyWithoutUpdatedByInput
   createdVariants?: Prisma.VariantCreateNestedManyWithoutCreatedByInput
@@ -2129,7 +2129,7 @@ export type UserUncheckedCreateWithoutCreatedVariantOptionsInput = {
   devices?: Prisma.DeviceUncheckedCreateNestedManyWithoutUserInput
   addresses?: Prisma.AddressUncheckedCreateNestedManyWithoutUserInput
   shops?: Prisma.ShopUncheckedCreateNestedManyWithoutOwnerInput
-  shopEmployees?: Prisma.ShopEmployeeUncheckedCreateNestedManyWithoutEmployeeInput
+  shopMembers?: Prisma.ShopMemberUncheckedCreateNestedManyWithoutEmployeeInput
   createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutUpdatedByInput
   createdVariants?: Prisma.VariantUncheckedCreateNestedManyWithoutCreatedByInput
@@ -2163,7 +2163,7 @@ export type UserCreateWithoutUpdatedVariantOptionsInput = {
   devices?: Prisma.DeviceCreateNestedManyWithoutUserInput
   addresses?: Prisma.AddressCreateNestedManyWithoutUserInput
   shops?: Prisma.ShopCreateNestedManyWithoutOwnerInput
-  shopEmployees?: Prisma.ShopEmployeeCreateNestedManyWithoutEmployeeInput
+  shopMembers?: Prisma.ShopMemberCreateNestedManyWithoutEmployeeInput
   createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductCreateNestedManyWithoutUpdatedByInput
   createdVariants?: Prisma.VariantCreateNestedManyWithoutCreatedByInput
@@ -2193,7 +2193,7 @@ export type UserUncheckedCreateWithoutUpdatedVariantOptionsInput = {
   devices?: Prisma.DeviceUncheckedCreateNestedManyWithoutUserInput
   addresses?: Prisma.AddressUncheckedCreateNestedManyWithoutUserInput
   shops?: Prisma.ShopUncheckedCreateNestedManyWithoutOwnerInput
-  shopEmployees?: Prisma.ShopEmployeeUncheckedCreateNestedManyWithoutEmployeeInput
+  shopMembers?: Prisma.ShopMemberUncheckedCreateNestedManyWithoutEmployeeInput
   createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutUpdatedByInput
   createdVariants?: Prisma.VariantUncheckedCreateNestedManyWithoutCreatedByInput
@@ -2238,7 +2238,7 @@ export type UserUpdateWithoutCreatedVariantOptionsInput = {
   devices?: Prisma.DeviceUpdateManyWithoutUserNestedInput
   addresses?: Prisma.AddressUpdateManyWithoutUserNestedInput
   shops?: Prisma.ShopUpdateManyWithoutOwnerNestedInput
-  shopEmployees?: Prisma.ShopEmployeeUpdateManyWithoutEmployeeNestedInput
+  shopMembers?: Prisma.ShopMemberUpdateManyWithoutEmployeeNestedInput
   createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUpdateManyWithoutUpdatedByNestedInput
   createdVariants?: Prisma.VariantUpdateManyWithoutCreatedByNestedInput
@@ -2268,7 +2268,7 @@ export type UserUncheckedUpdateWithoutCreatedVariantOptionsInput = {
   devices?: Prisma.DeviceUncheckedUpdateManyWithoutUserNestedInput
   addresses?: Prisma.AddressUncheckedUpdateManyWithoutUserNestedInput
   shops?: Prisma.ShopUncheckedUpdateManyWithoutOwnerNestedInput
-  shopEmployees?: Prisma.ShopEmployeeUncheckedUpdateManyWithoutEmployeeNestedInput
+  shopMembers?: Prisma.ShopMemberUncheckedUpdateManyWithoutEmployeeNestedInput
   createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUncheckedUpdateManyWithoutUpdatedByNestedInput
   createdVariants?: Prisma.VariantUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -2308,7 +2308,7 @@ export type UserUpdateWithoutUpdatedVariantOptionsInput = {
   devices?: Prisma.DeviceUpdateManyWithoutUserNestedInput
   addresses?: Prisma.AddressUpdateManyWithoutUserNestedInput
   shops?: Prisma.ShopUpdateManyWithoutOwnerNestedInput
-  shopEmployees?: Prisma.ShopEmployeeUpdateManyWithoutEmployeeNestedInput
+  shopMembers?: Prisma.ShopMemberUpdateManyWithoutEmployeeNestedInput
   createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUpdateManyWithoutUpdatedByNestedInput
   createdVariants?: Prisma.VariantUpdateManyWithoutCreatedByNestedInput
@@ -2338,7 +2338,7 @@ export type UserUncheckedUpdateWithoutUpdatedVariantOptionsInput = {
   devices?: Prisma.DeviceUncheckedUpdateManyWithoutUserNestedInput
   addresses?: Prisma.AddressUncheckedUpdateManyWithoutUserNestedInput
   shops?: Prisma.ShopUncheckedUpdateManyWithoutOwnerNestedInput
-  shopEmployees?: Prisma.ShopEmployeeUncheckedUpdateManyWithoutEmployeeNestedInput
+  shopMembers?: Prisma.ShopMemberUncheckedUpdateManyWithoutEmployeeNestedInput
   createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUncheckedUpdateManyWithoutUpdatedByNestedInput
   createdVariants?: Prisma.VariantUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -2367,7 +2367,7 @@ export type UserCreateWithoutOrdersInput = {
   devices?: Prisma.DeviceCreateNestedManyWithoutUserInput
   addresses?: Prisma.AddressCreateNestedManyWithoutUserInput
   shops?: Prisma.ShopCreateNestedManyWithoutOwnerInput
-  shopEmployees?: Prisma.ShopEmployeeCreateNestedManyWithoutEmployeeInput
+  shopMembers?: Prisma.ShopMemberCreateNestedManyWithoutEmployeeInput
   createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductCreateNestedManyWithoutUpdatedByInput
   createdVariants?: Prisma.VariantCreateNestedManyWithoutCreatedByInput
@@ -2397,7 +2397,7 @@ export type UserUncheckedCreateWithoutOrdersInput = {
   devices?: Prisma.DeviceUncheckedCreateNestedManyWithoutUserInput
   addresses?: Prisma.AddressUncheckedCreateNestedManyWithoutUserInput
   shops?: Prisma.ShopUncheckedCreateNestedManyWithoutOwnerInput
-  shopEmployees?: Prisma.ShopEmployeeUncheckedCreateNestedManyWithoutEmployeeInput
+  shopMembers?: Prisma.ShopMemberUncheckedCreateNestedManyWithoutEmployeeInput
   createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutUpdatedByInput
   createdVariants?: Prisma.VariantUncheckedCreateNestedManyWithoutCreatedByInput
@@ -2431,7 +2431,7 @@ export type UserCreateWithoutUpdatedOrdersInput = {
   devices?: Prisma.DeviceCreateNestedManyWithoutUserInput
   addresses?: Prisma.AddressCreateNestedManyWithoutUserInput
   shops?: Prisma.ShopCreateNestedManyWithoutOwnerInput
-  shopEmployees?: Prisma.ShopEmployeeCreateNestedManyWithoutEmployeeInput
+  shopMembers?: Prisma.ShopMemberCreateNestedManyWithoutEmployeeInput
   createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductCreateNestedManyWithoutUpdatedByInput
   createdVariants?: Prisma.VariantCreateNestedManyWithoutCreatedByInput
@@ -2461,7 +2461,7 @@ export type UserUncheckedCreateWithoutUpdatedOrdersInput = {
   devices?: Prisma.DeviceUncheckedCreateNestedManyWithoutUserInput
   addresses?: Prisma.AddressUncheckedCreateNestedManyWithoutUserInput
   shops?: Prisma.ShopUncheckedCreateNestedManyWithoutOwnerInput
-  shopEmployees?: Prisma.ShopEmployeeUncheckedCreateNestedManyWithoutEmployeeInput
+  shopMembers?: Prisma.ShopMemberUncheckedCreateNestedManyWithoutEmployeeInput
   createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutUpdatedByInput
   createdVariants?: Prisma.VariantUncheckedCreateNestedManyWithoutCreatedByInput
@@ -2506,7 +2506,7 @@ export type UserUpdateWithoutOrdersInput = {
   devices?: Prisma.DeviceUpdateManyWithoutUserNestedInput
   addresses?: Prisma.AddressUpdateManyWithoutUserNestedInput
   shops?: Prisma.ShopUpdateManyWithoutOwnerNestedInput
-  shopEmployees?: Prisma.ShopEmployeeUpdateManyWithoutEmployeeNestedInput
+  shopMembers?: Prisma.ShopMemberUpdateManyWithoutEmployeeNestedInput
   createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUpdateManyWithoutUpdatedByNestedInput
   createdVariants?: Prisma.VariantUpdateManyWithoutCreatedByNestedInput
@@ -2536,7 +2536,7 @@ export type UserUncheckedUpdateWithoutOrdersInput = {
   devices?: Prisma.DeviceUncheckedUpdateManyWithoutUserNestedInput
   addresses?: Prisma.AddressUncheckedUpdateManyWithoutUserNestedInput
   shops?: Prisma.ShopUncheckedUpdateManyWithoutOwnerNestedInput
-  shopEmployees?: Prisma.ShopEmployeeUncheckedUpdateManyWithoutEmployeeNestedInput
+  shopMembers?: Prisma.ShopMemberUncheckedUpdateManyWithoutEmployeeNestedInput
   createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUncheckedUpdateManyWithoutUpdatedByNestedInput
   createdVariants?: Prisma.VariantUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -2576,7 +2576,7 @@ export type UserUpdateWithoutUpdatedOrdersInput = {
   devices?: Prisma.DeviceUpdateManyWithoutUserNestedInput
   addresses?: Prisma.AddressUpdateManyWithoutUserNestedInput
   shops?: Prisma.ShopUpdateManyWithoutOwnerNestedInput
-  shopEmployees?: Prisma.ShopEmployeeUpdateManyWithoutEmployeeNestedInput
+  shopMembers?: Prisma.ShopMemberUpdateManyWithoutEmployeeNestedInput
   createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUpdateManyWithoutUpdatedByNestedInput
   createdVariants?: Prisma.VariantUpdateManyWithoutCreatedByNestedInput
@@ -2606,7 +2606,7 @@ export type UserUncheckedUpdateWithoutUpdatedOrdersInput = {
   devices?: Prisma.DeviceUncheckedUpdateManyWithoutUserNestedInput
   addresses?: Prisma.AddressUncheckedUpdateManyWithoutUserNestedInput
   shops?: Prisma.ShopUncheckedUpdateManyWithoutOwnerNestedInput
-  shopEmployees?: Prisma.ShopEmployeeUncheckedUpdateManyWithoutEmployeeNestedInput
+  shopMembers?: Prisma.ShopMemberUncheckedUpdateManyWithoutEmployeeNestedInput
   createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUncheckedUpdateManyWithoutUpdatedByNestedInput
   createdVariants?: Prisma.VariantUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -2635,7 +2635,7 @@ export type UserCreateWithoutCartItemsInput = {
   devices?: Prisma.DeviceCreateNestedManyWithoutUserInput
   addresses?: Prisma.AddressCreateNestedManyWithoutUserInput
   shops?: Prisma.ShopCreateNestedManyWithoutOwnerInput
-  shopEmployees?: Prisma.ShopEmployeeCreateNestedManyWithoutEmployeeInput
+  shopMembers?: Prisma.ShopMemberCreateNestedManyWithoutEmployeeInput
   createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductCreateNestedManyWithoutUpdatedByInput
   createdVariants?: Prisma.VariantCreateNestedManyWithoutCreatedByInput
@@ -2665,7 +2665,7 @@ export type UserUncheckedCreateWithoutCartItemsInput = {
   devices?: Prisma.DeviceUncheckedCreateNestedManyWithoutUserInput
   addresses?: Prisma.AddressUncheckedCreateNestedManyWithoutUserInput
   shops?: Prisma.ShopUncheckedCreateNestedManyWithoutOwnerInput
-  shopEmployees?: Prisma.ShopEmployeeUncheckedCreateNestedManyWithoutEmployeeInput
+  shopMembers?: Prisma.ShopMemberUncheckedCreateNestedManyWithoutEmployeeInput
   createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutUpdatedByInput
   createdVariants?: Prisma.VariantUncheckedCreateNestedManyWithoutCreatedByInput
@@ -2710,7 +2710,7 @@ export type UserUpdateWithoutCartItemsInput = {
   devices?: Prisma.DeviceUpdateManyWithoutUserNestedInput
   addresses?: Prisma.AddressUpdateManyWithoutUserNestedInput
   shops?: Prisma.ShopUpdateManyWithoutOwnerNestedInput
-  shopEmployees?: Prisma.ShopEmployeeUpdateManyWithoutEmployeeNestedInput
+  shopMembers?: Prisma.ShopMemberUpdateManyWithoutEmployeeNestedInput
   createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUpdateManyWithoutUpdatedByNestedInput
   createdVariants?: Prisma.VariantUpdateManyWithoutCreatedByNestedInput
@@ -2740,7 +2740,7 @@ export type UserUncheckedUpdateWithoutCartItemsInput = {
   devices?: Prisma.DeviceUncheckedUpdateManyWithoutUserNestedInput
   addresses?: Prisma.AddressUncheckedUpdateManyWithoutUserNestedInput
   shops?: Prisma.ShopUncheckedUpdateManyWithoutOwnerNestedInput
-  shopEmployees?: Prisma.ShopEmployeeUncheckedUpdateManyWithoutEmployeeNestedInput
+  shopMembers?: Prisma.ShopMemberUncheckedUpdateManyWithoutEmployeeNestedInput
   createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUncheckedUpdateManyWithoutUpdatedByNestedInput
   createdVariants?: Prisma.VariantUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -2769,7 +2769,7 @@ export type UserCreateWithoutReviewsInput = {
   devices?: Prisma.DeviceCreateNestedManyWithoutUserInput
   addresses?: Prisma.AddressCreateNestedManyWithoutUserInput
   shops?: Prisma.ShopCreateNestedManyWithoutOwnerInput
-  shopEmployees?: Prisma.ShopEmployeeCreateNestedManyWithoutEmployeeInput
+  shopMembers?: Prisma.ShopMemberCreateNestedManyWithoutEmployeeInput
   createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductCreateNestedManyWithoutUpdatedByInput
   createdVariants?: Prisma.VariantCreateNestedManyWithoutCreatedByInput
@@ -2799,7 +2799,7 @@ export type UserUncheckedCreateWithoutReviewsInput = {
   devices?: Prisma.DeviceUncheckedCreateNestedManyWithoutUserInput
   addresses?: Prisma.AddressUncheckedCreateNestedManyWithoutUserInput
   shops?: Prisma.ShopUncheckedCreateNestedManyWithoutOwnerInput
-  shopEmployees?: Prisma.ShopEmployeeUncheckedCreateNestedManyWithoutEmployeeInput
+  shopMembers?: Prisma.ShopMemberUncheckedCreateNestedManyWithoutEmployeeInput
   createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutUpdatedByInput
   createdVariants?: Prisma.VariantUncheckedCreateNestedManyWithoutCreatedByInput
@@ -2844,7 +2844,7 @@ export type UserUpdateWithoutReviewsInput = {
   devices?: Prisma.DeviceUpdateManyWithoutUserNestedInput
   addresses?: Prisma.AddressUpdateManyWithoutUserNestedInput
   shops?: Prisma.ShopUpdateManyWithoutOwnerNestedInput
-  shopEmployees?: Prisma.ShopEmployeeUpdateManyWithoutEmployeeNestedInput
+  shopMembers?: Prisma.ShopMemberUpdateManyWithoutEmployeeNestedInput
   createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUpdateManyWithoutUpdatedByNestedInput
   createdVariants?: Prisma.VariantUpdateManyWithoutCreatedByNestedInput
@@ -2874,7 +2874,7 @@ export type UserUncheckedUpdateWithoutReviewsInput = {
   devices?: Prisma.DeviceUncheckedUpdateManyWithoutUserNestedInput
   addresses?: Prisma.AddressUncheckedUpdateManyWithoutUserNestedInput
   shops?: Prisma.ShopUncheckedUpdateManyWithoutOwnerNestedInput
-  shopEmployees?: Prisma.ShopEmployeeUncheckedUpdateManyWithoutEmployeeNestedInput
+  shopMembers?: Prisma.ShopMemberUncheckedUpdateManyWithoutEmployeeNestedInput
   createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUncheckedUpdateManyWithoutUpdatedByNestedInput
   createdVariants?: Prisma.VariantUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -2903,7 +2903,7 @@ export type UserCreateWithoutConversationsInput = {
   devices?: Prisma.DeviceCreateNestedManyWithoutUserInput
   addresses?: Prisma.AddressCreateNestedManyWithoutUserInput
   shops?: Prisma.ShopCreateNestedManyWithoutOwnerInput
-  shopEmployees?: Prisma.ShopEmployeeCreateNestedManyWithoutEmployeeInput
+  shopMembers?: Prisma.ShopMemberCreateNestedManyWithoutEmployeeInput
   createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductCreateNestedManyWithoutUpdatedByInput
   createdVariants?: Prisma.VariantCreateNestedManyWithoutCreatedByInput
@@ -2933,7 +2933,7 @@ export type UserUncheckedCreateWithoutConversationsInput = {
   devices?: Prisma.DeviceUncheckedCreateNestedManyWithoutUserInput
   addresses?: Prisma.AddressUncheckedCreateNestedManyWithoutUserInput
   shops?: Prisma.ShopUncheckedCreateNestedManyWithoutOwnerInput
-  shopEmployees?: Prisma.ShopEmployeeUncheckedCreateNestedManyWithoutEmployeeInput
+  shopMembers?: Prisma.ShopMemberUncheckedCreateNestedManyWithoutEmployeeInput
   createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutUpdatedByInput
   createdVariants?: Prisma.VariantUncheckedCreateNestedManyWithoutCreatedByInput
@@ -2978,7 +2978,7 @@ export type UserUpdateWithoutConversationsInput = {
   devices?: Prisma.DeviceUpdateManyWithoutUserNestedInput
   addresses?: Prisma.AddressUpdateManyWithoutUserNestedInput
   shops?: Prisma.ShopUpdateManyWithoutOwnerNestedInput
-  shopEmployees?: Prisma.ShopEmployeeUpdateManyWithoutEmployeeNestedInput
+  shopMembers?: Prisma.ShopMemberUpdateManyWithoutEmployeeNestedInput
   createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUpdateManyWithoutUpdatedByNestedInput
   createdVariants?: Prisma.VariantUpdateManyWithoutCreatedByNestedInput
@@ -3008,7 +3008,7 @@ export type UserUncheckedUpdateWithoutConversationsInput = {
   devices?: Prisma.DeviceUncheckedUpdateManyWithoutUserNestedInput
   addresses?: Prisma.AddressUncheckedUpdateManyWithoutUserNestedInput
   shops?: Prisma.ShopUncheckedUpdateManyWithoutOwnerNestedInput
-  shopEmployees?: Prisma.ShopEmployeeUncheckedUpdateManyWithoutEmployeeNestedInput
+  shopMembers?: Prisma.ShopMemberUncheckedUpdateManyWithoutEmployeeNestedInput
   createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUncheckedUpdateManyWithoutUpdatedByNestedInput
   createdVariants?: Prisma.VariantUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -3037,7 +3037,7 @@ export type UserCreateWithoutMessagesInput = {
   devices?: Prisma.DeviceCreateNestedManyWithoutUserInput
   addresses?: Prisma.AddressCreateNestedManyWithoutUserInput
   shops?: Prisma.ShopCreateNestedManyWithoutOwnerInput
-  shopEmployees?: Prisma.ShopEmployeeCreateNestedManyWithoutEmployeeInput
+  shopMembers?: Prisma.ShopMemberCreateNestedManyWithoutEmployeeInput
   createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductCreateNestedManyWithoutUpdatedByInput
   createdVariants?: Prisma.VariantCreateNestedManyWithoutCreatedByInput
@@ -3067,7 +3067,7 @@ export type UserUncheckedCreateWithoutMessagesInput = {
   devices?: Prisma.DeviceUncheckedCreateNestedManyWithoutUserInput
   addresses?: Prisma.AddressUncheckedCreateNestedManyWithoutUserInput
   shops?: Prisma.ShopUncheckedCreateNestedManyWithoutOwnerInput
-  shopEmployees?: Prisma.ShopEmployeeUncheckedCreateNestedManyWithoutEmployeeInput
+  shopMembers?: Prisma.ShopMemberUncheckedCreateNestedManyWithoutEmployeeInput
   createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutUpdatedByInput
   createdVariants?: Prisma.VariantUncheckedCreateNestedManyWithoutCreatedByInput
@@ -3112,7 +3112,7 @@ export type UserUpdateWithoutMessagesInput = {
   devices?: Prisma.DeviceUpdateManyWithoutUserNestedInput
   addresses?: Prisma.AddressUpdateManyWithoutUserNestedInput
   shops?: Prisma.ShopUpdateManyWithoutOwnerNestedInput
-  shopEmployees?: Prisma.ShopEmployeeUpdateManyWithoutEmployeeNestedInput
+  shopMembers?: Prisma.ShopMemberUpdateManyWithoutEmployeeNestedInput
   createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUpdateManyWithoutUpdatedByNestedInput
   createdVariants?: Prisma.VariantUpdateManyWithoutCreatedByNestedInput
@@ -3142,7 +3142,7 @@ export type UserUncheckedUpdateWithoutMessagesInput = {
   devices?: Prisma.DeviceUncheckedUpdateManyWithoutUserNestedInput
   addresses?: Prisma.AddressUncheckedUpdateManyWithoutUserNestedInput
   shops?: Prisma.ShopUncheckedUpdateManyWithoutOwnerNestedInput
-  shopEmployees?: Prisma.ShopEmployeeUncheckedUpdateManyWithoutEmployeeNestedInput
+  shopMembers?: Prisma.ShopMemberUncheckedUpdateManyWithoutEmployeeNestedInput
   createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUncheckedUpdateManyWithoutUpdatedByNestedInput
   createdVariants?: Prisma.VariantUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -3184,7 +3184,7 @@ export type UserUpdateWithoutRoleInput = {
   devices?: Prisma.DeviceUpdateManyWithoutUserNestedInput
   addresses?: Prisma.AddressUpdateManyWithoutUserNestedInput
   shops?: Prisma.ShopUpdateManyWithoutOwnerNestedInput
-  shopEmployees?: Prisma.ShopEmployeeUpdateManyWithoutEmployeeNestedInput
+  shopMembers?: Prisma.ShopMemberUpdateManyWithoutEmployeeNestedInput
   createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUpdateManyWithoutUpdatedByNestedInput
   createdVariants?: Prisma.VariantUpdateManyWithoutCreatedByNestedInput
@@ -3214,7 +3214,7 @@ export type UserUncheckedUpdateWithoutRoleInput = {
   devices?: Prisma.DeviceUncheckedUpdateManyWithoutUserNestedInput
   addresses?: Prisma.AddressUncheckedUpdateManyWithoutUserNestedInput
   shops?: Prisma.ShopUncheckedUpdateManyWithoutOwnerNestedInput
-  shopEmployees?: Prisma.ShopEmployeeUncheckedUpdateManyWithoutEmployeeNestedInput
+  shopMembers?: Prisma.ShopMemberUncheckedUpdateManyWithoutEmployeeNestedInput
   createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUncheckedUpdateManyWithoutUpdatedByNestedInput
   createdVariants?: Prisma.VariantUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -3252,7 +3252,7 @@ export type UserCountOutputType = {
   devices: number
   addresses: number
   shops: number
-  shopEmployees: number
+  shopMembers: number
   createdProducts: number
   updatedProducts: number
   createdVariants: number
@@ -3271,7 +3271,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   devices?: boolean | UserCountOutputTypeCountDevicesArgs
   addresses?: boolean | UserCountOutputTypeCountAddressesArgs
   shops?: boolean | UserCountOutputTypeCountShopsArgs
-  shopEmployees?: boolean | UserCountOutputTypeCountShopEmployeesArgs
+  shopMembers?: boolean | UserCountOutputTypeCountShopMembersArgs
   createdProducts?: boolean | UserCountOutputTypeCountCreatedProductsArgs
   updatedProducts?: boolean | UserCountOutputTypeCountUpdatedProductsArgs
   createdVariants?: boolean | UserCountOutputTypeCountCreatedVariantsArgs
@@ -3320,8 +3320,8 @@ export type UserCountOutputTypeCountShopsArgs<ExtArgs extends runtime.Types.Exte
 /**
  * UserCountOutputType without action
  */
-export type UserCountOutputTypeCountShopEmployeesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.ShopEmployeeWhereInput
+export type UserCountOutputTypeCountShopMembersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ShopMemberWhereInput
 }
 
 /**
@@ -3426,7 +3426,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   devices?: boolean | Prisma.User$devicesArgs<ExtArgs>
   addresses?: boolean | Prisma.User$addressesArgs<ExtArgs>
   shops?: boolean | Prisma.User$shopsArgs<ExtArgs>
-  shopEmployees?: boolean | Prisma.User$shopEmployeesArgs<ExtArgs>
+  shopMembers?: boolean | Prisma.User$shopMembersArgs<ExtArgs>
   createdProducts?: boolean | Prisma.User$createdProductsArgs<ExtArgs>
   updatedProducts?: boolean | Prisma.User$updatedProductsArgs<ExtArgs>
   createdVariants?: boolean | Prisma.User$createdVariantsArgs<ExtArgs>
@@ -3495,7 +3495,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   devices?: boolean | Prisma.User$devicesArgs<ExtArgs>
   addresses?: boolean | Prisma.User$addressesArgs<ExtArgs>
   shops?: boolean | Prisma.User$shopsArgs<ExtArgs>
-  shopEmployees?: boolean | Prisma.User$shopEmployeesArgs<ExtArgs>
+  shopMembers?: boolean | Prisma.User$shopMembersArgs<ExtArgs>
   createdProducts?: boolean | Prisma.User$createdProductsArgs<ExtArgs>
   updatedProducts?: boolean | Prisma.User$updatedProductsArgs<ExtArgs>
   createdVariants?: boolean | Prisma.User$createdVariantsArgs<ExtArgs>
@@ -3524,7 +3524,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     devices: Prisma.$DevicePayload<ExtArgs>[]
     addresses: Prisma.$AddressPayload<ExtArgs>[]
     shops: Prisma.$ShopPayload<ExtArgs>[]
-    shopEmployees: Prisma.$ShopEmployeePayload<ExtArgs>[]
+    shopMembers: Prisma.$ShopMemberPayload<ExtArgs>[]
     createdProducts: Prisma.$ProductPayload<ExtArgs>[]
     updatedProducts: Prisma.$ProductPayload<ExtArgs>[]
     createdVariants: Prisma.$VariantPayload<ExtArgs>[]
@@ -3949,7 +3949,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   devices<T extends Prisma.User$devicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$devicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DevicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   addresses<T extends Prisma.User$addressesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$addressesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AddressPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   shops<T extends Prisma.User$shopsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$shopsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShopPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  shopEmployees<T extends Prisma.User$shopEmployeesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$shopEmployeesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShopEmployeePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  shopMembers<T extends Prisma.User$shopMembersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$shopMembersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShopMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   createdProducts<T extends Prisma.User$createdProductsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdProductsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   updatedProducts<T extends Prisma.User$updatedProductsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$updatedProductsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   createdVariants<T extends Prisma.User$createdVariantsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdVariantsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VariantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -4471,27 +4471,27 @@ export type User$shopsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
 }
 
 /**
- * User.shopEmployees
+ * User.shopMembers
  */
-export type User$shopEmployeesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type User$shopMembersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the ShopEmployee
+   * Select specific fields to fetch from the ShopMember
    */
-  select?: Prisma.ShopEmployeeSelect<ExtArgs> | null
+  select?: Prisma.ShopMemberSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the ShopEmployee
+   * Omit specific fields from the ShopMember
    */
-  omit?: Prisma.ShopEmployeeOmit<ExtArgs> | null
+  omit?: Prisma.ShopMemberOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.ShopEmployeeInclude<ExtArgs> | null
-  where?: Prisma.ShopEmployeeWhereInput
-  orderBy?: Prisma.ShopEmployeeOrderByWithRelationInput | Prisma.ShopEmployeeOrderByWithRelationInput[]
-  cursor?: Prisma.ShopEmployeeWhereUniqueInput
+  include?: Prisma.ShopMemberInclude<ExtArgs> | null
+  where?: Prisma.ShopMemberWhereInput
+  orderBy?: Prisma.ShopMemberOrderByWithRelationInput | Prisma.ShopMemberOrderByWithRelationInput[]
+  cursor?: Prisma.ShopMemberWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.ShopEmployeeScalarFieldEnum | Prisma.ShopEmployeeScalarFieldEnum[]
+  distinct?: Prisma.ShopMemberScalarFieldEnum | Prisma.ShopMemberScalarFieldEnum[]
 }
 
 /**

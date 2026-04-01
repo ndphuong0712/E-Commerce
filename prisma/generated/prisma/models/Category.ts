@@ -471,6 +471,14 @@ export type CategoryUpdateManyWithoutParentCategoryNestedInput = {
   deleteMany?: Prisma.CategoryScalarWhereInput | Prisma.CategoryScalarWhereInput[]
 }
 
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
 export type CategoryUncheckedUpdateManyWithoutParentCategoryNestedInput = {
   create?: Prisma.XOR<Prisma.CategoryCreateWithoutParentCategoryInput, Prisma.CategoryUncheckedCreateWithoutParentCategoryInput> | Prisma.CategoryCreateWithoutParentCategoryInput[] | Prisma.CategoryUncheckedCreateWithoutParentCategoryInput[]
   connectOrCreate?: Prisma.CategoryCreateOrConnectWithoutParentCategoryInput | Prisma.CategoryCreateOrConnectWithoutParentCategoryInput[]

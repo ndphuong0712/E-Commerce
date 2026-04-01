@@ -44,7 +44,20 @@ async function main() {
   }
 
   // role
+  const userRolePermissionsData: { method: Permission['method']; path: string }[] = [
+    { method: 'POST', path: '/auth/logout-all' },
+    { method: 'POST', path: '/auth/2fa/enable' },
+    { method: 'POST', path: '/auth/2fa/verify' },
+    { method: 'POST', path: '/auth/2fa/disable' },
+    { method: 'POST', path: '/media/create-presigned-url' },
+    { method: 'GET', path: '/me' },
+    { method: 'PUT', path: '/me' },
+    { method: 'PUT', path: '/me/password' }
+  ]
   const permissions = await prismaService.permission.findMany({ where: { deletedAt: null } })
+  const userRolePermissions = permissions.filter((permission) =>
+    userRolePermissionsData.some((item) => item.path === permission.path && item.method === permission.method)
+  )
   const adminRole = await prismaService.role.upsert({
     where: { name: 'admin', deletedAt: null },
     update: { permissions: { set: permissions.map((item) => ({ id: item.id })) } },
@@ -57,8 +70,8 @@ async function main() {
   })
   const userRole = await prismaService.role.upsert({
     where: { name: 'user', deletedAt: null },
-    update: {},
-    create: { name: 'user' }
+    update: { permissions: { set: userRolePermissions.map((item) => ({ id: item.id })) } },
+    create: { name: 'user', permissions: { connect: userRolePermissions.map((item) => ({ id: item.id })) } }
   })
 
   // user

@@ -59,9 +59,8 @@ export const ModelName = {
   Device: 'Device',
   Address: 'Address',
   Shop: 'Shop',
-  ShopPermission: 'ShopPermission',
   ShopRole: 'ShopRole',
-  ShopEmployee: 'ShopEmployee',
+  ShopMember: 'ShopMember',
   Brand: 'Brand',
   Category: 'Category',
   Product: 'Product',
@@ -195,25 +194,13 @@ export const ShopScalarFieldEnum = {
   description: 'description',
   logo: 'logo',
   address: 'address',
+  phoneNumber: 'phoneNumber',
   status: 'status',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type ShopScalarFieldEnum = (typeof ShopScalarFieldEnum)[keyof typeof ShopScalarFieldEnum]
-
-
-export const ShopPermissionScalarFieldEnum = {
-  id: 'id',
-  name: 'name',
-  path: 'path',
-  method: 'method',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt',
-  deletedAt: 'deletedAt'
-} as const
-
-export type ShopPermissionScalarFieldEnum = (typeof ShopPermissionScalarFieldEnum)[keyof typeof ShopPermissionScalarFieldEnum]
 
 
 export const ShopRoleScalarFieldEnum = {
@@ -228,7 +215,7 @@ export const ShopRoleScalarFieldEnum = {
 export type ShopRoleScalarFieldEnum = (typeof ShopRoleScalarFieldEnum)[keyof typeof ShopRoleScalarFieldEnum]
 
 
-export const ShopEmployeeScalarFieldEnum = {
+export const ShopMemberScalarFieldEnum = {
   id: 'id',
   shopId: 'shopId',
   employeeId: 'employeeId',
@@ -237,7 +224,7 @@ export const ShopEmployeeScalarFieldEnum = {
   deletedAt: 'deletedAt'
 } as const
 
-export type ShopEmployeeScalarFieldEnum = (typeof ShopEmployeeScalarFieldEnum)[keyof typeof ShopEmployeeScalarFieldEnum]
+export type ShopMemberScalarFieldEnum = (typeof ShopMemberScalarFieldEnum)[keyof typeof ShopMemberScalarFieldEnum]
 
 
 export const BrandScalarFieldEnum = {

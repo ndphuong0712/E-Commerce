@@ -284,6 +284,7 @@ export type SKUOrderByWithRelationInput = {
 
 export type SKUWhereUniqueInput = Prisma.AtLeast<{
   id?: number
+  value_productId?: Prisma.SKUValueProductIdCompoundUniqueInput
   AND?: Prisma.SKUWhereInput | Prisma.SKUWhereInput[]
   OR?: Prisma.SKUWhereInput[]
   NOT?: Prisma.SKUWhereInput | Prisma.SKUWhereInput[]
@@ -299,7 +300,7 @@ export type SKUWhereUniqueInput = Prisma.AtLeast<{
   productSKUSnapshots?: Prisma.ProductSKUSnapshotListRelationFilter
   cartItems?: Prisma.CartItemListRelationFilter
   variantOptions?: Prisma.VariantOptionListRelationFilter
-}, "id">
+}, "id" | "value_productId">
 
 export type SKUOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -433,6 +434,11 @@ export type SKUListRelationFilter = {
 
 export type SKUOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type SKUValueProductIdCompoundUniqueInput = {
+  value: string
+  productId: number
 }
 
 export type SKUCountOrderByAggregateInput = {

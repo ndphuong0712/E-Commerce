@@ -56,7 +56,8 @@ model Permission {
   updatedAt DateTime   @updatedAt
   deletedAt DateTime?
 
-  roles Role[]
+  roles     Role[]
+  shopRoles ShopRole[]
 
   @@unique([path, method], where: { deletedAt: null })
 }
@@ -79,7 +80,7 @@ model User {
   devices               Device[]
   addresses             Address[]
   shops                 Shop[]
-  shopEmployees         ShopEmployee[]
+  shopMembers           ShopMember[]
   createdProducts       Product[]       @relation("User_Product_Create")
   updatedProducts       Product[]       @relation("User_Product_Update")
   createdVariants       Variant[]       @relation("Product_Variant_Create")
@@ -144,12 +145,13 @@ model Shop {
   description String     @default("")
   logo        String?
   address     String
+  phoneNumber String
   status      ShopStatus @default(ACTIVE)
   createdAt   DateTime   @default(now())
   updatedAt   DateTime   @updatedAt
 
   owner         User           @relation(fields: [ownerId], references: [id])
-  shopEmployees ShopEmployee[]
+  shopMembers   ShopMember[]
   products      Product[]
   conversations Conversation[]
 }
@@ -158,20 +160,6 @@ enum ShopStatus {
   INACTIVE
   ACTIVE
   BANNED
-}
-
-model ShopPermission {
-  id        Int        @id @default(autoincrement())
-  name      String
-  path      String
-  method    HTTPMethod
-  createdAt DateTime   @default(now())
-  updatedAt DateTime   @updatedAt
-  deletedAt DateTime?
-
-  shopRoles ShopRole[]
-
-  @@unique([path, method], where: { deletedAt: null })
 }
 
 enum HTTPMethod {
@@ -189,23 +177,23 @@ model ShopRole {
   updatedAt   DateTime  @updatedAt
   deletedAt   DateTime?
 
-  shopEmployees   ShopEmployee[]
-  shopPermissions ShopPermission[]
+  shopMembers     ShopMember[]
+  shopPermissions Permission[]
 
   @@unique([name], where: { deletedAt: null })
 }
 
-model ShopEmployee {
+model ShopMember {
   id         Int       @id @default(autoincrement())
   shopId     Int
   employeeId Int
-  roleId     Int?
+  roleId     Int
   createdAt  DateTime  @default(now())
   deletedAt  DateTime?
 
-  shop     Shop      @relation(fields: [shopId], references: [id])
-  employee User      @relation(fields: [employeeId], references: [id])
-  role     ShopRole? @relation(fields: [roleId], references: [id])
+  shop     Shop     @relation(fields: [shopId], references: [id])
+  employee User     @relation(fields: [employeeId], references: [id])
+  role     ShopRole @relation(fields: [roleId], references: [id])
 
   @@unique([shopId, employeeId])
 }
@@ -309,6 +297,8 @@ model SKU {
   productSKUSnapshots ProductSKUSnapshot[]
   cartItems           CartItem[]
   variantOptions      VariantOption[]
+
+  @@unique([value, productId], where: { deletedAt: null })
 }
 
 model ProductSKUSnapshot {

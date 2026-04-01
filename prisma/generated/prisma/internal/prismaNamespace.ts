@@ -392,9 +392,8 @@ export const ModelName = {
   Device: 'Device',
   Address: 'Address',
   Shop: 'Shop',
-  ShopPermission: 'ShopPermission',
   ShopRole: 'ShopRole',
-  ShopEmployee: 'ShopEmployee',
+  ShopMember: 'ShopMember',
   Brand: 'Brand',
   Category: 'Category',
   Product: 'Product',
@@ -424,7 +423,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "verificationCode" | "role" | "permission" | "user" | "refreshToken" | "device" | "address" | "shop" | "shopPermission" | "shopRole" | "shopEmployee" | "brand" | "category" | "product" | "variant" | "variantOption" | "sKU" | "productSKUSnapshot" | "order" | "orderItem" | "cartItem" | "review" | "conversation" | "message" | "media"
+    modelProps: "verificationCode" | "role" | "permission" | "user" | "refreshToken" | "device" | "address" | "shop" | "shopRole" | "shopMember" | "brand" | "category" | "product" | "variant" | "variantOption" | "sKU" | "productSKUSnapshot" | "order" | "orderItem" | "cartItem" | "review" | "conversation" | "message" | "media"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1020,80 +1019,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    ShopPermission: {
-      payload: Prisma.$ShopPermissionPayload<ExtArgs>
-      fields: Prisma.ShopPermissionFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.ShopPermissionFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopPermissionPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.ShopPermissionFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopPermissionPayload>
-        }
-        findFirst: {
-          args: Prisma.ShopPermissionFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopPermissionPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.ShopPermissionFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopPermissionPayload>
-        }
-        findMany: {
-          args: Prisma.ShopPermissionFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopPermissionPayload>[]
-        }
-        create: {
-          args: Prisma.ShopPermissionCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopPermissionPayload>
-        }
-        createMany: {
-          args: Prisma.ShopPermissionCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.ShopPermissionCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopPermissionPayload>[]
-        }
-        delete: {
-          args: Prisma.ShopPermissionDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopPermissionPayload>
-        }
-        update: {
-          args: Prisma.ShopPermissionUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopPermissionPayload>
-        }
-        deleteMany: {
-          args: Prisma.ShopPermissionDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.ShopPermissionUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.ShopPermissionUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopPermissionPayload>[]
-        }
-        upsert: {
-          args: Prisma.ShopPermissionUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopPermissionPayload>
-        }
-        aggregate: {
-          args: Prisma.ShopPermissionAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateShopPermission>
-        }
-        groupBy: {
-          args: Prisma.ShopPermissionGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.ShopPermissionGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.ShopPermissionCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.ShopPermissionCountAggregateOutputType> | number
-        }
-      }
-    }
     ShopRole: {
       payload: Prisma.$ShopRolePayload<ExtArgs>
       fields: Prisma.ShopRoleFieldRefs
@@ -1168,77 +1093,77 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    ShopEmployee: {
-      payload: Prisma.$ShopEmployeePayload<ExtArgs>
-      fields: Prisma.ShopEmployeeFieldRefs
+    ShopMember: {
+      payload: Prisma.$ShopMemberPayload<ExtArgs>
+      fields: Prisma.ShopMemberFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.ShopEmployeeFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopEmployeePayload> | null
+          args: Prisma.ShopMemberFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopMemberPayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.ShopEmployeeFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopEmployeePayload>
+          args: Prisma.ShopMemberFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopMemberPayload>
         }
         findFirst: {
-          args: Prisma.ShopEmployeeFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopEmployeePayload> | null
+          args: Prisma.ShopMemberFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopMemberPayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.ShopEmployeeFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopEmployeePayload>
+          args: Prisma.ShopMemberFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopMemberPayload>
         }
         findMany: {
-          args: Prisma.ShopEmployeeFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopEmployeePayload>[]
+          args: Prisma.ShopMemberFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopMemberPayload>[]
         }
         create: {
-          args: Prisma.ShopEmployeeCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopEmployeePayload>
+          args: Prisma.ShopMemberCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopMemberPayload>
         }
         createMany: {
-          args: Prisma.ShopEmployeeCreateManyArgs<ExtArgs>
+          args: Prisma.ShopMemberCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.ShopEmployeeCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopEmployeePayload>[]
+          args: Prisma.ShopMemberCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopMemberPayload>[]
         }
         delete: {
-          args: Prisma.ShopEmployeeDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopEmployeePayload>
+          args: Prisma.ShopMemberDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopMemberPayload>
         }
         update: {
-          args: Prisma.ShopEmployeeUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopEmployeePayload>
+          args: Prisma.ShopMemberUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopMemberPayload>
         }
         deleteMany: {
-          args: Prisma.ShopEmployeeDeleteManyArgs<ExtArgs>
+          args: Prisma.ShopMemberDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.ShopEmployeeUpdateManyArgs<ExtArgs>
+          args: Prisma.ShopMemberUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.ShopEmployeeUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopEmployeePayload>[]
+          args: Prisma.ShopMemberUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopMemberPayload>[]
         }
         upsert: {
-          args: Prisma.ShopEmployeeUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopEmployeePayload>
+          args: Prisma.ShopMemberUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopMemberPayload>
         }
         aggregate: {
-          args: Prisma.ShopEmployeeAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateShopEmployee>
+          args: Prisma.ShopMemberAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateShopMember>
         }
         groupBy: {
-          args: Prisma.ShopEmployeeGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.ShopEmployeeGroupByOutputType>[]
+          args: Prisma.ShopMemberGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ShopMemberGroupByOutputType>[]
         }
         count: {
-          args: Prisma.ShopEmployeeCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.ShopEmployeeCountAggregateOutputType> | number
+          args: Prisma.ShopMemberCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ShopMemberCountAggregateOutputType> | number
         }
       }
     }
@@ -2418,25 +2343,13 @@ export const ShopScalarFieldEnum = {
   description: 'description',
   logo: 'logo',
   address: 'address',
+  phoneNumber: 'phoneNumber',
   status: 'status',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type ShopScalarFieldEnum = (typeof ShopScalarFieldEnum)[keyof typeof ShopScalarFieldEnum]
-
-
-export const ShopPermissionScalarFieldEnum = {
-  id: 'id',
-  name: 'name',
-  path: 'path',
-  method: 'method',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt',
-  deletedAt: 'deletedAt'
-} as const
-
-export type ShopPermissionScalarFieldEnum = (typeof ShopPermissionScalarFieldEnum)[keyof typeof ShopPermissionScalarFieldEnum]
 
 
 export const ShopRoleScalarFieldEnum = {
@@ -2451,7 +2364,7 @@ export const ShopRoleScalarFieldEnum = {
 export type ShopRoleScalarFieldEnum = (typeof ShopRoleScalarFieldEnum)[keyof typeof ShopRoleScalarFieldEnum]
 
 
-export const ShopEmployeeScalarFieldEnum = {
+export const ShopMemberScalarFieldEnum = {
   id: 'id',
   shopId: 'shopId',
   employeeId: 'employeeId',
@@ -2460,7 +2373,7 @@ export const ShopEmployeeScalarFieldEnum = {
   deletedAt: 'deletedAt'
 } as const
 
-export type ShopEmployeeScalarFieldEnum = (typeof ShopEmployeeScalarFieldEnum)[keyof typeof ShopEmployeeScalarFieldEnum]
+export type ShopMemberScalarFieldEnum = (typeof ShopMemberScalarFieldEnum)[keyof typeof ShopMemberScalarFieldEnum]
 
 
 export const BrandScalarFieldEnum = {
@@ -2946,9 +2859,8 @@ export type GlobalOmitConfig = {
   device?: Prisma.DeviceOmit
   address?: Prisma.AddressOmit
   shop?: Prisma.ShopOmit
-  shopPermission?: Prisma.ShopPermissionOmit
   shopRole?: Prisma.ShopRoleOmit
-  shopEmployee?: Prisma.ShopEmployeeOmit
+  shopMember?: Prisma.ShopMemberOmit
   brand?: Prisma.BrandOmit
   category?: Prisma.CategoryOmit
   product?: Prisma.ProductOmit

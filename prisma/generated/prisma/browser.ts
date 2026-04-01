@@ -58,20 +58,15 @@ export type Address = Prisma.AddressModel
  */
 export type Shop = Prisma.ShopModel
 /**
- * Model ShopPermission
- * 
- */
-export type ShopPermission = Prisma.ShopPermissionModel
-/**
  * Model ShopRole
  * 
  */
 export type ShopRole = Prisma.ShopRoleModel
 /**
- * Model ShopEmployee
+ * Model ShopMember
  * 
  */
-export type ShopEmployee = Prisma.ShopEmployeeModel
+export type ShopMember = Prisma.ShopMemberModel
 /**
  * Model Brand
  * 
