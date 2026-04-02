@@ -29,21 +29,21 @@ export type AggregateShopMember = {
 export type ShopMemberAvgAggregateOutputType = {
   id: number | null
   shopId: number | null
-  employeeId: number | null
+  userId: number | null
   roleId: number | null
 }
 
 export type ShopMemberSumAggregateOutputType = {
   id: number | null
   shopId: number | null
-  employeeId: number | null
+  userId: number | null
   roleId: number | null
 }
 
 export type ShopMemberMinAggregateOutputType = {
   id: number | null
   shopId: number | null
-  employeeId: number | null
+  userId: number | null
   roleId: number | null
   createdAt: Date | null
   deletedAt: Date | null
@@ -52,7 +52,7 @@ export type ShopMemberMinAggregateOutputType = {
 export type ShopMemberMaxAggregateOutputType = {
   id: number | null
   shopId: number | null
-  employeeId: number | null
+  userId: number | null
   roleId: number | null
   createdAt: Date | null
   deletedAt: Date | null
@@ -61,7 +61,7 @@ export type ShopMemberMaxAggregateOutputType = {
 export type ShopMemberCountAggregateOutputType = {
   id: number
   shopId: number
-  employeeId: number
+  userId: number
   roleId: number
   createdAt: number
   deletedAt: number
@@ -72,21 +72,21 @@ export type ShopMemberCountAggregateOutputType = {
 export type ShopMemberAvgAggregateInputType = {
   id?: true
   shopId?: true
-  employeeId?: true
+  userId?: true
   roleId?: true
 }
 
 export type ShopMemberSumAggregateInputType = {
   id?: true
   shopId?: true
-  employeeId?: true
+  userId?: true
   roleId?: true
 }
 
 export type ShopMemberMinAggregateInputType = {
   id?: true
   shopId?: true
-  employeeId?: true
+  userId?: true
   roleId?: true
   createdAt?: true
   deletedAt?: true
@@ -95,7 +95,7 @@ export type ShopMemberMinAggregateInputType = {
 export type ShopMemberMaxAggregateInputType = {
   id?: true
   shopId?: true
-  employeeId?: true
+  userId?: true
   roleId?: true
   createdAt?: true
   deletedAt?: true
@@ -104,7 +104,7 @@ export type ShopMemberMaxAggregateInputType = {
 export type ShopMemberCountAggregateInputType = {
   id?: true
   shopId?: true
-  employeeId?: true
+  userId?: true
   roleId?: true
   createdAt?: true
   deletedAt?: true
@@ -200,7 +200,7 @@ export type ShopMemberGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inter
 export type ShopMemberGroupByOutputType = {
   id: number
   shopId: number
-  employeeId: number
+  userId: number
   roleId: number
   createdAt: Date
   deletedAt: Date | null
@@ -232,47 +232,47 @@ export type ShopMemberWhereInput = {
   NOT?: Prisma.ShopMemberWhereInput | Prisma.ShopMemberWhereInput[]
   id?: Prisma.IntFilter<"ShopMember"> | number
   shopId?: Prisma.IntFilter<"ShopMember"> | number
-  employeeId?: Prisma.IntFilter<"ShopMember"> | number
+  userId?: Prisma.IntFilter<"ShopMember"> | number
   roleId?: Prisma.IntFilter<"ShopMember"> | number
   createdAt?: Prisma.DateTimeFilter<"ShopMember"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"ShopMember"> | Date | string | null
   shop?: Prisma.XOR<Prisma.ShopScalarRelationFilter, Prisma.ShopWhereInput>
-  employee?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   role?: Prisma.XOR<Prisma.ShopRoleScalarRelationFilter, Prisma.ShopRoleWhereInput>
 }
 
 export type ShopMemberOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   shopId?: Prisma.SortOrder
-  employeeId?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
   roleId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   shop?: Prisma.ShopOrderByWithRelationInput
-  employee?: Prisma.UserOrderByWithRelationInput
+  user?: Prisma.UserOrderByWithRelationInput
   role?: Prisma.ShopRoleOrderByWithRelationInput
 }
 
 export type ShopMemberWhereUniqueInput = Prisma.AtLeast<{
   id?: number
-  shopId_employeeId?: Prisma.ShopMemberShopIdEmployeeIdCompoundUniqueInput
+  shopId_userId?: Prisma.ShopMemberShopIdUserIdCompoundUniqueInput
   AND?: Prisma.ShopMemberWhereInput | Prisma.ShopMemberWhereInput[]
   OR?: Prisma.ShopMemberWhereInput[]
   NOT?: Prisma.ShopMemberWhereInput | Prisma.ShopMemberWhereInput[]
   shopId?: Prisma.IntFilter<"ShopMember"> | number
-  employeeId?: Prisma.IntFilter<"ShopMember"> | number
+  userId?: Prisma.IntFilter<"ShopMember"> | number
   roleId?: Prisma.IntFilter<"ShopMember"> | number
   createdAt?: Prisma.DateTimeFilter<"ShopMember"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"ShopMember"> | Date | string | null
   shop?: Prisma.XOR<Prisma.ShopScalarRelationFilter, Prisma.ShopWhereInput>
-  employee?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   role?: Prisma.XOR<Prisma.ShopRoleScalarRelationFilter, Prisma.ShopRoleWhereInput>
-}, "id" | "shopId_employeeId">
+}, "id" | "shopId_userId">
 
 export type ShopMemberOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   shopId?: Prisma.SortOrder
-  employeeId?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
   roleId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -289,7 +289,7 @@ export type ShopMemberScalarWhereWithAggregatesInput = {
   NOT?: Prisma.ShopMemberScalarWhereWithAggregatesInput | Prisma.ShopMemberScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"ShopMember"> | number
   shopId?: Prisma.IntWithAggregatesFilter<"ShopMember"> | number
-  employeeId?: Prisma.IntWithAggregatesFilter<"ShopMember"> | number
+  userId?: Prisma.IntWithAggregatesFilter<"ShopMember"> | number
   roleId?: Prisma.IntWithAggregatesFilter<"ShopMember"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ShopMember"> | Date | string
   deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ShopMember"> | Date | string | null
@@ -299,14 +299,14 @@ export type ShopMemberCreateInput = {
   createdAt?: Date | string
   deletedAt?: Date | string | null
   shop: Prisma.ShopCreateNestedOneWithoutShopMembersInput
-  employee: Prisma.UserCreateNestedOneWithoutShopMembersInput
+  user: Prisma.UserCreateNestedOneWithoutShopMembersInput
   role: Prisma.ShopRoleCreateNestedOneWithoutShopMembersInput
 }
 
 export type ShopMemberUncheckedCreateInput = {
   id?: number
   shopId: number
-  employeeId: number
+  userId: number
   roleId: number
   createdAt?: Date | string
   deletedAt?: Date | string | null
@@ -316,14 +316,14 @@ export type ShopMemberUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shop?: Prisma.ShopUpdateOneRequiredWithoutShopMembersNestedInput
-  employee?: Prisma.UserUpdateOneRequiredWithoutShopMembersNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutShopMembersNestedInput
   role?: Prisma.ShopRoleUpdateOneRequiredWithoutShopMembersNestedInput
 }
 
 export type ShopMemberUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   shopId?: Prisma.IntFieldUpdateOperationsInput | number
-  employeeId?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.IntFieldUpdateOperationsInput | number
   roleId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -332,7 +332,7 @@ export type ShopMemberUncheckedUpdateInput = {
 export type ShopMemberCreateManyInput = {
   id?: number
   shopId: number
-  employeeId: number
+  userId: number
   roleId: number
   createdAt?: Date | string
   deletedAt?: Date | string | null
@@ -346,7 +346,7 @@ export type ShopMemberUpdateManyMutationInput = {
 export type ShopMemberUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   shopId?: Prisma.IntFieldUpdateOperationsInput | number
-  employeeId?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.IntFieldUpdateOperationsInput | number
   roleId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -362,15 +362,15 @@ export type ShopMemberOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type ShopMemberShopIdEmployeeIdCompoundUniqueInput = {
+export type ShopMemberShopIdUserIdCompoundUniqueInput = {
   shopId: number
-  employeeId: number
+  userId: number
 }
 
 export type ShopMemberCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   shopId?: Prisma.SortOrder
-  employeeId?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
   roleId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -379,14 +379,14 @@ export type ShopMemberCountOrderByAggregateInput = {
 export type ShopMemberAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   shopId?: Prisma.SortOrder
-  employeeId?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
   roleId?: Prisma.SortOrder
 }
 
 export type ShopMemberMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   shopId?: Prisma.SortOrder
-  employeeId?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
   roleId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -395,7 +395,7 @@ export type ShopMemberMaxOrderByAggregateInput = {
 export type ShopMemberMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   shopId?: Prisma.SortOrder
-  employeeId?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
   roleId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -404,49 +404,49 @@ export type ShopMemberMinOrderByAggregateInput = {
 export type ShopMemberSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   shopId?: Prisma.SortOrder
-  employeeId?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
   roleId?: Prisma.SortOrder
 }
 
-export type ShopMemberCreateNestedManyWithoutEmployeeInput = {
-  create?: Prisma.XOR<Prisma.ShopMemberCreateWithoutEmployeeInput, Prisma.ShopMemberUncheckedCreateWithoutEmployeeInput> | Prisma.ShopMemberCreateWithoutEmployeeInput[] | Prisma.ShopMemberUncheckedCreateWithoutEmployeeInput[]
-  connectOrCreate?: Prisma.ShopMemberCreateOrConnectWithoutEmployeeInput | Prisma.ShopMemberCreateOrConnectWithoutEmployeeInput[]
-  createMany?: Prisma.ShopMemberCreateManyEmployeeInputEnvelope
+export type ShopMemberCreateNestedManyWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.ShopMemberCreateWithoutUserInput, Prisma.ShopMemberUncheckedCreateWithoutUserInput> | Prisma.ShopMemberCreateWithoutUserInput[] | Prisma.ShopMemberUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.ShopMemberCreateOrConnectWithoutUserInput | Prisma.ShopMemberCreateOrConnectWithoutUserInput[]
+  createMany?: Prisma.ShopMemberCreateManyUserInputEnvelope
   connect?: Prisma.ShopMemberWhereUniqueInput | Prisma.ShopMemberWhereUniqueInput[]
 }
 
-export type ShopMemberUncheckedCreateNestedManyWithoutEmployeeInput = {
-  create?: Prisma.XOR<Prisma.ShopMemberCreateWithoutEmployeeInput, Prisma.ShopMemberUncheckedCreateWithoutEmployeeInput> | Prisma.ShopMemberCreateWithoutEmployeeInput[] | Prisma.ShopMemberUncheckedCreateWithoutEmployeeInput[]
-  connectOrCreate?: Prisma.ShopMemberCreateOrConnectWithoutEmployeeInput | Prisma.ShopMemberCreateOrConnectWithoutEmployeeInput[]
-  createMany?: Prisma.ShopMemberCreateManyEmployeeInputEnvelope
+export type ShopMemberUncheckedCreateNestedManyWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.ShopMemberCreateWithoutUserInput, Prisma.ShopMemberUncheckedCreateWithoutUserInput> | Prisma.ShopMemberCreateWithoutUserInput[] | Prisma.ShopMemberUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.ShopMemberCreateOrConnectWithoutUserInput | Prisma.ShopMemberCreateOrConnectWithoutUserInput[]
+  createMany?: Prisma.ShopMemberCreateManyUserInputEnvelope
   connect?: Prisma.ShopMemberWhereUniqueInput | Prisma.ShopMemberWhereUniqueInput[]
 }
 
-export type ShopMemberUpdateManyWithoutEmployeeNestedInput = {
-  create?: Prisma.XOR<Prisma.ShopMemberCreateWithoutEmployeeInput, Prisma.ShopMemberUncheckedCreateWithoutEmployeeInput> | Prisma.ShopMemberCreateWithoutEmployeeInput[] | Prisma.ShopMemberUncheckedCreateWithoutEmployeeInput[]
-  connectOrCreate?: Prisma.ShopMemberCreateOrConnectWithoutEmployeeInput | Prisma.ShopMemberCreateOrConnectWithoutEmployeeInput[]
-  upsert?: Prisma.ShopMemberUpsertWithWhereUniqueWithoutEmployeeInput | Prisma.ShopMemberUpsertWithWhereUniqueWithoutEmployeeInput[]
-  createMany?: Prisma.ShopMemberCreateManyEmployeeInputEnvelope
+export type ShopMemberUpdateManyWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.ShopMemberCreateWithoutUserInput, Prisma.ShopMemberUncheckedCreateWithoutUserInput> | Prisma.ShopMemberCreateWithoutUserInput[] | Prisma.ShopMemberUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.ShopMemberCreateOrConnectWithoutUserInput | Prisma.ShopMemberCreateOrConnectWithoutUserInput[]
+  upsert?: Prisma.ShopMemberUpsertWithWhereUniqueWithoutUserInput | Prisma.ShopMemberUpsertWithWhereUniqueWithoutUserInput[]
+  createMany?: Prisma.ShopMemberCreateManyUserInputEnvelope
   set?: Prisma.ShopMemberWhereUniqueInput | Prisma.ShopMemberWhereUniqueInput[]
   disconnect?: Prisma.ShopMemberWhereUniqueInput | Prisma.ShopMemberWhereUniqueInput[]
   delete?: Prisma.ShopMemberWhereUniqueInput | Prisma.ShopMemberWhereUniqueInput[]
   connect?: Prisma.ShopMemberWhereUniqueInput | Prisma.ShopMemberWhereUniqueInput[]
-  update?: Prisma.ShopMemberUpdateWithWhereUniqueWithoutEmployeeInput | Prisma.ShopMemberUpdateWithWhereUniqueWithoutEmployeeInput[]
-  updateMany?: Prisma.ShopMemberUpdateManyWithWhereWithoutEmployeeInput | Prisma.ShopMemberUpdateManyWithWhereWithoutEmployeeInput[]
+  update?: Prisma.ShopMemberUpdateWithWhereUniqueWithoutUserInput | Prisma.ShopMemberUpdateWithWhereUniqueWithoutUserInput[]
+  updateMany?: Prisma.ShopMemberUpdateManyWithWhereWithoutUserInput | Prisma.ShopMemberUpdateManyWithWhereWithoutUserInput[]
   deleteMany?: Prisma.ShopMemberScalarWhereInput | Prisma.ShopMemberScalarWhereInput[]
 }
 
-export type ShopMemberUncheckedUpdateManyWithoutEmployeeNestedInput = {
-  create?: Prisma.XOR<Prisma.ShopMemberCreateWithoutEmployeeInput, Prisma.ShopMemberUncheckedCreateWithoutEmployeeInput> | Prisma.ShopMemberCreateWithoutEmployeeInput[] | Prisma.ShopMemberUncheckedCreateWithoutEmployeeInput[]
-  connectOrCreate?: Prisma.ShopMemberCreateOrConnectWithoutEmployeeInput | Prisma.ShopMemberCreateOrConnectWithoutEmployeeInput[]
-  upsert?: Prisma.ShopMemberUpsertWithWhereUniqueWithoutEmployeeInput | Prisma.ShopMemberUpsertWithWhereUniqueWithoutEmployeeInput[]
-  createMany?: Prisma.ShopMemberCreateManyEmployeeInputEnvelope
+export type ShopMemberUncheckedUpdateManyWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.ShopMemberCreateWithoutUserInput, Prisma.ShopMemberUncheckedCreateWithoutUserInput> | Prisma.ShopMemberCreateWithoutUserInput[] | Prisma.ShopMemberUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.ShopMemberCreateOrConnectWithoutUserInput | Prisma.ShopMemberCreateOrConnectWithoutUserInput[]
+  upsert?: Prisma.ShopMemberUpsertWithWhereUniqueWithoutUserInput | Prisma.ShopMemberUpsertWithWhereUniqueWithoutUserInput[]
+  createMany?: Prisma.ShopMemberCreateManyUserInputEnvelope
   set?: Prisma.ShopMemberWhereUniqueInput | Prisma.ShopMemberWhereUniqueInput[]
   disconnect?: Prisma.ShopMemberWhereUniqueInput | Prisma.ShopMemberWhereUniqueInput[]
   delete?: Prisma.ShopMemberWhereUniqueInput | Prisma.ShopMemberWhereUniqueInput[]
   connect?: Prisma.ShopMemberWhereUniqueInput | Prisma.ShopMemberWhereUniqueInput[]
-  update?: Prisma.ShopMemberUpdateWithWhereUniqueWithoutEmployeeInput | Prisma.ShopMemberUpdateWithWhereUniqueWithoutEmployeeInput[]
-  updateMany?: Prisma.ShopMemberUpdateManyWithWhereWithoutEmployeeInput | Prisma.ShopMemberUpdateManyWithWhereWithoutEmployeeInput[]
+  update?: Prisma.ShopMemberUpdateWithWhereUniqueWithoutUserInput | Prisma.ShopMemberUpdateWithWhereUniqueWithoutUserInput[]
+  updateMany?: Prisma.ShopMemberUpdateManyWithWhereWithoutUserInput | Prisma.ShopMemberUpdateManyWithWhereWithoutUserInput[]
   deleteMany?: Prisma.ShopMemberScalarWhereInput | Prisma.ShopMemberScalarWhereInput[]
 }
 
@@ -534,14 +534,14 @@ export type ShopMemberUncheckedUpdateManyWithoutRoleNestedInput = {
   deleteMany?: Prisma.ShopMemberScalarWhereInput | Prisma.ShopMemberScalarWhereInput[]
 }
 
-export type ShopMemberCreateWithoutEmployeeInput = {
+export type ShopMemberCreateWithoutUserInput = {
   createdAt?: Date | string
   deletedAt?: Date | string | null
   shop: Prisma.ShopCreateNestedOneWithoutShopMembersInput
   role: Prisma.ShopRoleCreateNestedOneWithoutShopMembersInput
 }
 
-export type ShopMemberUncheckedCreateWithoutEmployeeInput = {
+export type ShopMemberUncheckedCreateWithoutUserInput = {
   id?: number
   shopId: number
   roleId: number
@@ -549,30 +549,30 @@ export type ShopMemberUncheckedCreateWithoutEmployeeInput = {
   deletedAt?: Date | string | null
 }
 
-export type ShopMemberCreateOrConnectWithoutEmployeeInput = {
+export type ShopMemberCreateOrConnectWithoutUserInput = {
   where: Prisma.ShopMemberWhereUniqueInput
-  create: Prisma.XOR<Prisma.ShopMemberCreateWithoutEmployeeInput, Prisma.ShopMemberUncheckedCreateWithoutEmployeeInput>
+  create: Prisma.XOR<Prisma.ShopMemberCreateWithoutUserInput, Prisma.ShopMemberUncheckedCreateWithoutUserInput>
 }
 
-export type ShopMemberCreateManyEmployeeInputEnvelope = {
-  data: Prisma.ShopMemberCreateManyEmployeeInput | Prisma.ShopMemberCreateManyEmployeeInput[]
+export type ShopMemberCreateManyUserInputEnvelope = {
+  data: Prisma.ShopMemberCreateManyUserInput | Prisma.ShopMemberCreateManyUserInput[]
   skipDuplicates?: boolean
 }
 
-export type ShopMemberUpsertWithWhereUniqueWithoutEmployeeInput = {
+export type ShopMemberUpsertWithWhereUniqueWithoutUserInput = {
   where: Prisma.ShopMemberWhereUniqueInput
-  update: Prisma.XOR<Prisma.ShopMemberUpdateWithoutEmployeeInput, Prisma.ShopMemberUncheckedUpdateWithoutEmployeeInput>
-  create: Prisma.XOR<Prisma.ShopMemberCreateWithoutEmployeeInput, Prisma.ShopMemberUncheckedCreateWithoutEmployeeInput>
+  update: Prisma.XOR<Prisma.ShopMemberUpdateWithoutUserInput, Prisma.ShopMemberUncheckedUpdateWithoutUserInput>
+  create: Prisma.XOR<Prisma.ShopMemberCreateWithoutUserInput, Prisma.ShopMemberUncheckedCreateWithoutUserInput>
 }
 
-export type ShopMemberUpdateWithWhereUniqueWithoutEmployeeInput = {
+export type ShopMemberUpdateWithWhereUniqueWithoutUserInput = {
   where: Prisma.ShopMemberWhereUniqueInput
-  data: Prisma.XOR<Prisma.ShopMemberUpdateWithoutEmployeeInput, Prisma.ShopMemberUncheckedUpdateWithoutEmployeeInput>
+  data: Prisma.XOR<Prisma.ShopMemberUpdateWithoutUserInput, Prisma.ShopMemberUncheckedUpdateWithoutUserInput>
 }
 
-export type ShopMemberUpdateManyWithWhereWithoutEmployeeInput = {
+export type ShopMemberUpdateManyWithWhereWithoutUserInput = {
   where: Prisma.ShopMemberScalarWhereInput
-  data: Prisma.XOR<Prisma.ShopMemberUpdateManyMutationInput, Prisma.ShopMemberUncheckedUpdateManyWithoutEmployeeInput>
+  data: Prisma.XOR<Prisma.ShopMemberUpdateManyMutationInput, Prisma.ShopMemberUncheckedUpdateManyWithoutUserInput>
 }
 
 export type ShopMemberScalarWhereInput = {
@@ -581,7 +581,7 @@ export type ShopMemberScalarWhereInput = {
   NOT?: Prisma.ShopMemberScalarWhereInput | Prisma.ShopMemberScalarWhereInput[]
   id?: Prisma.IntFilter<"ShopMember"> | number
   shopId?: Prisma.IntFilter<"ShopMember"> | number
-  employeeId?: Prisma.IntFilter<"ShopMember"> | number
+  userId?: Prisma.IntFilter<"ShopMember"> | number
   roleId?: Prisma.IntFilter<"ShopMember"> | number
   createdAt?: Prisma.DateTimeFilter<"ShopMember"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"ShopMember"> | Date | string | null
@@ -590,13 +590,13 @@ export type ShopMemberScalarWhereInput = {
 export type ShopMemberCreateWithoutShopInput = {
   createdAt?: Date | string
   deletedAt?: Date | string | null
-  employee: Prisma.UserCreateNestedOneWithoutShopMembersInput
+  user: Prisma.UserCreateNestedOneWithoutShopMembersInput
   role: Prisma.ShopRoleCreateNestedOneWithoutShopMembersInput
 }
 
 export type ShopMemberUncheckedCreateWithoutShopInput = {
   id?: number
-  employeeId: number
+  userId: number
   roleId: number
   createdAt?: Date | string
   deletedAt?: Date | string | null
@@ -632,13 +632,13 @@ export type ShopMemberCreateWithoutRoleInput = {
   createdAt?: Date | string
   deletedAt?: Date | string | null
   shop: Prisma.ShopCreateNestedOneWithoutShopMembersInput
-  employee: Prisma.UserCreateNestedOneWithoutShopMembersInput
+  user: Prisma.UserCreateNestedOneWithoutShopMembersInput
 }
 
 export type ShopMemberUncheckedCreateWithoutRoleInput = {
   id?: number
   shopId: number
-  employeeId: number
+  userId: number
   createdAt?: Date | string
   deletedAt?: Date | string | null
 }
@@ -669,7 +669,7 @@ export type ShopMemberUpdateManyWithWhereWithoutRoleInput = {
   data: Prisma.XOR<Prisma.ShopMemberUpdateManyMutationInput, Prisma.ShopMemberUncheckedUpdateManyWithoutRoleInput>
 }
 
-export type ShopMemberCreateManyEmployeeInput = {
+export type ShopMemberCreateManyUserInput = {
   id?: number
   shopId: number
   roleId: number
@@ -677,14 +677,14 @@ export type ShopMemberCreateManyEmployeeInput = {
   deletedAt?: Date | string | null
 }
 
-export type ShopMemberUpdateWithoutEmployeeInput = {
+export type ShopMemberUpdateWithoutUserInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shop?: Prisma.ShopUpdateOneRequiredWithoutShopMembersNestedInput
   role?: Prisma.ShopRoleUpdateOneRequiredWithoutShopMembersNestedInput
 }
 
-export type ShopMemberUncheckedUpdateWithoutEmployeeInput = {
+export type ShopMemberUncheckedUpdateWithoutUserInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   shopId?: Prisma.IntFieldUpdateOperationsInput | number
   roleId?: Prisma.IntFieldUpdateOperationsInput | number
@@ -692,7 +692,7 @@ export type ShopMemberUncheckedUpdateWithoutEmployeeInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
-export type ShopMemberUncheckedUpdateManyWithoutEmployeeInput = {
+export type ShopMemberUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   shopId?: Prisma.IntFieldUpdateOperationsInput | number
   roleId?: Prisma.IntFieldUpdateOperationsInput | number
@@ -702,7 +702,7 @@ export type ShopMemberUncheckedUpdateManyWithoutEmployeeInput = {
 
 export type ShopMemberCreateManyShopInput = {
   id?: number
-  employeeId: number
+  userId: number
   roleId: number
   createdAt?: Date | string
   deletedAt?: Date | string | null
@@ -711,13 +711,13 @@ export type ShopMemberCreateManyShopInput = {
 export type ShopMemberUpdateWithoutShopInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  employee?: Prisma.UserUpdateOneRequiredWithoutShopMembersNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutShopMembersNestedInput
   role?: Prisma.ShopRoleUpdateOneRequiredWithoutShopMembersNestedInput
 }
 
 export type ShopMemberUncheckedUpdateWithoutShopInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  employeeId?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.IntFieldUpdateOperationsInput | number
   roleId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -725,7 +725,7 @@ export type ShopMemberUncheckedUpdateWithoutShopInput = {
 
 export type ShopMemberUncheckedUpdateManyWithoutShopInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  employeeId?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.IntFieldUpdateOperationsInput | number
   roleId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -734,7 +734,7 @@ export type ShopMemberUncheckedUpdateManyWithoutShopInput = {
 export type ShopMemberCreateManyRoleInput = {
   id?: number
   shopId: number
-  employeeId: number
+  userId: number
   createdAt?: Date | string
   deletedAt?: Date | string | null
 }
@@ -743,13 +743,13 @@ export type ShopMemberUpdateWithoutRoleInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shop?: Prisma.ShopUpdateOneRequiredWithoutShopMembersNestedInput
-  employee?: Prisma.UserUpdateOneRequiredWithoutShopMembersNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutShopMembersNestedInput
 }
 
 export type ShopMemberUncheckedUpdateWithoutRoleInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   shopId?: Prisma.IntFieldUpdateOperationsInput | number
-  employeeId?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -757,7 +757,7 @@ export type ShopMemberUncheckedUpdateWithoutRoleInput = {
 export type ShopMemberUncheckedUpdateManyWithoutRoleInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   shopId?: Prisma.IntFieldUpdateOperationsInput | number
-  employeeId?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -767,62 +767,62 @@ export type ShopMemberUncheckedUpdateManyWithoutRoleInput = {
 export type ShopMemberSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   shopId?: boolean
-  employeeId?: boolean
+  userId?: boolean
   roleId?: boolean
   createdAt?: boolean
   deletedAt?: boolean
   shop?: boolean | Prisma.ShopDefaultArgs<ExtArgs>
-  employee?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   role?: boolean | Prisma.ShopRoleDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["shopMember"]>
 
 export type ShopMemberSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   shopId?: boolean
-  employeeId?: boolean
+  userId?: boolean
   roleId?: boolean
   createdAt?: boolean
   deletedAt?: boolean
   shop?: boolean | Prisma.ShopDefaultArgs<ExtArgs>
-  employee?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   role?: boolean | Prisma.ShopRoleDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["shopMember"]>
 
 export type ShopMemberSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   shopId?: boolean
-  employeeId?: boolean
+  userId?: boolean
   roleId?: boolean
   createdAt?: boolean
   deletedAt?: boolean
   shop?: boolean | Prisma.ShopDefaultArgs<ExtArgs>
-  employee?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   role?: boolean | Prisma.ShopRoleDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["shopMember"]>
 
 export type ShopMemberSelectScalar = {
   id?: boolean
   shopId?: boolean
-  employeeId?: boolean
+  userId?: boolean
   roleId?: boolean
   createdAt?: boolean
   deletedAt?: boolean
 }
 
-export type ShopMemberOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "shopId" | "employeeId" | "roleId" | "createdAt" | "deletedAt", ExtArgs["result"]["shopMember"]>
+export type ShopMemberOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "shopId" | "userId" | "roleId" | "createdAt" | "deletedAt", ExtArgs["result"]["shopMember"]>
 export type ShopMemberInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   shop?: boolean | Prisma.ShopDefaultArgs<ExtArgs>
-  employee?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   role?: boolean | Prisma.ShopRoleDefaultArgs<ExtArgs>
 }
 export type ShopMemberIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   shop?: boolean | Prisma.ShopDefaultArgs<ExtArgs>
-  employee?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   role?: boolean | Prisma.ShopRoleDefaultArgs<ExtArgs>
 }
 export type ShopMemberIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   shop?: boolean | Prisma.ShopDefaultArgs<ExtArgs>
-  employee?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   role?: boolean | Prisma.ShopRoleDefaultArgs<ExtArgs>
 }
 
@@ -830,13 +830,13 @@ export type $ShopMemberPayload<ExtArgs extends runtime.Types.Extensions.Internal
   name: "ShopMember"
   objects: {
     shop: Prisma.$ShopPayload<ExtArgs>
-    employee: Prisma.$UserPayload<ExtArgs>
+    user: Prisma.$UserPayload<ExtArgs>
     role: Prisma.$ShopRolePayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     shopId: number
-    employeeId: number
+    userId: number
     roleId: number
     createdAt: Date
     deletedAt: Date | null
@@ -1235,7 +1235,7 @@ readonly fields: ShopMemberFieldRefs;
 export interface Prisma__ShopMemberClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   shop<T extends Prisma.ShopDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ShopDefaultArgs<ExtArgs>>): Prisma.Prisma__ShopClient<runtime.Types.Result.GetResult<Prisma.$ShopPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  employee<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   role<T extends Prisma.ShopRoleDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ShopRoleDefaultArgs<ExtArgs>>): Prisma.Prisma__ShopRoleClient<runtime.Types.Result.GetResult<Prisma.$ShopRolePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1268,7 +1268,7 @@ export interface Prisma__ShopMemberClient<T, Null = never, ExtArgs extends runti
 export interface ShopMemberFieldRefs {
   readonly id: Prisma.FieldRef<"ShopMember", 'Int'>
   readonly shopId: Prisma.FieldRef<"ShopMember", 'Int'>
-  readonly employeeId: Prisma.FieldRef<"ShopMember", 'Int'>
+  readonly userId: Prisma.FieldRef<"ShopMember", 'Int'>
   readonly roleId: Prisma.FieldRef<"ShopMember", 'Int'>
   readonly createdAt: Prisma.FieldRef<"ShopMember", 'DateTime'>
   readonly deletedAt: Prisma.FieldRef<"ShopMember", 'DateTime'>

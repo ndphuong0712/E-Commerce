@@ -1,4 +1,4 @@
-export type GuardType = 'BearerToken'
+export type GuardType = 'AccessToken' | 'AccessTokenShop'
 export type ConditionGuard = 'And' | 'Or'
 export type AppGuardMetadata = {
   guardTypes: GuardType[]

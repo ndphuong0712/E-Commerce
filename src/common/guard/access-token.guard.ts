@@ -10,7 +10,7 @@ import { Request } from 'express'
 export class AccessTokenGuard implements CanActivate {
   constructor(
     private readonly tokenService: TokenService,
-    private readonly prismaService: PrismaService
+    protected readonly prismaService: PrismaService
   ) {}
   async canActivate(context: ExecutionContext) {
     const request = context.switchToHttp().getRequest<Request>()
@@ -25,8 +25,8 @@ export class AccessTokenGuard implements CanActivate {
       where: { id: payload.roleId },
       include: { permissions: { where: { deletedAt: null, path, method } } }
     })
+    ;(request as any).user = payload
     if (role?.permissions.length! > 0) {
-      ;(request as any).user = payload
       return true
     }
     throw ERROR.ACCESS_DENIED()

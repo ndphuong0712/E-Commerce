@@ -1,4 +1,5 @@
 import { APP_GUARD_KEY } from '@common/constant/guard.constant'
+import { AccessTokenShopGuard } from '@common/guard/access-token-shop.guard'
 import { AccessTokenGuard } from '@common/guard/access-token.guard'
 import { AppGuardMetadata, GuardType } from '@common/type/guard.type'
 import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common'
@@ -9,10 +10,12 @@ export class AppGuard implements CanActivate {
   private guardMap: Record<GuardType, CanActivate>
   constructor(
     private readonly reflector: Reflector,
-    private readonly accessTokenGuard: AccessTokenGuard
+    private readonly accessTokenGuard: AccessTokenGuard,
+    private readonly accessTokenShopGuard: AccessTokenShopGuard
   ) {
     this.guardMap = {
-      BearerToken: this.accessTokenGuard
+      AccessToken: this.accessTokenGuard,
+      AccessTokenShop: this.accessTokenShopGuard
     }
   }
   async canActivate(context: ExecutionContext) {

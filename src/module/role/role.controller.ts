@@ -1,12 +1,11 @@
 import EnableGuards from '@common/decorator/enable-guards.decorator'
-import { PaginationQueryDto } from '@common/dto/pagination.dto'
 import customResponse from '@common/utils/custom-response'
 import { CreateRoleDto, UpdateRoleDto } from '@module/role/role.dto'
 import { RoleService } from '@module/role/role.service'
-import { Body, Controller, Delete, Get, Param, ParseIntPipe, Post, Put, Query } from '@nestjs/common'
+import { Body, Controller, Delete, Get, Param, ParseIntPipe, Post, Put } from '@nestjs/common'
 
 @Controller('role')
-@EnableGuards(['BearerToken'])
+@EnableGuards(['AccessToken'])
 export class RoleController {
   constructor(private readonly roleService: RoleService) {}
 
@@ -23,9 +22,9 @@ export class RoleController {
   }
 
   @Get()
-  async getList(@Query() query: PaginationQueryDto) {
-    const { items, total } = await this.roleService.findList(query)
-    return customResponse(items, { ...query, total })
+  async getAll() {
+    const data = await this.roleService.getAll()
+    return customResponse(data)
   }
 
   @Delete(':id')

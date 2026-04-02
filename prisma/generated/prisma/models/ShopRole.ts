@@ -225,7 +225,7 @@ export type ShopRoleWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"ShopRole"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"ShopRole"> | Date | string | null
   shopMembers?: Prisma.ShopMemberListRelationFilter
-  shopPermissions?: Prisma.PermissionListRelationFilter
+  permissions?: Prisma.PermissionListRelationFilter
 }
 
 export type ShopRoleOrderByWithRelationInput = {
@@ -236,7 +236,7 @@ export type ShopRoleOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   shopMembers?: Prisma.ShopMemberOrderByRelationAggregateInput
-  shopPermissions?: Prisma.PermissionOrderByRelationAggregateInput
+  permissions?: Prisma.PermissionOrderByRelationAggregateInput
 }
 
 export type ShopRoleWhereUniqueInput = Prisma.AtLeast<{
@@ -250,7 +250,7 @@ export type ShopRoleWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"ShopRole"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"ShopRole"> | Date | string | null
   shopMembers?: Prisma.ShopMemberListRelationFilter
-  shopPermissions?: Prisma.PermissionListRelationFilter
+  permissions?: Prisma.PermissionListRelationFilter
 }, "id" | "name">
 
 export type ShopRoleOrderByWithAggregationInput = {
@@ -286,7 +286,7 @@ export type ShopRoleCreateInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   shopMembers?: Prisma.ShopMemberCreateNestedManyWithoutRoleInput
-  shopPermissions?: Prisma.PermissionCreateNestedManyWithoutShopRolesInput
+  permissions?: Prisma.PermissionCreateNestedManyWithoutShopRolesInput
 }
 
 export type ShopRoleUncheckedCreateInput = {
@@ -297,7 +297,7 @@ export type ShopRoleUncheckedCreateInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   shopMembers?: Prisma.ShopMemberUncheckedCreateNestedManyWithoutRoleInput
-  shopPermissions?: Prisma.PermissionUncheckedCreateNestedManyWithoutShopRolesInput
+  permissions?: Prisma.PermissionUncheckedCreateNestedManyWithoutShopRolesInput
 }
 
 export type ShopRoleUpdateInput = {
@@ -307,7 +307,7 @@ export type ShopRoleUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shopMembers?: Prisma.ShopMemberUpdateManyWithoutRoleNestedInput
-  shopPermissions?: Prisma.PermissionUpdateManyWithoutShopRolesNestedInput
+  permissions?: Prisma.PermissionUpdateManyWithoutShopRolesNestedInput
 }
 
 export type ShopRoleUncheckedUpdateInput = {
@@ -318,7 +318,7 @@ export type ShopRoleUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shopMembers?: Prisma.ShopMemberUncheckedUpdateManyWithoutRoleNestedInput
-  shopPermissions?: Prisma.PermissionUncheckedUpdateManyWithoutShopRolesNestedInput
+  permissions?: Prisma.PermissionUncheckedUpdateManyWithoutShopRolesNestedInput
 }
 
 export type ShopRoleCreateManyInput = {
@@ -397,41 +397,41 @@ export type ShopRoleScalarRelationFilter = {
   isNot?: Prisma.ShopRoleWhereInput
 }
 
-export type ShopRoleCreateNestedManyWithoutShopPermissionsInput = {
-  create?: Prisma.XOR<Prisma.ShopRoleCreateWithoutShopPermissionsInput, Prisma.ShopRoleUncheckedCreateWithoutShopPermissionsInput> | Prisma.ShopRoleCreateWithoutShopPermissionsInput[] | Prisma.ShopRoleUncheckedCreateWithoutShopPermissionsInput[]
-  connectOrCreate?: Prisma.ShopRoleCreateOrConnectWithoutShopPermissionsInput | Prisma.ShopRoleCreateOrConnectWithoutShopPermissionsInput[]
+export type ShopRoleCreateNestedManyWithoutPermissionsInput = {
+  create?: Prisma.XOR<Prisma.ShopRoleCreateWithoutPermissionsInput, Prisma.ShopRoleUncheckedCreateWithoutPermissionsInput> | Prisma.ShopRoleCreateWithoutPermissionsInput[] | Prisma.ShopRoleUncheckedCreateWithoutPermissionsInput[]
+  connectOrCreate?: Prisma.ShopRoleCreateOrConnectWithoutPermissionsInput | Prisma.ShopRoleCreateOrConnectWithoutPermissionsInput[]
   connect?: Prisma.ShopRoleWhereUniqueInput | Prisma.ShopRoleWhereUniqueInput[]
 }
 
-export type ShopRoleUncheckedCreateNestedManyWithoutShopPermissionsInput = {
-  create?: Prisma.XOR<Prisma.ShopRoleCreateWithoutShopPermissionsInput, Prisma.ShopRoleUncheckedCreateWithoutShopPermissionsInput> | Prisma.ShopRoleCreateWithoutShopPermissionsInput[] | Prisma.ShopRoleUncheckedCreateWithoutShopPermissionsInput[]
-  connectOrCreate?: Prisma.ShopRoleCreateOrConnectWithoutShopPermissionsInput | Prisma.ShopRoleCreateOrConnectWithoutShopPermissionsInput[]
+export type ShopRoleUncheckedCreateNestedManyWithoutPermissionsInput = {
+  create?: Prisma.XOR<Prisma.ShopRoleCreateWithoutPermissionsInput, Prisma.ShopRoleUncheckedCreateWithoutPermissionsInput> | Prisma.ShopRoleCreateWithoutPermissionsInput[] | Prisma.ShopRoleUncheckedCreateWithoutPermissionsInput[]
+  connectOrCreate?: Prisma.ShopRoleCreateOrConnectWithoutPermissionsInput | Prisma.ShopRoleCreateOrConnectWithoutPermissionsInput[]
   connect?: Prisma.ShopRoleWhereUniqueInput | Prisma.ShopRoleWhereUniqueInput[]
 }
 
-export type ShopRoleUpdateManyWithoutShopPermissionsNestedInput = {
-  create?: Prisma.XOR<Prisma.ShopRoleCreateWithoutShopPermissionsInput, Prisma.ShopRoleUncheckedCreateWithoutShopPermissionsInput> | Prisma.ShopRoleCreateWithoutShopPermissionsInput[] | Prisma.ShopRoleUncheckedCreateWithoutShopPermissionsInput[]
-  connectOrCreate?: Prisma.ShopRoleCreateOrConnectWithoutShopPermissionsInput | Prisma.ShopRoleCreateOrConnectWithoutShopPermissionsInput[]
-  upsert?: Prisma.ShopRoleUpsertWithWhereUniqueWithoutShopPermissionsInput | Prisma.ShopRoleUpsertWithWhereUniqueWithoutShopPermissionsInput[]
+export type ShopRoleUpdateManyWithoutPermissionsNestedInput = {
+  create?: Prisma.XOR<Prisma.ShopRoleCreateWithoutPermissionsInput, Prisma.ShopRoleUncheckedCreateWithoutPermissionsInput> | Prisma.ShopRoleCreateWithoutPermissionsInput[] | Prisma.ShopRoleUncheckedCreateWithoutPermissionsInput[]
+  connectOrCreate?: Prisma.ShopRoleCreateOrConnectWithoutPermissionsInput | Prisma.ShopRoleCreateOrConnectWithoutPermissionsInput[]
+  upsert?: Prisma.ShopRoleUpsertWithWhereUniqueWithoutPermissionsInput | Prisma.ShopRoleUpsertWithWhereUniqueWithoutPermissionsInput[]
   set?: Prisma.ShopRoleWhereUniqueInput | Prisma.ShopRoleWhereUniqueInput[]
   disconnect?: Prisma.ShopRoleWhereUniqueInput | Prisma.ShopRoleWhereUniqueInput[]
   delete?: Prisma.ShopRoleWhereUniqueInput | Prisma.ShopRoleWhereUniqueInput[]
   connect?: Prisma.ShopRoleWhereUniqueInput | Prisma.ShopRoleWhereUniqueInput[]
-  update?: Prisma.ShopRoleUpdateWithWhereUniqueWithoutShopPermissionsInput | Prisma.ShopRoleUpdateWithWhereUniqueWithoutShopPermissionsInput[]
-  updateMany?: Prisma.ShopRoleUpdateManyWithWhereWithoutShopPermissionsInput | Prisma.ShopRoleUpdateManyWithWhereWithoutShopPermissionsInput[]
+  update?: Prisma.ShopRoleUpdateWithWhereUniqueWithoutPermissionsInput | Prisma.ShopRoleUpdateWithWhereUniqueWithoutPermissionsInput[]
+  updateMany?: Prisma.ShopRoleUpdateManyWithWhereWithoutPermissionsInput | Prisma.ShopRoleUpdateManyWithWhereWithoutPermissionsInput[]
   deleteMany?: Prisma.ShopRoleScalarWhereInput | Prisma.ShopRoleScalarWhereInput[]
 }
 
-export type ShopRoleUncheckedUpdateManyWithoutShopPermissionsNestedInput = {
-  create?: Prisma.XOR<Prisma.ShopRoleCreateWithoutShopPermissionsInput, Prisma.ShopRoleUncheckedCreateWithoutShopPermissionsInput> | Prisma.ShopRoleCreateWithoutShopPermissionsInput[] | Prisma.ShopRoleUncheckedCreateWithoutShopPermissionsInput[]
-  connectOrCreate?: Prisma.ShopRoleCreateOrConnectWithoutShopPermissionsInput | Prisma.ShopRoleCreateOrConnectWithoutShopPermissionsInput[]
-  upsert?: Prisma.ShopRoleUpsertWithWhereUniqueWithoutShopPermissionsInput | Prisma.ShopRoleUpsertWithWhereUniqueWithoutShopPermissionsInput[]
+export type ShopRoleUncheckedUpdateManyWithoutPermissionsNestedInput = {
+  create?: Prisma.XOR<Prisma.ShopRoleCreateWithoutPermissionsInput, Prisma.ShopRoleUncheckedCreateWithoutPermissionsInput> | Prisma.ShopRoleCreateWithoutPermissionsInput[] | Prisma.ShopRoleUncheckedCreateWithoutPermissionsInput[]
+  connectOrCreate?: Prisma.ShopRoleCreateOrConnectWithoutPermissionsInput | Prisma.ShopRoleCreateOrConnectWithoutPermissionsInput[]
+  upsert?: Prisma.ShopRoleUpsertWithWhereUniqueWithoutPermissionsInput | Prisma.ShopRoleUpsertWithWhereUniqueWithoutPermissionsInput[]
   set?: Prisma.ShopRoleWhereUniqueInput | Prisma.ShopRoleWhereUniqueInput[]
   disconnect?: Prisma.ShopRoleWhereUniqueInput | Prisma.ShopRoleWhereUniqueInput[]
   delete?: Prisma.ShopRoleWhereUniqueInput | Prisma.ShopRoleWhereUniqueInput[]
   connect?: Prisma.ShopRoleWhereUniqueInput | Prisma.ShopRoleWhereUniqueInput[]
-  update?: Prisma.ShopRoleUpdateWithWhereUniqueWithoutShopPermissionsInput | Prisma.ShopRoleUpdateWithWhereUniqueWithoutShopPermissionsInput[]
-  updateMany?: Prisma.ShopRoleUpdateManyWithWhereWithoutShopPermissionsInput | Prisma.ShopRoleUpdateManyWithWhereWithoutShopPermissionsInput[]
+  update?: Prisma.ShopRoleUpdateWithWhereUniqueWithoutPermissionsInput | Prisma.ShopRoleUpdateWithWhereUniqueWithoutPermissionsInput[]
+  updateMany?: Prisma.ShopRoleUpdateManyWithWhereWithoutPermissionsInput | Prisma.ShopRoleUpdateManyWithWhereWithoutPermissionsInput[]
   deleteMany?: Prisma.ShopRoleScalarWhereInput | Prisma.ShopRoleScalarWhereInput[]
 }
 
@@ -449,7 +449,7 @@ export type ShopRoleUpdateOneRequiredWithoutShopMembersNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ShopRoleUpdateToOneWithWhereWithoutShopMembersInput, Prisma.ShopRoleUpdateWithoutShopMembersInput>, Prisma.ShopRoleUncheckedUpdateWithoutShopMembersInput>
 }
 
-export type ShopRoleCreateWithoutShopPermissionsInput = {
+export type ShopRoleCreateWithoutPermissionsInput = {
   name: string
   description?: string
   createdAt?: Date | string
@@ -458,7 +458,7 @@ export type ShopRoleCreateWithoutShopPermissionsInput = {
   shopMembers?: Prisma.ShopMemberCreateNestedManyWithoutRoleInput
 }
 
-export type ShopRoleUncheckedCreateWithoutShopPermissionsInput = {
+export type ShopRoleUncheckedCreateWithoutPermissionsInput = {
   id?: number
   name: string
   description?: string
@@ -468,25 +468,25 @@ export type ShopRoleUncheckedCreateWithoutShopPermissionsInput = {
   shopMembers?: Prisma.ShopMemberUncheckedCreateNestedManyWithoutRoleInput
 }
 
-export type ShopRoleCreateOrConnectWithoutShopPermissionsInput = {
+export type ShopRoleCreateOrConnectWithoutPermissionsInput = {
   where: Prisma.ShopRoleWhereUniqueInput
-  create: Prisma.XOR<Prisma.ShopRoleCreateWithoutShopPermissionsInput, Prisma.ShopRoleUncheckedCreateWithoutShopPermissionsInput>
+  create: Prisma.XOR<Prisma.ShopRoleCreateWithoutPermissionsInput, Prisma.ShopRoleUncheckedCreateWithoutPermissionsInput>
 }
 
-export type ShopRoleUpsertWithWhereUniqueWithoutShopPermissionsInput = {
+export type ShopRoleUpsertWithWhereUniqueWithoutPermissionsInput = {
   where: Prisma.ShopRoleWhereUniqueInput
-  update: Prisma.XOR<Prisma.ShopRoleUpdateWithoutShopPermissionsInput, Prisma.ShopRoleUncheckedUpdateWithoutShopPermissionsInput>
-  create: Prisma.XOR<Prisma.ShopRoleCreateWithoutShopPermissionsInput, Prisma.ShopRoleUncheckedCreateWithoutShopPermissionsInput>
+  update: Prisma.XOR<Prisma.ShopRoleUpdateWithoutPermissionsInput, Prisma.ShopRoleUncheckedUpdateWithoutPermissionsInput>
+  create: Prisma.XOR<Prisma.ShopRoleCreateWithoutPermissionsInput, Prisma.ShopRoleUncheckedCreateWithoutPermissionsInput>
 }
 
-export type ShopRoleUpdateWithWhereUniqueWithoutShopPermissionsInput = {
+export type ShopRoleUpdateWithWhereUniqueWithoutPermissionsInput = {
   where: Prisma.ShopRoleWhereUniqueInput
-  data: Prisma.XOR<Prisma.ShopRoleUpdateWithoutShopPermissionsInput, Prisma.ShopRoleUncheckedUpdateWithoutShopPermissionsInput>
+  data: Prisma.XOR<Prisma.ShopRoleUpdateWithoutPermissionsInput, Prisma.ShopRoleUncheckedUpdateWithoutPermissionsInput>
 }
 
-export type ShopRoleUpdateManyWithWhereWithoutShopPermissionsInput = {
+export type ShopRoleUpdateManyWithWhereWithoutPermissionsInput = {
   where: Prisma.ShopRoleScalarWhereInput
-  data: Prisma.XOR<Prisma.ShopRoleUpdateManyMutationInput, Prisma.ShopRoleUncheckedUpdateManyWithoutShopPermissionsInput>
+  data: Prisma.XOR<Prisma.ShopRoleUpdateManyMutationInput, Prisma.ShopRoleUncheckedUpdateManyWithoutPermissionsInput>
 }
 
 export type ShopRoleScalarWhereInput = {
@@ -507,7 +507,7 @@ export type ShopRoleCreateWithoutShopMembersInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
-  shopPermissions?: Prisma.PermissionCreateNestedManyWithoutShopRolesInput
+  permissions?: Prisma.PermissionCreateNestedManyWithoutShopRolesInput
 }
 
 export type ShopRoleUncheckedCreateWithoutShopMembersInput = {
@@ -517,7 +517,7 @@ export type ShopRoleUncheckedCreateWithoutShopMembersInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
-  shopPermissions?: Prisma.PermissionUncheckedCreateNestedManyWithoutShopRolesInput
+  permissions?: Prisma.PermissionUncheckedCreateNestedManyWithoutShopRolesInput
 }
 
 export type ShopRoleCreateOrConnectWithoutShopMembersInput = {
@@ -542,7 +542,7 @@ export type ShopRoleUpdateWithoutShopMembersInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  shopPermissions?: Prisma.PermissionUpdateManyWithoutShopRolesNestedInput
+  permissions?: Prisma.PermissionUpdateManyWithoutShopRolesNestedInput
 }
 
 export type ShopRoleUncheckedUpdateWithoutShopMembersInput = {
@@ -552,10 +552,10 @@ export type ShopRoleUncheckedUpdateWithoutShopMembersInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  shopPermissions?: Prisma.PermissionUncheckedUpdateManyWithoutShopRolesNestedInput
+  permissions?: Prisma.PermissionUncheckedUpdateManyWithoutShopRolesNestedInput
 }
 
-export type ShopRoleUpdateWithoutShopPermissionsInput = {
+export type ShopRoleUpdateWithoutPermissionsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -564,7 +564,7 @@ export type ShopRoleUpdateWithoutShopPermissionsInput = {
   shopMembers?: Prisma.ShopMemberUpdateManyWithoutRoleNestedInput
 }
 
-export type ShopRoleUncheckedUpdateWithoutShopPermissionsInput = {
+export type ShopRoleUncheckedUpdateWithoutPermissionsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
@@ -574,7 +574,7 @@ export type ShopRoleUncheckedUpdateWithoutShopPermissionsInput = {
   shopMembers?: Prisma.ShopMemberUncheckedUpdateManyWithoutRoleNestedInput
 }
 
-export type ShopRoleUncheckedUpdateManyWithoutShopPermissionsInput = {
+export type ShopRoleUncheckedUpdateManyWithoutPermissionsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
@@ -590,12 +590,12 @@ export type ShopRoleUncheckedUpdateManyWithoutShopPermissionsInput = {
 
 export type ShopRoleCountOutputType = {
   shopMembers: number
-  shopPermissions: number
+  permissions: number
 }
 
 export type ShopRoleCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   shopMembers?: boolean | ShopRoleCountOutputTypeCountShopMembersArgs
-  shopPermissions?: boolean | ShopRoleCountOutputTypeCountShopPermissionsArgs
+  permissions?: boolean | ShopRoleCountOutputTypeCountPermissionsArgs
 }
 
 /**
@@ -618,7 +618,7 @@ export type ShopRoleCountOutputTypeCountShopMembersArgs<ExtArgs extends runtime.
 /**
  * ShopRoleCountOutputType without action
  */
-export type ShopRoleCountOutputTypeCountShopPermissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type ShopRoleCountOutputTypeCountPermissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.PermissionWhereInput
 }
 
@@ -631,7 +631,7 @@ export type ShopRoleSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   updatedAt?: boolean
   deletedAt?: boolean
   shopMembers?: boolean | Prisma.ShopRole$shopMembersArgs<ExtArgs>
-  shopPermissions?: boolean | Prisma.ShopRole$shopPermissionsArgs<ExtArgs>
+  permissions?: boolean | Prisma.ShopRole$permissionsArgs<ExtArgs>
   _count?: boolean | Prisma.ShopRoleCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["shopRole"]>
 
@@ -665,7 +665,7 @@ export type ShopRoleSelectScalar = {
 export type ShopRoleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["shopRole"]>
 export type ShopRoleInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   shopMembers?: boolean | Prisma.ShopRole$shopMembersArgs<ExtArgs>
-  shopPermissions?: boolean | Prisma.ShopRole$shopPermissionsArgs<ExtArgs>
+  permissions?: boolean | Prisma.ShopRole$permissionsArgs<ExtArgs>
   _count?: boolean | Prisma.ShopRoleCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ShopRoleIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -675,7 +675,7 @@ export type $ShopRolePayload<ExtArgs extends runtime.Types.Extensions.InternalAr
   name: "ShopRole"
   objects: {
     shopMembers: Prisma.$ShopMemberPayload<ExtArgs>[]
-    shopPermissions: Prisma.$PermissionPayload<ExtArgs>[]
+    permissions: Prisma.$PermissionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1079,7 +1079,7 @@ readonly fields: ShopRoleFieldRefs;
 export interface Prisma__ShopRoleClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   shopMembers<T extends Prisma.ShopRole$shopMembersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ShopRole$shopMembersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShopMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  shopPermissions<T extends Prisma.ShopRole$shopPermissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ShopRole$shopPermissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PermissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  permissions<T extends Prisma.ShopRole$permissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ShopRole$permissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PermissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1527,9 +1527,9 @@ export type ShopRole$shopMembersArgs<ExtArgs extends runtime.Types.Extensions.In
 }
 
 /**
- * ShopRole.shopPermissions
+ * ShopRole.permissions
  */
-export type ShopRole$shopPermissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type ShopRole$permissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the Permission
    */

@@ -19,6 +19,8 @@ import { ProfileModule } from './module/profile/profile.module'
 import { MediaModule } from '@module/media/media.module'
 import { BrandModule } from '@module/brand/brand.module'
 import { CategoryModule } from '@module/category/category.module'
+import { ShopRoleModule } from '@module/shop-role/shop-role.module'
+import { AccessTokenShopGuard } from '@common/guard/access-token-shop.guard'
 
 @Module({
   imports: [
@@ -34,12 +36,14 @@ import { CategoryModule } from '@module/category/category.module'
     ProfileModule,
     MediaModule,
     BrandModule,
-    CategoryModule
+    CategoryModule,
+    ShopRoleModule
   ],
   controllers: [AppController],
   providers: [
     AppService,
     AccessTokenGuard,
+    AccessTokenShopGuard,
     { provide: APP_PIPE, useClass: ZodValidationPipe },
     { provide: APP_INTERCEPTOR, useClass: ResponseInterceptor },
     { provide: APP_FILTER, useClass: AllExceptionsFilter },

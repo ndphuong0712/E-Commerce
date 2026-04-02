@@ -7,7 +7,7 @@ import { AccessTokenPayload } from '@common/type/token.type'
 import User from '@common/decorator/user.decorator'
 
 @Controller('user')
-@EnableGuards(['BearerToken'])
+@EnableGuards(['AccessToken'])
 export class UserController {
   constructor(private readonly userService: UserService) {}
 

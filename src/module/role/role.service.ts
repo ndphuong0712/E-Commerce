@@ -1,7 +1,6 @@
 import { UserService } from '@module/user/user.service'
 import { BASE_ROLES } from '@common/constant/role.constant'
 import { DuplicateError } from '@common/error/duplicate.error'
-import { PaginationQuery } from '@common/type/pagination.type'
 import { PermissionService } from '@module/permission/permission.service'
 import { RoleRepository } from '@module/role/role.repository'
 import { CreateRole, UpdateRole } from '@module/role/role.type'
@@ -26,13 +25,13 @@ export class RoleService {
   }
 
   async getById(id: number) {
-    const role = await this.roleRepository.findById(id)
+    const role = await this.roleRepository.findByIdWithPermissions(id)
     if (!role) throw ERROR.ROLE_NOT_FOUND()
     return role
   }
 
-  findList(query: PaginationQuery) {
-    return this.roleRepository.findList(query)
+  getAll() {
+    return this.roleRepository.findAll()
   }
 
   async delete(id: number) {

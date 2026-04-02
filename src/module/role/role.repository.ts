@@ -1,4 +1,3 @@
-import { PaginationQuery } from '@common/type/pagination.type'
 import { CreateRole, UpdateRole } from '@module/role/role.type'
 import { Injectable } from '@nestjs/common'
 import { PrismaService } from '@shared/service/prisma.service'
@@ -11,22 +10,19 @@ export class RoleRepository {
     return this.prismaService.role.create({ data })
   }
 
-  findById(id: number) {
+  findByIdWithPermissions(id: number) {
     return this.prismaService.role.findUnique({
       where: { id },
       include: { permissions: { where: { deletedAt: null } } }
     })
   }
 
-  async findList(query: PaginationQuery) {
-    const [total, items] = await Promise.all([
-      this.prismaService.role.count(),
-      this.prismaService.role.findMany({
-        skip: (query.page - 1) * query.limit,
-        take: query.limit
-      })
-    ])
-    return { items, total }
+  findById(id: number) {
+    return this.prismaService.role.findUnique({ where: { id } })
+  }
+
+  findAll() {
+    return this.prismaService.role.findMany()
   }
 
   delete(id: number) {

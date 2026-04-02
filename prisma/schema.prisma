@@ -177,25 +177,25 @@ model ShopRole {
   updatedAt   DateTime  @updatedAt
   deletedAt   DateTime?
 
-  shopMembers     ShopMember[]
-  shopPermissions Permission[]
+  shopMembers ShopMember[]
+  permissions Permission[]
 
   @@unique([name], where: { deletedAt: null })
 }
 
 model ShopMember {
-  id         Int       @id @default(autoincrement())
-  shopId     Int
-  employeeId Int
-  roleId     Int
-  createdAt  DateTime  @default(now())
-  deletedAt  DateTime?
+  id        Int       @id @default(autoincrement())
+  shopId    Int
+  userId    Int
+  roleId    Int
+  createdAt DateTime  @default(now())
+  deletedAt DateTime?
 
-  shop     Shop     @relation(fields: [shopId], references: [id])
-  employee User     @relation(fields: [employeeId], references: [id])
-  role     ShopRole @relation(fields: [roleId], references: [id])
+  shop Shop     @relation(fields: [shopId], references: [id])
+  user User     @relation(fields: [userId], references: [id])
+  role ShopRole @relation(fields: [roleId], references: [id])
 
-  @@unique([shopId, employeeId])
+  @@unique([shopId, userId])
 }
 
 model Brand {

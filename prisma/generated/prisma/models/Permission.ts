@@ -313,7 +313,7 @@ export type PermissionCreateInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   roles?: Prisma.RoleCreateNestedManyWithoutPermissionsInput
-  shopRoles?: Prisma.ShopRoleCreateNestedManyWithoutShopPermissionsInput
+  shopRoles?: Prisma.ShopRoleCreateNestedManyWithoutPermissionsInput
 }
 
 export type PermissionUncheckedCreateInput = {
@@ -326,7 +326,7 @@ export type PermissionUncheckedCreateInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutPermissionsInput
-  shopRoles?: Prisma.ShopRoleUncheckedCreateNestedManyWithoutShopPermissionsInput
+  shopRoles?: Prisma.ShopRoleUncheckedCreateNestedManyWithoutPermissionsInput
 }
 
 export type PermissionUpdateInput = {
@@ -338,7 +338,7 @@ export type PermissionUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   roles?: Prisma.RoleUpdateManyWithoutPermissionsNestedInput
-  shopRoles?: Prisma.ShopRoleUpdateManyWithoutShopPermissionsNestedInput
+  shopRoles?: Prisma.ShopRoleUpdateManyWithoutPermissionsNestedInput
 }
 
 export type PermissionUncheckedUpdateInput = {
@@ -351,7 +351,7 @@ export type PermissionUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   roles?: Prisma.RoleUncheckedUpdateManyWithoutPermissionsNestedInput
-  shopRoles?: Prisma.ShopRoleUncheckedUpdateManyWithoutShopPermissionsNestedInput
+  shopRoles?: Prisma.ShopRoleUncheckedUpdateManyWithoutPermissionsNestedInput
 }
 
 export type PermissionCreateManyInput = {
@@ -530,7 +530,7 @@ export type PermissionCreateWithoutRolesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
-  shopRoles?: Prisma.ShopRoleCreateNestedManyWithoutShopPermissionsInput
+  shopRoles?: Prisma.ShopRoleCreateNestedManyWithoutPermissionsInput
 }
 
 export type PermissionUncheckedCreateWithoutRolesInput = {
@@ -542,7 +542,7 @@ export type PermissionUncheckedCreateWithoutRolesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
-  shopRoles?: Prisma.ShopRoleUncheckedCreateNestedManyWithoutShopPermissionsInput
+  shopRoles?: Prisma.ShopRoleUncheckedCreateNestedManyWithoutPermissionsInput
 }
 
 export type PermissionCreateOrConnectWithoutRolesInput = {
@@ -632,7 +632,7 @@ export type PermissionUpdateWithoutRolesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  shopRoles?: Prisma.ShopRoleUpdateManyWithoutShopPermissionsNestedInput
+  shopRoles?: Prisma.ShopRoleUpdateManyWithoutPermissionsNestedInput
 }
 
 export type PermissionUncheckedUpdateWithoutRolesInput = {
@@ -644,7 +644,7 @@ export type PermissionUncheckedUpdateWithoutRolesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  shopRoles?: Prisma.ShopRoleUncheckedUpdateManyWithoutShopPermissionsNestedInput
+  shopRoles?: Prisma.ShopRoleUncheckedUpdateManyWithoutPermissionsNestedInput
 }
 
 export type PermissionUncheckedUpdateManyWithoutRolesInput = {

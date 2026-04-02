@@ -5,7 +5,7 @@ import EnableGuards from '@common/decorator/enable-guards.decorator'
 import customResponse from '@common/utils/custom-response'
 
 @Controller('permission')
-@EnableGuards(['BearerToken'])
+@EnableGuards(['AccessToken'])
 export class PermissionController {
   constructor(private readonly permissionService: PermissionService) {}
 

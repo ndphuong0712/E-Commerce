@@ -50,7 +50,7 @@ export class AuthController {
     return customResponse(data)
   }
 
-  @EnableGuards(['BearerToken'])
+  @EnableGuards(['AccessToken'])
   @Post('logout-all')
   async logoutAll(@User('userId') userId: number) {
     const data = await this.authService.logoutAll(userId)
@@ -77,14 +77,14 @@ export class AuthController {
     return { url }
   }
 
-  @EnableGuards(['BearerToken'])
+  @EnableGuards(['AccessToken'])
   @Post('/2fa/enable')
   async enable2FA(@User('userId') userId: number) {
     const data = await this.authService.enable2FA(userId)
     return customResponse(data)
   }
 
-  @EnableGuards(['BearerToken'])
+  @EnableGuards(['AccessToken'])
   @Post('/2fa/verify')
   async verify2FA(@User('userId') userId: number, @Body() body: Verify2FABodyDto) {
     const data = await this.authService.verify2FA({ userId, ...body })
@@ -97,7 +97,7 @@ export class AuthController {
     return customResponse(data)
   }
 
-  @EnableGuards(['BearerToken'])
+  @EnableGuards(['AccessToken'])
   @Post('/2fa/disable')
   async disable2FA(@User('userId') userId: number, @Body() body: Disable2FABodyDto) {
     const data = await this.authService.disable2FA({ ...body, userId })

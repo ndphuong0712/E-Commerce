@@ -9,21 +9,21 @@ export class BrandController {
   constructor(private readonly brandService: BrandService) {}
 
   @Post()
-  @EnableGuards(['BearerToken'])
+  @EnableGuards(['AccessToken'])
   async create(@Body() body: CreateBrandDto) {
     const brand = await this.brandService.create(body)
     return customResponse(brand)
   }
 
   @Put(':id')
-  @EnableGuards(['BearerToken'])
+  @EnableGuards(['AccessToken'])
   async update(@Param('id', ParseIntPipe) id: number, @Body() body: UpdateBrandDto) {
     const brand = await this.brandService.update(id, body)
     return customResponse(brand)
   }
 
   @Delete(':id')
-  @EnableGuards(['BearerToken'])
+  @EnableGuards(['AccessToken'])
   async delete(@Param('id', ParseIntPipe) id: number) {
     const brand = await this.brandService.delete(id)
     return customResponse(brand)

@@ -7,7 +7,7 @@ import { ChangeMyPasswordDto, UpdateMyProfileDto } from '@module/profile/profile
 import { Body, Controller, Get, Put } from '@nestjs/common'
 
 @Controller('me')
-@EnableGuards(['BearerToken'])
+@EnableGuards(['AccessToken'])
 export class ProfileController {
   constructor(private readonly profileService: ProfileService) {}
 

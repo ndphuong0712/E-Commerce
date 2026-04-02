@@ -2367,7 +2367,7 @@ export type ShopRoleScalarFieldEnum = (typeof ShopRoleScalarFieldEnum)[keyof typ
 export const ShopMemberScalarFieldEnum = {
   id: 'id',
   shopId: 'shopId',
-  employeeId: 'employeeId',
+  userId: 'userId',
   roleId: 'roleId',
   createdAt: 'createdAt',
   deletedAt: 'deletedAt'

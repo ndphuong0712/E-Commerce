@@ -9,7 +9,7 @@ export class MediaController {
   constructor(private readonly mediaService: MediaService) {}
 
   @Post('create-presigned-url')
-  @EnableGuards(['BearerToken'])
+  @EnableGuards(['AccessToken'])
   async createPresignedUrl(@Body() body: CreatePresignedUrlDto) {
     const result = await this.mediaService.createPresignedUrl(body.fileName)
     return customResponse(result)

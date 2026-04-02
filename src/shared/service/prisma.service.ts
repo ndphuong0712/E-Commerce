@@ -108,4 +108,12 @@ export class PrismaService {
   get category() {
     return this.client.category
   }
+
+  get shopRole() {
+    return this.client.shopRole
+  }
+
+  get shopMember() {
+    return this.client.shopMember
+  }
 }

@@ -44,6 +44,7 @@ export const ERROR = {
   PERMISSION_NOT_FOUND: () => new NotFoundException({ error: 'Permission not found' }),
   USER_NOT_FOUND: () => new NotFoundException({ error: 'User not found' }),
   ROLE_NOT_FOUND: () => new NotFoundException({ error: 'Role not found' }),
+  SHOP_ROLE_NOT_FOUND: () => new NotFoundException({ error: 'Shop role not found' }),
   BRAND_NOT_FOUND: () => new NotFoundException({ error: 'Brand not found' }),
   CATEGORY_NOT_FOUND: () => new NotFoundException({ error: 'Category not found' }),
 
