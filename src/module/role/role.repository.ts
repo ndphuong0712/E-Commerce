@@ -30,12 +30,13 @@ export class RoleRepository {
   }
 
   update(id: number, data: UpdateRole) {
+    const { name, description, permissionIds } = data
     return this.prismaService.role.update({
       where: { id },
       data: {
-        name: data.name,
-        description: data.description,
-        permissions: { set: data.permissionIds.map((item) => ({ id: item })) }
+        name,
+        description,
+        permissions: { set: permissionIds.map((item) => ({ id: item })) }
       },
       include: { permissions: { where: { deletedAt: null } } }
     })

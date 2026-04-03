@@ -10,9 +10,9 @@ export const VerificationCodeSchema = z.object({
   createdAt: z.date()
 })
 
-export const SendOtpBodySchema = VerificationCodeSchema.pick({ email: true, type: true })
+export const SendOtpSchema = VerificationCodeSchema.pick({ email: true, type: true })
 
-export const RegisterBodySchema = z
+export const RegisterSchema = z
   .object({
     email: z.email(),
     name: z.string().min(1),
@@ -22,19 +22,19 @@ export const RegisterBodySchema = z
   })
   .superRefine(matchFields('password', 'confirmPassword', 'Passwords do not match'))
 
-export const LoginBodySchema = RegisterBodySchema.pick({ email: true, password: true })
-export const RefreshTokenBodySchema = z.object({ refreshToken: z.string() })
-export const ForgotPasswordBodySchema = RegisterBodySchema.pick({ email: true })
+export const LoginSchema = RegisterSchema.pick({ email: true, password: true })
+export const RefreshTokenSchema = z.object({ refreshToken: z.string() })
+export const ForgotPasswordSchema = RegisterSchema.pick({ email: true })
   .extend({
     code: z.string(),
     newPassword: z.string().min(6),
     confirmNewPassword: z.string()
   })
   .superRefine(matchFields('newPassword', 'confirmNewPassword', 'Passwords do not match'))
-export const Verify2FABodySchema = z.object({ token: z.string(), totpCode: z.string() })
-export const Login2FABodySchema = z
+export const Verify2FASchema = z.object({ token: z.string(), totpCode: z.string() })
+export const Login2FASchema = z
   .object({ token: z.string(), totpCode: z.string().optional(), code: z.string().optional() })
   .superRefine(exclusiveFields('totpCode', 'code'))
-export const Disable2FABodySchema = Login2FABodySchema.pick({ totpCode: true, code: true }).superRefine(
+export const Disable2FASchema = Login2FASchema.pick({ totpCode: true, code: true }).superRefine(
   exclusiveFields('totpCode', 'code')
 )

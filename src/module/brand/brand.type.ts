@@ -1,4 +1,4 @@
-import { CreateBrandSchema, GetBrandListSchema, UpdateBrandSchema } from './brand.schema'
+import { CreateBrandSchema, GetBrandListSchema, UpdateBrandSchema } from '@module/brand/brand.schema'
 import z from 'zod'
 
 export type CreateBrand = z.infer<typeof CreateBrandSchema>

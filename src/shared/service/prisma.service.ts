@@ -3,14 +3,13 @@ import { ERROR } from '@common/constant/error.constant'
 import { OPERATIONS_WITH_WHERE } from '@common/constant/prisma.constant'
 import { DuplicateError } from '@common/error/duplicate.error'
 import { ForeignKeyConstraintError } from '@common/error/foreign-key-constraint.error'
-import { PrismaType, Tx } from '@common/type/prisma.type'
+import { PrismaType } from '@common/type/prisma.type'
 import { Injectable } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
 import { PrismaPg } from '@prisma/adapter-pg'
 import fs from 'fs'
 import path from 'path'
 import { PrismaClient } from 'prisma/generated/prisma/client'
-import { PrismaPromise } from 'prisma/generated/prisma/internal/prismaNamespace'
 
 const getSoftDeleteModels = () => {
   const prismaSchemaFilePath = path.resolve('prisma', 'schema.prisma')
@@ -54,7 +53,7 @@ export const createPrisma = (connectionString: string) => {
               newArgs.where = { deletedAt: null, ...newArgs.where }
             }
             return await query(newArgs)
-          } catch (err) {
+          } catch (err: any) {
             if (err.code === 'P2025') return null
             if (err.code === 'P2002') throw new DuplicateError()
             if (err.code === 'P2003') throw new ForeignKeyConstraintError()

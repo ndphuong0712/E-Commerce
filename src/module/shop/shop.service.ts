@@ -1,7 +1,5 @@
 import { Injectable } from '@nestjs/common'
-import { ShopRepository } from './shop.repository'
-import { CreateShopDto, UpdateShopDto } from './shop.dto'
-import { DatabaseService } from '@shared/service/database.service'
+import { ShopRepository } from '@module/shop/shop.repository'
 import { ERROR } from '@common/constant/error.constant'
 import { CreateShop, UpdateShop } from '@module/shop/shop.type'
 import { PrismaService } from '@shared/service/prisma.service'

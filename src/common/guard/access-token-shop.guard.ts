@@ -20,7 +20,11 @@ export class AccessTokenShopGuard extends AccessTokenGuard {
           where: { shopId_userId: { shopId, userId } },
           include: { role: { include: { permissions: { where: { deletedAt: null, path, method } } } }, shop: true }
         })
-        if (shopMember?.role.permissions.length! > 0 && !shopMember?.shop.deletedAt) {
+        if (
+          shopMember?.role.permissions.length! > 0 &&
+          !shopMember?.shop.deletedAt &&
+          shopMember?.shop.status !== 'BANNED'
+        ) {
           return true
         }
       }

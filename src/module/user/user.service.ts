@@ -114,8 +114,9 @@ export class UserService {
   }
 
   async getListForAdmin(input: GetUserListForAdmin) {
-    if (input.roleId) {
-      const role = await this.databaseService.findRoleById(input.roleId)
+    const { roleId } = input
+    if (roleId) {
+      const role = await this.databaseService.findRoleById(roleId)
       if (!role) input.roleId = undefined
     }
     return this.userRepository.findList(input)
@@ -125,15 +126,16 @@ export class UserService {
     return this.userRepository.existsByRoleId(roleId)
   }
 
-  create(data: CreateUser, tx?: Tx) {
-    return this.userRepository.create(data, tx)
+  create(input: CreateUser, tx?: Tx) {
+    return this.userRepository.create(input, tx)
   }
 
   async createByAdmin(input: CreateUserByAdmin, actorId: number) {
     try {
+      const { roleId, password } = input
       const actor = await this.validateActorOrThrow(actorId)
-      const role = await this.validateRoleForCreateOrThow(input.roleId, actor)
-      input.password = this.passwordService.hash(input.password)
+      const role = await this.validateRoleForCreateOrThow(roleId, actor)
+      input.password = this.passwordService.hash(password)
       const createdUser = await this.userRepository.create(input)
       return { ...createdUser, role }
     } catch (err) {
@@ -147,8 +149,8 @@ export class UserService {
     }
   }
 
-  updatePasswordByEmail(data: UpdatePasswordByEmail, tx?: Tx) {
-    return this.userRepository.updatePasswordByEmail(data, tx)
+  updatePasswordByEmail(input: UpdatePasswordByEmail, tx?: Tx) {
+    return this.userRepository.updatePasswordByEmail(input, tx)
   }
 
   updateTotpSecret(id: number, totpSecret: string | null, tx?: Tx) {
@@ -165,10 +167,11 @@ export class UserService {
 
   async updateByAdmin(id: number, input: UpdateUserByAdmin, actorId: number) {
     try {
+      const { password, roleId } = input
       if (id === actorId) throw ERROR.CANNOT_UPDATE_YOURSELF()
       const [user, actor] = await Promise.all([this.validateUserOrThrow(id), this.validateActorOrThrow(actorId)])
-      await this.validateRoleForUpdateOrThrow(input.roleId, user, actor)
-      if (input.password) input.password = this.passwordService.hash(input.password)
+      await this.validateRoleForUpdateOrThrow(roleId, user, actor)
+      if (password) input.password = this.passwordService.hash(password)
       const updatedUserData = await this.userRepository.update(id, input)
       if (!updatedUserData) throw ERROR.USER_NOT_FOUND()
       return updatedUserData

@@ -1,7 +1,6 @@
 import { Injectable } from '@nestjs/common'
 import { PrismaService } from '@shared/service/prisma.service'
-import { CreateCategory, UpdateCategory, GetAllCategoriesQuery } from './category.type'
-import { Tx } from '@common/type/prisma.type'
+import { CreateCategory, UpdateCategory, GetAllCategoriesQuery } from '@module/category/category.type'
 
 @Injectable()
 export class CategoryRepository {

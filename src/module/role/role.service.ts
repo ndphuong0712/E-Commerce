@@ -47,12 +47,13 @@ export class RoleService {
 
   async update(id: number, input: UpdateRole) {
     try {
+      const { permissionIds } = input
       const role = await this.roleRepository.findById(id)
       if (!role) throw ERROR.ROLE_NOT_FOUND()
       if (BASE_ROLES.includes(role.name)) throw ERROR.CANNOT_MODIFY_SYSTEM_ROLE()
-      if (input.permissionIds.length > 0) {
-        const permissions = await this.permissionService.findByIds(input.permissionIds)
-        if (permissions.length !== input.permissionIds.length) {
+      if (permissionIds.length > 0) {
+        const permissions = await this.permissionService.findByIds(permissionIds)
+        if (permissions.length !== permissionIds.length) {
           throw ERROR.INVALID_PERMISSION_IDS()
         }
       }

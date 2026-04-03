@@ -1,15 +1,15 @@
 import { Body, Controller, Get, Ip, Post, Query, Redirect } from '@nestjs/common'
 import { AuthService } from '@module/auth/auth.service'
 import {
-  Disable2FABodyDto,
-  ForgotPasswordBodyDto,
-  Login2FABodyDto,
-  LoginBodyDto,
-  LogoutBodyDto,
-  RefreshTokenBodyDto,
+  Disable2FADto,
+  ForgotPasswordDto,
+  Login2FADto,
+  LoginDto,
+  LogoutDto,
+  RefreshTokenDto,
   RegisterBodyDto,
-  SendOtpBodyDto,
-  Verify2FABodyDto
+  SendOtpDto,
+  Verify2FADto
 } from '@module/auth/auth.dto'
 import customResponse from '@common/utils/custom-response'
 import UserAgent from '@common/decorator/user-agent.decorator'
@@ -21,7 +21,7 @@ export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
   @Post('send-otp')
-  async sendOTP(@Body() body: SendOtpBodyDto) {
+  async sendOTP(@Body() body: SendOtpDto) {
     const data = await this.authService.sendOtp(body)
     return customResponse(data)
   }
@@ -33,19 +33,19 @@ export class AuthController {
   }
 
   @Post('login')
-  async login(@Body() body: LoginBodyDto, @UserAgent() userAgent: string, @Ip() ip: string) {
-    const data = await this.authService.login({ ...body, userAgent, ip })
+  async login(@Body() body: LoginDto, @UserAgent() userAgent: string, @Ip() ip: string) {
+    const data = await this.authService.login(body, { userAgent, ip })
     return customResponse(data)
   }
 
   @Post('refresh-token')
-  async refreshToken(@Body() body: RefreshTokenBodyDto, @Ip() ip: string) {
-    const data = await this.authService.refreshToken({ ...body, ip })
+  async refreshToken(@Body() body: RefreshTokenDto, @Ip() ip: string) {
+    const data = await this.authService.refreshToken(body.refreshToken, ip)
     return customResponse(data)
   }
 
   @Post('logout')
-  async logout(@Body() body: LogoutBodyDto) {
+  async logout(@Body() body: LogoutDto) {
     const data = await this.authService.logout(body.refreshToken)
     return customResponse(data)
   }
@@ -58,7 +58,7 @@ export class AuthController {
   }
 
   @Post('forgot-password')
-  async forgotPassword(@Body() body: ForgotPasswordBodyDto) {
+  async forgotPassword(@Body() body: ForgotPasswordDto) {
     const data = await this.authService.forgotPassword(body)
     return customResponse(data)
   }
@@ -86,21 +86,21 @@ export class AuthController {
 
   @EnableGuards(['AccessToken'])
   @Post('/2fa/verify')
-  async verify2FA(@User('userId') userId: number, @Body() body: Verify2FABodyDto) {
-    const data = await this.authService.verify2FA({ userId, ...body })
+  async verify2FA(@User('userId') userId: number, @Body() body: Verify2FADto) {
+    const data = await this.authService.verify2FA(userId, body)
     return customResponse(data)
   }
 
   @Post('/login/2fa')
-  async login2FA(@Body() body: Login2FABodyDto, @UserAgent() userAgent: string, @Ip() ip: string) {
-    const data = await this.authService.login2FA({ ...body, userAgent, ip })
+  async login2FA(@Body() body: Login2FADto, @UserAgent() userAgent: string, @Ip() ip: string) {
+    const data = await this.authService.login2FA(body, { userAgent, ip })
     return customResponse(data)
   }
 
   @EnableGuards(['AccessToken'])
   @Post('/2fa/disable')
-  async disable2FA(@User('userId') userId: number, @Body() body: Disable2FABodyDto) {
-    const data = await this.authService.disable2FA({ ...body, userId })
+  async disable2FA(@User('userId') userId: number, @Body() body: Disable2FADto) {
+    const data = await this.authService.disable2FA(userId, body)
     return customResponse(data)
   }
 }

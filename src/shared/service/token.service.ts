@@ -52,7 +52,7 @@ export class TokenService {
   async verifyAccessToken(token: string): Promise<AccessTokenPayload> {
     try {
       return await this.jwtService.verifyAsync(token, { secret: this.configService.get('ACCESS_TOKEN_SECRET') })
-    } catch (err) {
+    } catch (err: any) {
       throw ERROR.UNAUTHORIZED_WITH_MESSAGE(err.message)
     }
   }
@@ -60,7 +60,7 @@ export class TokenService {
   async verifyRefreshToken(token: string): Promise<RefreshTokenPayload> {
     try {
       return await this.jwtService.verifyAsync(token, { secret: this.configService.get('REFRESH_TOKEN_SECRET') })
-    } catch (err) {
+    } catch (err: any) {
       throw ERROR.UNAUTHORIZED_WITH_MESSAGE(err.message)
     }
   }
@@ -92,7 +92,7 @@ export class TokenService {
   async verifySetup2FAToken(token: string): Promise<Setup2FATokenPayload> {
     try {
       return await this.jwtService.verifyAsync(token, { secret: this.configService.get('SETUP_2FA_TOKEN_SECRET') })
-    } catch (err) {
+    } catch (err: any) {
       throw ERROR.UNAUTHORIZED_WITH_MESSAGE(err.message)
     }
   }
@@ -100,7 +100,7 @@ export class TokenService {
   async verifyLogin2FAToken(token: string): Promise<Login2FATokenPayload> {
     try {
       return await this.jwtService.verifyAsync(token, { secret: this.configService.get('LOGIN_2FA_TOKEN_SECRET') })
-    } catch (err) {
+    } catch (err: any) {
       throw ERROR.UNAUTHORIZED_WITH_MESSAGE(err.message)
     }
   }
@@ -108,7 +108,7 @@ export class TokenService {
   async verifyInviteMemberToken(token: string): Promise<InviteMemberTokenPayload> {
     try {
       return await this.jwtService.verifyAsync(token, { secret: this.configService.get('INVITE_MEMBER_SECRET') })
-    } catch (err) {
+    } catch (err: any) {
       throw ERROR.UNAUTHORIZED_WITH_MESSAGE(err.message)
     }
   }

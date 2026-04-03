@@ -76,7 +76,8 @@ export class UserRepository {
   }
 
   updatePasswordByEmail(data: UpdatePasswordByEmail, tx: Tx = this.prismaService.client) {
-    return tx.user.update({ where: { email: data.email }, data: { password: data.password } })
+    const { email, password } = data
+    return tx.user.update({ where: { email }, data: { password } })
   }
 
   updateTotpSecret(id: number, totpSecret: string | null, tx: Tx = this.prismaService.client) {

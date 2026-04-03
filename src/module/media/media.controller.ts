@@ -1,6 +1,6 @@
 import { Body, Controller, Post } from '@nestjs/common'
-import { MediaService } from './media.service'
-import { CreatePresignedUrlDto } from './media.dto'
+import { MediaService } from '@module/media/media.service'
+import { CreatePresignedUrlDto } from '@module/media/media.dto'
 import customResponse from '@common/utils/custom-response'
 import EnableGuards from '@common/decorator/enable-guards.decorator'
 

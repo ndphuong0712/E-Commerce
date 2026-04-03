@@ -1,6 +1,6 @@
 import { Body, Controller, Delete, Get, Param, ParseIntPipe, Post, Put } from '@nestjs/common'
-import { ShopService } from './shop.service'
-import { CreateShopDto, UpdateShopDto } from './shop.dto'
+import { ShopService } from '@module/shop/shop.service'
+import { CreateShopDto, UpdateShopDto } from '@module/shop/shop.dto'
 import ShopId from '@common/decorator/shop-id.decorator'
 import customResponse from '@common/utils/custom-response'
 import EnableGuards from '@common/decorator/enable-guards.decorator'

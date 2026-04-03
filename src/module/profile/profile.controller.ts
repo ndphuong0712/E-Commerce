@@ -1,4 +1,4 @@
-import { ProfileService } from './profile.service'
+import { ProfileService } from '@module/profile/profile.service'
 import EnableGuards from '@common/decorator/enable-guards.decorator'
 import User from '@common/decorator/user.decorator'
 import { AccessTokenPayload } from '@common/type/token.type'

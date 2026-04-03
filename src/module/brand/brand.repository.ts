@@ -1,4 +1,4 @@
-import { CreateBrand, GetBrandList, UpdateBrand } from './brand.type'
+import { CreateBrand, GetBrandList, UpdateBrand } from '@module/brand/brand.type'
 import { Injectable } from '@nestjs/common'
 import { PrismaService } from '@shared/service/prisma.service'
 import { Prisma } from 'prisma/generated/prisma/client'
@@ -20,7 +20,6 @@ export class BrandRepository {
     const where: Prisma.BrandWhereInput = {
       name: { contains: search, mode: 'insensitive' }
     }
-
     const [items, total] = await Promise.all([
       this.prismaService.brand.findMany({
         where,
@@ -29,7 +28,6 @@ export class BrandRepository {
       }),
       this.prismaService.brand.count({ where })
     ])
-
     return { items, total }
   }
 

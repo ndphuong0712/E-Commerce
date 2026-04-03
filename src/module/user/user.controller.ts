@@ -3,7 +3,6 @@ import { UserService } from '@module/user/user.service'
 import EnableGuards from '@common/decorator/enable-guards.decorator'
 import customResponse from '@common/utils/custom-response'
 import { CreateUserByAdminDto, GetUserListForAdminDto, UpdateUserByAdminDto } from '@module/user/user.dto'
-import { AccessTokenPayload } from '@common/type/token.type'
 import User from '@common/decorator/user.decorator'
 
 @Controller('user')
@@ -24,8 +23,8 @@ export class UserController {
   }
 
   @Post()
-  async create(@Body() body: CreateUserByAdminDto, @User() user: AccessTokenPayload) {
-    const data = await this.userService.createByAdmin(body, user.userId)
+  async create(@Body() body: CreateUserByAdminDto, @User('userId') userId: number) {
+    const data = await this.userService.createByAdmin(body, userId)
     return customResponse(data)
   }
 
@@ -33,15 +32,15 @@ export class UserController {
   async update(
     @Param('id', ParseIntPipe) id: number,
     @Body() body: UpdateUserByAdminDto,
-    @User() user: AccessTokenPayload
+    @User('userId') userId: number
   ) {
-    const data = await this.userService.updateByAdmin(id, body, user.userId)
+    const data = await this.userService.updateByAdmin(id, body, userId)
     return customResponse(data)
   }
 
   @Delete(':id')
-  async delete(@Param('id', ParseIntPipe) id: number, @User() user: AccessTokenPayload) {
-    const data = await this.userService.deleteByAdmin(id, user.userId)
+  async delete(@Param('id', ParseIntPipe) id: number, @User('userId') userId: number) {
+    const data = await this.userService.deleteByAdmin(id, userId)
     return customResponse(data)
   }
 }

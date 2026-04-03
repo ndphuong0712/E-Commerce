@@ -1,6 +1,6 @@
-import { BrandController } from './brand.controller'
-import { BrandRepository } from './brand.repository'
-import { BrandService } from './brand.service'
+import { BrandController } from '@module/brand/brand.controller'
+import { BrandRepository } from '@module/brand/brand.repository'
+import { BrandService } from '@module/brand/brand.service'
 import { Module } from '@nestjs/common'
 
 @Module({

@@ -1,5 +1,5 @@
 import { ERROR } from '@common/constant/error.constant'
-import { PasswordService } from './../../shared/service/password.service'
+import { PasswordService } from '@shared/service/password.service'
 import { ChangeMyPassword, UpdateMyProfile } from '@module/profile/profile.type'
 import { UserService } from '@module/user/user.service'
 import { Injectable } from '@nestjs/common'
@@ -22,11 +22,12 @@ export class ProfileService {
   }
 
   async changeMyPassword(id: number, input: ChangeMyPassword) {
+    const { password, newPassword } = input
     const user = await this.userService.getActiveOrThrow(id)
-    if (!this.passwordService.compare(input.password, user.password)) {
+    if (!this.passwordService.compare(password, user.password)) {
       throw ERROR.CURRENT_PASSWORD_INCORRECT()
     }
-    const hash = this.passwordService.hash(input.newPassword)
+    const hash = this.passwordService.hash(newPassword)
     const updatedUser = await this.userService.updatePassword(id, hash)
     if (!updatedUser) throw ERROR.USER_NOT_FOUND()
     return { message: 'Change password successfully' }

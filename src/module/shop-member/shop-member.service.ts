@@ -1,5 +1,4 @@
 import { Injectable } from '@nestjs/common'
-import { Prisma } from '@prisma/client'
 import { ERROR } from '@common/constant/error.constant'
 import { ShopMemberRepository } from '@module/shop-member/shop-member.repository'
 import { CreateShopMember, InviteMember } from '@module/shop-member/shop-member.type'
@@ -38,26 +37,23 @@ export class ShopMemberService {
   }
 
   async inviteMember(shopId: number, input: InviteMember) {
+    const { email, roleId } = input
     const [user, role, shop] = await Promise.all([
-      this.userService.findByEmail(input.email),
-      this.databaseService.findShopRoleById(input.roleId),
+      this.userService.findByEmail(email),
+      this.databaseService.findShopRoleById(roleId),
       this.databaseService.findShopById(shopId)
     ])
-
     if (!user) throw ERROR.EMAIL_NOT_FOUND()
     if (!role) throw ERROR.SHOP_ROLE_NOT_FOUND()
-    if (!shop) throw ERROR.SHOP_NOT_FOUND
-
+    if (!shop) throw ERROR.SHOP_NOT_FOUND()
     if (role.name === SHOP_ROLE.OWNER) throw ERROR.CANNOT_INVITE_OWNER_ROLE()
-
     const shopMember = await this.shopMemberRepository.findByShopIdUserId(shopId, user.id)
     if (shopMember) {
       throw ERROR.USER_ALREADY_MEMBER()
     }
-
     const token = await this.tokenService.generateInviteMemberToken({ roleId: role.id, userId: user.id, shopId })
     console.log(token)
-    await this.emailService.sendMemberInvite({ email: input.email, roleName: role.name, shopName: shop.name, token })
+    await this.emailService.sendMemberInvite({ email, roleName: role.name, shopName: shop.name, token })
     return { message: 'Invite member successfully' }
   }
 

@@ -1,8 +1,8 @@
 import EnableGuards from '@common/decorator/enable-guards.decorator'
 import customResponse from '@common/utils/custom-response'
 import { Body, Controller, Delete, Get, Param, ParseIntPipe, Post, Put, Query } from '@nestjs/common'
-import { CreateCategoryDto, UpdateCategoryDto, GetAllCategoriesQueryDto } from './category.dto'
-import { CategoryService } from './category.service'
+import { CreateCategoryDto, UpdateCategoryDto, GetAllCategoriesQueryDto } from '@module/category/category.dto'
+import { CategoryService } from '@module/category/category.service'
 
 @Controller('category')
 export class CategoryController {

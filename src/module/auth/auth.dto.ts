@@ -1,21 +1,21 @@
 import {
-  Disable2FABodySchema,
-  ForgotPasswordBodySchema,
-  Login2FABodySchema,
-  LoginBodySchema,
-  RefreshTokenBodySchema,
-  RegisterBodySchema,
-  SendOtpBodySchema,
-  Verify2FABodySchema
+  Disable2FASchema,
+  ForgotPasswordSchema,
+  Login2FASchema,
+  LoginSchema,
+  RefreshTokenSchema,
+  RegisterSchema,
+  SendOtpSchema,
+  Verify2FASchema
 } from '@module/auth/auth.schema'
 import { createZodDto } from 'nestjs-zod'
 
-export class SendOtpBodyDto extends createZodDto(SendOtpBodySchema) {}
-export class RegisterBodyDto extends createZodDto(RegisterBodySchema) {}
-export class LoginBodyDto extends createZodDto(LoginBodySchema) {}
-export class RefreshTokenBodyDto extends createZodDto(RefreshTokenBodySchema) {}
-export class LogoutBodyDto extends RefreshTokenBodyDto {}
-export class ForgotPasswordBodyDto extends createZodDto(ForgotPasswordBodySchema) {}
-export class Verify2FABodyDto extends createZodDto(Verify2FABodySchema) {}
-export class Login2FABodyDto extends createZodDto(Login2FABodySchema) {}
-export class Disable2FABodyDto extends createZodDto(Disable2FABodySchema) {}
+export class SendOtpDto extends createZodDto(SendOtpSchema) {}
+export class RegisterBodyDto extends createZodDto(RegisterSchema) {}
+export class LoginDto extends createZodDto(LoginSchema) {}
+export class RefreshTokenDto extends createZodDto(RefreshTokenSchema) {}
+export class LogoutDto extends RefreshTokenDto {}
+export class ForgotPasswordDto extends createZodDto(ForgotPasswordSchema) {}
+export class Verify2FADto extends createZodDto(Verify2FASchema) {}
+export class Login2FADto extends createZodDto(Login2FASchema) {}
+export class Disable2FADto extends createZodDto(Disable2FASchema) {}

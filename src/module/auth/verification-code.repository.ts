@@ -16,27 +16,19 @@ export class VerificationCodeRepository {
   ) {}
 
   create(data: CreateVerificationCode) {
+    const { code, email, type } = data
     const expiresAt = addMinutes(new Date(), this.configService.get('OTP_EXPIRES_IN_MINUTES') as number)
     return this.prismaService.verificationCode.upsert({
-      where: {
-        email_type: {
-          email: data.email,
-          type: data.type
-        }
-      },
-      update: { code: data.code, expiresAt },
-      create: {
-        email: data.email,
-        type: data.type,
-        code: data.code,
-        expiresAt
-      }
+      where: { email_type: { email, type } },
+      update: { code, expiresAt },
+      create: { email, type, code, expiresAt }
     })
   }
 
   find(data: FindVerificationCode) {
+    const { code, email, type } = data
     return this.prismaService.verificationCode.findUnique({
-      where: { email_type: { email: data.email, type: data.type }, code: data.code }
+      where: { email_type: { email, type }, code }
     })
   }
 

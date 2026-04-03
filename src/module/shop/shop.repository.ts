@@ -1,6 +1,4 @@
 import { Injectable } from '@nestjs/common'
-import { DatabaseService } from '@shared/service/database.service'
-import { Prisma } from '@prisma/client'
 import { CreateShop, UpdateShop } from '@module/shop/shop.type'
 import { PrismaService } from '@shared/service/prisma.service'
 import { Tx } from '@common/type/prisma.type'

@@ -2,20 +2,19 @@ import { ERROR } from '@common/constant/error.constant'
 import { DuplicateError } from '@common/error/duplicate.error'
 import { ForeignKeyConstraintError } from '@common/error/foreign-key-constraint.error'
 import { Injectable } from '@nestjs/common'
-import { CategoryRepository } from './category.repository'
-import { CreateCategory, UpdateCategory, GetAllCategoriesQuery } from './category.type'
-import { PrismaService } from '@shared/service/prisma.service'
+import { CategoryRepository } from '@module/category/category.repository'
+import { CreateCategory, UpdateCategory, GetAllCategoriesQuery } from '@module/category/category.type'
 
 @Injectable()
 export class CategoryService {
   constructor(private readonly categoryRepository: CategoryRepository) {}
 
-  async create(data: CreateCategory) {
+  async create(input: CreateCategory) {
     try {
-      if (data.parentCategoryId) {
-        await this.validateParentCategory(data.parentCategoryId)
+      if (input.parentCategoryId) {
+        await this.validateParentCategory(input.parentCategoryId)
       }
-      return await this.categoryRepository.create(data)
+      return await this.categoryRepository.create(input)
     } catch (err) {
       if (err instanceof DuplicateError) {
         throw ERROR.NAME_ALREADY_EXISTS()
@@ -27,10 +26,10 @@ export class CategoryService {
     }
   }
 
-  async update(id: number, data: UpdateCategory) {
+  async update(id: number, input: UpdateCategory) {
     try {
-      if (data.parentCategoryId) {
-        await this.validateParentCategory(data.parentCategoryId)
+      if (input.parentCategoryId) {
+        await this.validateParentCategory(input.parentCategoryId)
         const category = await this.categoryRepository.findById(id)
         if (!category) {
           throw ERROR.CATEGORY_NOT_FOUND()
@@ -39,7 +38,7 @@ export class CategoryService {
           throw ERROR.INVALID_PARENT_CATEGORY()
         }
       }
-      const updatedCategory = await this.categoryRepository.update(id, data)
+      const updatedCategory = await this.categoryRepository.update(id, input)
       if (!updatedCategory) throw ERROR.CATEGORY_NOT_FOUND()
       return updatedCategory
     } catch (err) {

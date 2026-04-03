@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common'
-import { RoleController } from './role.controller'
-import { RoleService } from './role.service'
+import { RoleController } from '@module/role/role.controller'
+import { RoleService } from '@module/role/role.service'
 import { RoleRepository } from '@module/role/role.repository'
 import { PermissionModule } from '@module/permission/permission.module'
 import { UserModule } from '@module/user/user.module'

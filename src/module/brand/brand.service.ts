@@ -1,16 +1,16 @@
 import { ERROR } from '@common/constant/error.constant'
 import { DuplicateError } from '@common/error/duplicate.error'
-import { BrandRepository } from './brand.repository'
-import { CreateBrand, GetBrandList, UpdateBrand } from './brand.type'
+import { BrandRepository } from '@module/brand/brand.repository'
+import { CreateBrand, GetBrandList, UpdateBrand } from '@module/brand/brand.type'
 import { Injectable } from '@nestjs/common'
 
 @Injectable()
 export class BrandService {
   constructor(private readonly brandRepository: BrandRepository) {}
 
-  async create(data: CreateBrand) {
+  async create(input: CreateBrand) {
     try {
-      return await this.brandRepository.create(data)
+      return await this.brandRepository.create(input)
     } catch (err) {
       if (err instanceof DuplicateError) {
         throw ERROR.NAME_ALREADY_EXISTS()
@@ -19,9 +19,9 @@ export class BrandService {
     }
   }
 
-  async update(id: number, data: UpdateBrand) {
+  async update(id: number, input: UpdateBrand) {
     try {
-      const brand = await this.brandRepository.update(id, data)
+      const brand = await this.brandRepository.update(id, input)
       if (!brand) throw ERROR.BRAND_NOT_FOUND()
       return brand
     } catch (err) {

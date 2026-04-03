@@ -1,16 +1,16 @@
 import { Env } from '@common/config/env.config'
 import generateOtp from '@common/utils/generate-otp'
 import {
-  ForgotPasswordBody,
+  ForgotPassword,
   GoogleCallbackQuery,
-  RegisterBody,
-  SendOtpBody,
-  LoginInput,
-  RefreshTokenInput,
-  Verify2FAInput,
-  Login2FAInput,
-  Disable2FAInput,
-  VerificationCode
+  Register,
+  SendOtp,
+  Verify2FA,
+  Login2FA,
+  Disable2FA,
+  VerificationCode,
+  Login,
+  RequestMeta
 } from '@module/auth/auth.type'
 import { VerificationCodeRepository } from '@module/auth/verification-code.repository'
 import { UserService } from '@module/user/user.service'
@@ -52,33 +52,35 @@ export class AuthService {
     )
   }
 
-  async sendOtp(body: SendOtpBody) {
-    const user = await this.userService.findByEmail(body.email)
-    if (body.type === 'VERIFY_EMAIL' && user) {
+  async sendOtp(input: SendOtp) {
+    const { email, type } = input
+    const user = await this.userService.findByEmail(email)
+    if (type === 'VERIFY_EMAIL' && user) {
       throw ERROR.EMAIL_ALREADY_EXISTS()
     }
-    if (body.type === 'FORGOT_PASSWORD' && !user) {
+    if (type === 'FORGOT_PASSWORD' && !user) {
       throw ERROR.EMAIL_NOT_FOUND()
     }
     const code = generateOtp()
-    await this.verificationCodeRepository.create({ ...body, code })
+    await this.verificationCodeRepository.create({ email, type, code })
     console.log('Mã OTP:', code)
-    await this.emailService.sendOtp(body.email, code)
+    await this.emailService.sendOtp(email, code)
     return { message: 'Send Otp successfully' }
   }
 
-  async register(body: RegisterBody) {
+  async register(input: Register) {
+    const { email, code, password } = input
     const verificationCode = await this.getVerificationCodeOrThrow({
-      email: body.email,
+      email,
       type: 'VERIFY_EMAIL',
-      code: body.code
+      code
     })
-    const hash = this.passwordService.hash(body.password)
-    body.password = hash
+    const hash = this.passwordService.hash(password)
+    input.password = hash
 
     const data = await this.prismaService.client.$transaction(async (tx) => {
       try {
-        const user = await this.userService.create(body, tx)
+        const user = await this.userService.create(input, tx)
         await this.verificationCodeRepository.delete(verificationCode.id, tx)
         return user
       } catch (err) {
@@ -89,9 +91,11 @@ export class AuthService {
     return data
   }
 
-  async login(input: LoginInput) {
-    const user = await this.userService.findByEmail(input.email)
-    if (user === null || !this.passwordService.compare(input.password, user.password)) {
+  async login(input: Login, meta: RequestMeta) {
+    const { email, password } = input
+    const { userAgent, ip } = meta
+    const user = await this.userService.findByEmail(email)
+    if (user === null || !this.passwordService.compare(password, user.password)) {
       throw ERROR.INVALID_EMAIL_OR_PASSWORD()
     }
     if (user.status === 'BANNED') {
@@ -111,10 +115,7 @@ export class AuthService {
     // => Nếu deviceId ko tồn tại thì làm như dưới
     // Gán cookie (deviceId) cho client
     await this.prismaService.client.$transaction(async (tx) => {
-      const device = await this.deviceRepository.create(
-        { userId: user.id, userAgent: input.userAgent, ip: input.ip },
-        tx
-      )
+      const device = await this.deviceRepository.create({ userId: user.id, userAgent, ip }, tx)
       await this.refreshTokenRepository.create(
         {
           token: refreshToken,
@@ -127,10 +128,10 @@ export class AuthService {
     return { accessToken, refreshToken }
   }
 
-  async refreshToken(input: RefreshTokenInput) {
+  async refreshToken(token: string, ip: string) {
     const [{ userId }, refreshTokenDb] = await Promise.all([
-      this.tokenService.verifyRefreshToken(input.refreshToken),
-      this.refreshTokenRepository.find(input.refreshToken)
+      this.tokenService.verifyRefreshToken(token),
+      this.refreshTokenRepository.find(token)
     ])
     if (!refreshTokenDb || refreshTokenDb.revokedAt) {
       throw ERROR.INVALID_REFRESH_TOKEN()
@@ -142,11 +143,11 @@ export class AuthService {
     ])
     const refreshTokenPayload = this.tokenService.decodeRefreshToken(refreshToken)
     await this.prismaService.client.$transaction(async (tx) => {
-      const revokedRefreshToken = await this.refreshTokenRepository.revoke(input.refreshToken, tx)
+      const revokedRefreshToken = await this.refreshTokenRepository.revoke(token, tx)
       if (!revokedRefreshToken) {
         throw ERROR.INVALID_REFRESH_TOKEN()
       }
-      const device = await this.deviceRepository.update(refreshTokenDb.deviceId, { ip: input.ip }, tx)
+      const device = await this.deviceRepository.update(refreshTokenDb.deviceId, { ip }, tx)
       if (!device) throw ERROR.DEVICE_NOT_FOUND()
       await this.refreshTokenRepository.create(
         {
@@ -182,15 +183,16 @@ export class AuthService {
     return { message: 'Logout all successfully' }
   }
 
-  async forgotPassword(body: ForgotPasswordBody) {
+  async forgotPassword(input: ForgotPassword) {
+    const { email, code, newPassword } = input
     const verificationCode = await this.getVerificationCodeOrThrow({
-      email: body.email,
+      email,
       type: 'FORGOT_PASSWORD',
-      code: body.code
+      code
     })
-    const hash = this.passwordService.hash(body.newPassword)
+    const hash = this.passwordService.hash(newPassword)
     await this.prismaService.client.$transaction(async (tx) => {
-      const user = await this.userService.updatePasswordByEmail({ email: body.email, password: hash }, tx)
+      const user = await this.userService.updatePasswordByEmail({ email, password: hash }, tx)
       if (!user) {
         throw ERROR.EMAIL_NOT_FOUND()
       }
@@ -266,34 +268,37 @@ export class AuthService {
     return { token, totpUrl }
   }
 
-  async verify2FA(input: Verify2FAInput) {
-    const payload = await this.tokenService.verifySetup2FAToken(input.token)
-    if (payload.userId !== input.userId) {
+  async verify2FA(userId: number, input: Verify2FA) {
+    const { token, totpCode } = input
+    const payload = await this.tokenService.verifySetup2FAToken(token)
+    if (payload.userId !== userId) {
       throw ERROR.USERID_MISMATCH()
     }
-    const user = await this.userService.getActiveOrThrow(input.userId)
+    const user = await this.userService.getActiveOrThrow(userId)
     if (user.totpSecret) {
       throw ERROR.TWO_FA_ALREADY_ENABLED()
     }
-    this.verifyTotpCodeOrThrow({ email: user.email, totpSecret: payload.totpSecret, totpCode: input.totpCode })
+    this.verifyTotpCodeOrThrow({ email: user.email, totpSecret: payload.totpSecret, totpCode })
     await this.userService.updateTotpSecret(user.id, payload.totpSecret)
     return { message: '2FA has been enabled successfully' }
   }
 
-  async login2FA(input: Login2FAInput) {
-    const payload = await this.tokenService.verifyLogin2FAToken(input.token)
+  async login2FA(input: Login2FA, meta: RequestMeta) {
+    const { token, code, totpCode } = input
+    const { userAgent, ip } = meta
+    const payload = await this.tokenService.verifyLogin2FAToken(token)
     const user = await this.userService.getActiveOrThrow(payload.userId)
     let verificationCode: VerificationCode
     if (!user.totpSecret) {
       throw ERROR.TWO_FA_NOT_ENABLED()
     }
-    if (input.totpCode) {
-      this.verifyTotpCodeOrThrow({ email: user.email, totpSecret: user.totpSecret, totpCode: input.totpCode })
-    } else if (input.code) {
+    if (totpCode) {
+      this.verifyTotpCodeOrThrow({ email: user.email, totpSecret: user.totpSecret, totpCode })
+    } else if (code) {
       verificationCode = await this.getVerificationCodeOrThrow({
         email: user.email,
         type: 'LOGIN_2FA',
-        code: input.code
+        code
       })
     }
     const [accessToken, refreshToken] = await Promise.all([
@@ -302,7 +307,7 @@ export class AuthService {
     ])
     const refreshTokenPayload = this.tokenService.decodeRefreshToken(refreshToken)
     await this.prismaService.client.$transaction(async (tx) => {
-      if (input.code) {
+      if (code) {
         const deletedVerificationCode = await this.verificationCodeRepository.delete(verificationCode.id, tx)
         if (!deletedVerificationCode) {
           throw ERROR.INVALID_CODE()
@@ -312,10 +317,7 @@ export class AuthService {
       // => Nếu deviceId tồn tại thì chỉ thêm refreshToken (cập nhật lại isActive, lastActiveAt của device)
       // => Nếu deviceId ko tồn tại thì làm như dưới
       // Gán cookie (deviceId) cho client
-      const device = await this.deviceRepository.create(
-        { userId: user.id, userAgent: input.userAgent, ip: input.ip },
-        tx
-      )
+      const device = await this.deviceRepository.create({ userId: user.id, userAgent, ip }, tx)
       await this.refreshTokenRepository.create(
         {
           token: refreshToken,
@@ -328,23 +330,24 @@ export class AuthService {
     return { accessToken, refreshToken }
   }
 
-  async disable2FA(body: Disable2FAInput) {
-    const user = await this.userService.getActiveOrThrow(body.userId)
+  async disable2FA(userId: number, input: Disable2FA) {
+    const { code, totpCode } = input
+    const user = await this.userService.getActiveOrThrow(userId)
     let verificationCode: VerificationCode
     if (!user.totpSecret) {
       throw ERROR.TWO_FA_NOT_ENABLED()
     }
-    if (body.totpCode) {
-      this.verifyTotpCodeOrThrow({ email: user.email, totpSecret: user.totpSecret, totpCode: body.totpCode })
-    } else if (body.code) {
+    if (totpCode) {
+      this.verifyTotpCodeOrThrow({ email: user.email, totpSecret: user.totpSecret, totpCode })
+    } else if (code) {
       verificationCode = await this.getVerificationCodeOrThrow({
         email: user.email,
         type: 'DISABLE_2FA',
-        code: body.code
+        code
       })
     }
     await this.prismaService.client.$transaction(async (tx) => {
-      if (body.code) {
+      if (code) {
         const deletedVerificationCode = await this.verificationCodeRepository.delete(verificationCode.id, tx)
         if (!deletedVerificationCode) {
           throw ERROR.INVALID_CODE()

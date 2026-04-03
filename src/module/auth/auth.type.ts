@@ -1,13 +1,12 @@
 import {
-  Disable2FABodySchema,
-  ForgotPasswordBodySchema,
-  Login2FABodySchema,
-  LoginBodySchema,
-  RefreshTokenBodySchema,
-  RegisterBodySchema,
-  SendOtpBodySchema,
+  Disable2FASchema,
+  ForgotPasswordSchema,
+  Login2FASchema,
+  LoginSchema,
+  RegisterSchema,
+  SendOtpSchema,
   VerificationCodeSchema,
-  Verify2FABodySchema
+  Verify2FASchema
 } from '@module/auth/auth.schema'
 import z from 'zod'
 
@@ -29,25 +28,20 @@ export type RefreshToken = {
   expiresAt: Date
   createdAt: Date
 }
-export type SendOtpBody = z.infer<typeof SendOtpBodySchema>
-export type CreateVerificationCode = SendOtpBody & { code: string }
+export type SendOtp = z.infer<typeof SendOtpSchema>
+export type CreateVerificationCode = SendOtp & { code: string }
 export type FindVerificationCode = Pick<VerificationCode, 'email' | 'type' | 'code'>
-export type RegisterBody = z.infer<typeof RegisterBodySchema>
-export type LoginBody = z.infer<typeof LoginBodySchema>
-export type LoginInput = LoginBody & Pick<Device, 'userAgent' | 'ip'>
+export type Register = z.infer<typeof RegisterSchema>
+export type Login = z.infer<typeof LoginSchema>
+export type RequestMeta = Pick<Device, 'userAgent' | 'ip'>
 export type CreateDevice = Pick<Device, 'userAgent' | 'ip' | 'userId'>
 export type CreateRefreshToken = Pick<RefreshToken, 'deviceId' | 'expiresAt' | 'token'>
-export type RefreshTokenBody = z.infer<typeof RefreshTokenBodySchema>
-export type RefreshTokenInput = RefreshTokenBody & Pick<Device, 'ip'>
 export type UpdateDevice = Partial<Pick<Device, 'ip' | 'isActive'>>
 export type GoogleCallbackQuery = {
   code: any
   error: any
 }
-export type ForgotPasswordBody = z.infer<typeof ForgotPasswordBodySchema>
-export type Verify2FABody = z.infer<typeof Verify2FABodySchema>
-export type Verify2FAInput = Verify2FABody & { userId: number }
-export type Login2FABody = z.infer<typeof Login2FABodySchema>
-export type Login2FAInput = Login2FABody & { userAgent: string; ip: string }
-export type Disable2FABody = z.infer<typeof Disable2FABodySchema>
-export type Disable2FAInput = Disable2FABody & { userId: number }
+export type ForgotPassword = z.infer<typeof ForgotPasswordSchema>
+export type Verify2FA = z.infer<typeof Verify2FASchema>
+export type Login2FA = z.infer<typeof Login2FASchema>
+export type Disable2FA = z.infer<typeof Disable2FASchema>
