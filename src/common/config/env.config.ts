@@ -26,7 +26,9 @@ const envSchema = z.object({
   AWS_S3_SECRET_ACCESSS_KEY: z.string(),
   AWS_S3_BUCKET: z.string(),
   AWS_S3_REGION: z.string(),
-  PRESIGNED_URL_EXPIRES_IN_SECONDS: z.coerce.number().int().min(1)
+  PRESIGNED_URL_EXPIRES_IN_SECONDS: z.coerce.number().int().min(1),
+  INVITE_MEMBER_SECRET: z.string(),
+  INVITE_MEMBER_EXPIRES_IN: z.string()
 })
 
 export type Env = z.infer<typeof envSchema>

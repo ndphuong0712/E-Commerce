@@ -26,6 +26,7 @@ export const ERROR = {
   CANNOT_MODIFY_SYSTEM_ROLE: () => new ForbiddenException({ error: 'Cannot modify system role' }),
   CANNOT_UPDATE_YOURSELF: () => new ForbiddenException({ error: 'Cannot update yourself' }),
   CANNOT_DELETE_YOURSELF: () => new ForbiddenException({ error: 'Cannot delete yourself' }),
+  INVALID_INVITE: () => new ForbiddenException({ error: 'Invalid invite' }),
 
   EMAIL_ALREADY_EXISTS: () => new UnprocessableEntityException({ error: { email: 'Email already exists' } }),
   EMAIL_NOT_FOUND: () => new UnprocessableEntityException({ error: { email: 'Email not found' } }),
@@ -36,8 +37,10 @@ export const ERROR = {
   NAME_ALREADY_EXISTS: () => new UnprocessableEntityException({ error: { name: 'Name already exists' } }),
   PATH_METHOD_ALREADY_EXISTS: () =>
     new UnprocessableEntityException({
-      path: 'Path-Method already exists',
-      method: 'Path-Method already exists'
+      error: {
+        path: 'Path-Method already exists',
+        method: 'Path-Method already exists'
+      }
     }),
 
   DEVICE_NOT_FOUND: () => new NotFoundException({ error: 'Device not found' }),
@@ -45,6 +48,7 @@ export const ERROR = {
   USER_NOT_FOUND: () => new NotFoundException({ error: 'User not found' }),
   ROLE_NOT_FOUND: () => new NotFoundException({ error: 'Role not found' }),
   SHOP_ROLE_NOT_FOUND: () => new NotFoundException({ error: 'Shop role not found' }),
+  SHOP_NOT_FOUND: () => new NotFoundException({ error: 'Shop not found' }),
   BRAND_NOT_FOUND: () => new NotFoundException({ error: 'Brand not found' }),
   CATEGORY_NOT_FOUND: () => new NotFoundException({ error: 'Category not found' }),
 
@@ -54,6 +58,11 @@ export const ERROR = {
   INVALID_ROLE_ID: () => new BadRequestException({ error: 'Invalid roleId' }),
   EMAIL_SENDING_FAILED: () => new BadRequestException({ error: 'Email sending failed' }),
   INVALID_PARENT_CATEGORY: () => new BadRequestException({ error: 'Parent category is invalid' }),
+  INVALID_SHOP_OR_USER_OR_SHOP_ROLE: () => new BadRequestException({ error: 'Invalid shop or user or shopRole' }),
+  INVALID_SHOP_ID: () => new BadRequestException({ error: 'Invalid shopId' }),
+  USER_ALREADY_MEMBER: () => new BadRequestException({ error: 'User is already a member of this shop' }),
+  CANNOT_INVITE_OWNER_ROLE: () => new BadRequestException({ error: 'Cannot invite user with owner role' }),
 
-  ROLE_ASSIGNED_TO_USERS: () => new ConflictException({ error: 'Role is currently assigned to users' })
+  ROLE_ASSIGNED_TO_USERS: () => new ConflictException({ error: 'Role is currently assigned to users' }),
+  SHOP_MEMBER_ALREADY_EXISTS: () => new ConflictException({ error: 'Shop member alredy exist' })
 }

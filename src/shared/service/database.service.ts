@@ -5,11 +5,19 @@ import { PrismaService } from '@shared/service/prisma.service'
 export class DatabaseService {
   constructor(private readonly prismaService: PrismaService) {}
 
-  async findUserById(id: number) {
+  findUserById(id: number) {
     return this.prismaService.user.findUnique({ where: { id }, include: { role: true } })
   }
 
-  async findRoleById(id: number) {
+  findRoleById(id: number) {
     return this.prismaService.role.findUnique({ where: { id } })
+  }
+
+  findShopById(id: number) {
+    return this.prismaService.shop.findUnique({ where: { id } })
+  }
+
+  findShopRoleById(id: number) {
+    return this.prismaService.shopRole.findUnique({ where: { id } })
   }
 }

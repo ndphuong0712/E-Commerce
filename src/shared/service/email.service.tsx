@@ -25,4 +25,27 @@ export class EmailService {
       throw ERROR.EMAIL_SENDING_FAILED()
     }
   }
+
+  async sendMemberInvite({
+    email,
+    token,
+    shopName,
+    roleName
+  }: {
+    email: string
+    token: string
+    shopName: string
+    roleName: string
+  }) {
+    const { error } = await this.resend.emails.send({
+      from: 'DOPU MAll <onboarding@resend.dev>',
+      to: email,
+      subject: `${shopName} invited you to become a ${roleName} member`,
+      react: `Đường dẫn ? ${token}`
+    })
+    if (error) {
+      console.log(error)
+      throw ERROR.EMAIL_SENDING_FAILED()
+    }
+  }
 }

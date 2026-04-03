@@ -15,4 +15,8 @@ export class ShopRoleService {
   getAll() {
     return this.shopRoleRepository.findAll()
   }
+
+  async findRoleByName(name: string) {
+    return this.shopRoleRepository.findRoleByName(name)
+  }
 }

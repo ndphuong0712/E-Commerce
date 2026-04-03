@@ -76,7 +76,7 @@ export class AuthService {
     const hash = this.passwordService.hash(body.password)
     body.password = hash
 
-    const data = await this.prismaService.$transaction(async (tx) => {
+    const data = await this.prismaService.client.$transaction(async (tx) => {
       try {
         const user = await this.userService.create(body, tx)
         await this.verificationCodeRepository.delete(verificationCode.id, tx)
@@ -110,7 +110,7 @@ export class AuthService {
     // => Nếu deviceId tồn tại thì chỉ thêm refreshToken (cập nhật lại isActive, lastActiveAt của device)
     // => Nếu deviceId ko tồn tại thì làm như dưới
     // Gán cookie (deviceId) cho client
-    await this.prismaService.$transaction(async (tx) => {
+    await this.prismaService.client.$transaction(async (tx) => {
       const device = await this.deviceRepository.create(
         { userId: user.id, userAgent: input.userAgent, ip: input.ip },
         tx
@@ -141,7 +141,7 @@ export class AuthService {
       this.tokenService.generateRefreshToken({ userId })
     ])
     const refreshTokenPayload = this.tokenService.decodeRefreshToken(refreshToken)
-    await this.prismaService.$transaction(async (tx) => {
+    await this.prismaService.client.$transaction(async (tx) => {
       const revokedRefreshToken = await this.refreshTokenRepository.revoke(input.refreshToken, tx)
       if (!revokedRefreshToken) {
         throw ERROR.INVALID_REFRESH_TOKEN()
@@ -165,7 +165,7 @@ export class AuthService {
     if (!refreshTokenDb || refreshTokenDb.revokedAt) {
       throw ERROR.INVALID_REFRESH_TOKEN()
     }
-    await this.prismaService.$transaction(async (tx) => {
+    await this.prismaService.client.$transaction(async (tx) => {
       await this.refreshTokenRepository.revokeAllByDeviceId(refreshTokenDb.deviceId, tx)
       const device = await this.deviceRepository.update(refreshTokenDb.deviceId, { isActive: false }, tx)
       if (!device) throw ERROR.DEVICE_NOT_FOUND()
@@ -174,7 +174,7 @@ export class AuthService {
   }
 
   async logoutAll(userId: number) {
-    await this.prismaService.$transaction(async (tx) => {
+    await this.prismaService.client.$transaction(async (tx) => {
       const devices = await this.deviceRepository.deactivateAllByUserId(userId, tx)
       const deviceIds = devices.map((device) => device.id)
       await this.refreshTokenRepository.revokeAllByDeviceIds(deviceIds, tx)
@@ -189,7 +189,7 @@ export class AuthService {
       code: body.code
     })
     const hash = this.passwordService.hash(body.newPassword)
-    await this.prismaService.$transaction(async (tx) => {
+    await this.prismaService.client.$transaction(async (tx) => {
       const user = await this.userService.updatePasswordByEmail({ email: body.email, password: hash }, tx)
       if (!user) {
         throw ERROR.EMAIL_NOT_FOUND()
@@ -217,7 +217,7 @@ export class AuthService {
     this.oauth2Client.setCredentials(tokens)
     const oauth2 = google.oauth2({ version: 'v2', auth: this.oauth2Client })
     const { data } = await oauth2.userinfo.get()
-    const { accessToken, refreshToken } = await this.prismaService.$transaction(async (tx) => {
+    const { accessToken, refreshToken } = await this.prismaService.client.$transaction(async (tx) => {
       let user: User | null | Omit<User, 'password'> = await this.userService.findByEmail(data.email!, tx)
       if (!user) {
         try {
@@ -301,7 +301,7 @@ export class AuthService {
       this.tokenService.generateRefreshToken({ userId: user.id })
     ])
     const refreshTokenPayload = this.tokenService.decodeRefreshToken(refreshToken)
-    await this.prismaService.$transaction(async (tx) => {
+    await this.prismaService.client.$transaction(async (tx) => {
       if (input.code) {
         const deletedVerificationCode = await this.verificationCodeRepository.delete(verificationCode.id, tx)
         if (!deletedVerificationCode) {
@@ -343,7 +343,7 @@ export class AuthService {
         code: body.code
       })
     }
-    await this.prismaService.$transaction(async (tx) => {
+    await this.prismaService.client.$transaction(async (tx) => {
       if (body.code) {
         const deletedVerificationCode = await this.verificationCodeRepository.delete(verificationCode.id, tx)
         if (!deletedVerificationCode) {

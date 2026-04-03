@@ -1,4 +1,5 @@
 import { Env } from '@common/config/env.config'
+import { SHOP_ROLE } from '@common/constant/role.constant'
 import { Permission } from '@module/permission/permission.type'
 import { ConfigService } from '@nestjs/config'
 import { NestFactory } from '@nestjs/core'
@@ -52,7 +53,9 @@ async function main() {
     { method: 'POST', path: '/media/create-presigned-url' },
     { method: 'GET', path: '/me' },
     { method: 'PUT', path: '/me' },
-    { method: 'PUT', path: '/me/password' }
+    { method: 'PUT', path: '/me/password' },
+    { method: 'POST', path: '/shop' },
+    { method: 'POST', path: '/shop-member/accept' }
   ]
   const permissions = await prismaService.permission.findMany({ where: { deletedAt: null } })
   const userRolePermissions = permissions.filter((permission) =>
@@ -242,6 +245,63 @@ async function main() {
       })
     }
   }
+
+  // shop-role
+  const ownerRolePermissionsData: {
+    method: string
+    path: string
+  }[] = [
+    { method: 'GET', path: '/shop-role' },
+    { method: 'PUT', path: '/shop' },
+    { method: 'DELETE', path: '/shop' },
+    { method: 'POST', path: '/shop-member/invite' }
+  ]
+  const managerRolePermissionsData: {
+    method: string
+    path: string
+  }[] = []
+  const staffRolePermissionsData: {
+    method: string
+    path: string
+  }[] = []
+  const supportRolePermissionsData: {
+    method: string
+    path: string
+  }[] = []
+
+  const ownerRolePermissions = permissions.filter((permission) =>
+    ownerRolePermissionsData.some((item) => item.path === permission.path && item.method === permission.method)
+  )
+
+  const managerRolePermissions = permissions.filter((permission) =>
+    managerRolePermissionsData.some((item) => item.path === permission.path && item.method === permission.method)
+  )
+
+  const staffRolePermissions = permissions.filter((permission) =>
+    staffRolePermissionsData.some((item) => item.path === permission.path && item.method === permission.method)
+  )
+
+  const supportRolePermissions = permissions.filter((permission) =>
+    supportRolePermissionsData.some((item) => item.path === permission.path && item.method === permission.method)
+  )
+
+  const shopRolePermissionsMap: Record<SHOP_ROLE, any> = {
+    owner: ownerRolePermissions.map((item) => ({ id: item.id })),
+    manager: managerRolePermissions.map((item) => ({ id: item.id })),
+    staff: staffRolePermissions.map((item) => ({ id: item.id })),
+    support: supportRolePermissions.map((item) => ({ id: item.id }))
+  }
+
+  const shopRoleNames = [SHOP_ROLE.OWNER, SHOP_ROLE.MANAGER, SHOP_ROLE.STAFF, SHOP_ROLE.SUPPORT]
+  const [ownerRole, managerRole, staffRole, supportRole] = await Promise.all(
+    shopRoleNames.map((name) =>
+      prismaService.shopRole.upsert({
+        where: { name },
+        update: { permissions: { set: shopRolePermissionsMap[name] } },
+        create: { name, description: '', permissions: { connect: shopRolePermissionsMap[name] } }
+      })
+    )
+  )
 }
 
 main()

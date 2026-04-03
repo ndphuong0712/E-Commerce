@@ -10,6 +10,7 @@ import { PrismaPg } from '@prisma/adapter-pg'
 import fs from 'fs'
 import path from 'path'
 import { PrismaClient } from 'prisma/generated/prisma/client'
+import { PrismaPromise } from 'prisma/generated/prisma/internal/prismaNamespace'
 
 const getSoftDeleteModels = () => {
   const prismaSchemaFilePath = path.resolve('prisma', 'schema.prisma')
@@ -73,10 +74,6 @@ export class PrismaService {
     this.client = createPrisma(configService.get('DATABASE_URL')!)
   }
 
-  $transaction<T>(fn: (tx: Tx) => Promise<T>) {
-    return this.client.$transaction(fn)
-  }
-
   get user() {
     return this.client.user
   }
@@ -115,5 +112,9 @@ export class PrismaService {
 
   get shopMember() {
     return this.client.shopMember
+  }
+
+  get shop() {
+    return this.client.shop
   }
 }

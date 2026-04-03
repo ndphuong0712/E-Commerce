@@ -46,6 +46,7 @@ export type ShopMemberMinAggregateOutputType = {
   userId: number | null
   roleId: number | null
   createdAt: Date | null
+  updatedAt: Date | null
   deletedAt: Date | null
 }
 
@@ -55,6 +56,7 @@ export type ShopMemberMaxAggregateOutputType = {
   userId: number | null
   roleId: number | null
   createdAt: Date | null
+  updatedAt: Date | null
   deletedAt: Date | null
 }
 
@@ -64,6 +66,7 @@ export type ShopMemberCountAggregateOutputType = {
   userId: number
   roleId: number
   createdAt: number
+  updatedAt: number
   deletedAt: number
   _all: number
 }
@@ -89,6 +92,7 @@ export type ShopMemberMinAggregateInputType = {
   userId?: true
   roleId?: true
   createdAt?: true
+  updatedAt?: true
   deletedAt?: true
 }
 
@@ -98,6 +102,7 @@ export type ShopMemberMaxAggregateInputType = {
   userId?: true
   roleId?: true
   createdAt?: true
+  updatedAt?: true
   deletedAt?: true
 }
 
@@ -107,6 +112,7 @@ export type ShopMemberCountAggregateInputType = {
   userId?: true
   roleId?: true
   createdAt?: true
+  updatedAt?: true
   deletedAt?: true
   _all?: true
 }
@@ -203,6 +209,7 @@ export type ShopMemberGroupByOutputType = {
   userId: number
   roleId: number
   createdAt: Date
+  updatedAt: Date
   deletedAt: Date | null
   _count: ShopMemberCountAggregateOutputType | null
   _avg: ShopMemberAvgAggregateOutputType | null
@@ -235,6 +242,7 @@ export type ShopMemberWhereInput = {
   userId?: Prisma.IntFilter<"ShopMember"> | number
   roleId?: Prisma.IntFilter<"ShopMember"> | number
   createdAt?: Prisma.DateTimeFilter<"ShopMember"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"ShopMember"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"ShopMember"> | Date | string | null
   shop?: Prisma.XOR<Prisma.ShopScalarRelationFilter, Prisma.ShopWhereInput>
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -247,6 +255,7 @@ export type ShopMemberOrderByWithRelationInput = {
   userId?: Prisma.SortOrder
   roleId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   shop?: Prisma.ShopOrderByWithRelationInput
   user?: Prisma.UserOrderByWithRelationInput
@@ -263,6 +272,7 @@ export type ShopMemberWhereUniqueInput = Prisma.AtLeast<{
   userId?: Prisma.IntFilter<"ShopMember"> | number
   roleId?: Prisma.IntFilter<"ShopMember"> | number
   createdAt?: Prisma.DateTimeFilter<"ShopMember"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"ShopMember"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"ShopMember"> | Date | string | null
   shop?: Prisma.XOR<Prisma.ShopScalarRelationFilter, Prisma.ShopWhereInput>
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -275,6 +285,7 @@ export type ShopMemberOrderByWithAggregationInput = {
   userId?: Prisma.SortOrder
   roleId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ShopMemberCountOrderByAggregateInput
   _avg?: Prisma.ShopMemberAvgOrderByAggregateInput
@@ -292,11 +303,13 @@ export type ShopMemberScalarWhereWithAggregatesInput = {
   userId?: Prisma.IntWithAggregatesFilter<"ShopMember"> | number
   roleId?: Prisma.IntWithAggregatesFilter<"ShopMember"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ShopMember"> | Date | string
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"ShopMember"> | Date | string
   deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ShopMember"> | Date | string | null
 }
 
 export type ShopMemberCreateInput = {
   createdAt?: Date | string
+  updatedAt?: Date | string
   deletedAt?: Date | string | null
   shop: Prisma.ShopCreateNestedOneWithoutShopMembersInput
   user: Prisma.UserCreateNestedOneWithoutShopMembersInput
@@ -309,11 +322,13 @@ export type ShopMemberUncheckedCreateInput = {
   userId: number
   roleId: number
   createdAt?: Date | string
+  updatedAt?: Date | string
   deletedAt?: Date | string | null
 }
 
 export type ShopMemberUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shop?: Prisma.ShopUpdateOneRequiredWithoutShopMembersNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutShopMembersNestedInput
@@ -326,6 +341,7 @@ export type ShopMemberUncheckedUpdateInput = {
   userId?: Prisma.IntFieldUpdateOperationsInput | number
   roleId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
@@ -335,11 +351,13 @@ export type ShopMemberCreateManyInput = {
   userId: number
   roleId: number
   createdAt?: Date | string
+  updatedAt?: Date | string
   deletedAt?: Date | string | null
 }
 
 export type ShopMemberUpdateManyMutationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
@@ -349,6 +367,7 @@ export type ShopMemberUncheckedUpdateManyInput = {
   userId?: Prisma.IntFieldUpdateOperationsInput | number
   roleId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
@@ -373,6 +392,7 @@ export type ShopMemberCountOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   roleId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
 }
 
@@ -389,6 +409,7 @@ export type ShopMemberMaxOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   roleId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
 }
 
@@ -398,6 +419,7 @@ export type ShopMemberMinOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   roleId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
 }
 
@@ -536,6 +558,7 @@ export type ShopMemberUncheckedUpdateManyWithoutRoleNestedInput = {
 
 export type ShopMemberCreateWithoutUserInput = {
   createdAt?: Date | string
+  updatedAt?: Date | string
   deletedAt?: Date | string | null
   shop: Prisma.ShopCreateNestedOneWithoutShopMembersInput
   role: Prisma.ShopRoleCreateNestedOneWithoutShopMembersInput
@@ -546,6 +569,7 @@ export type ShopMemberUncheckedCreateWithoutUserInput = {
   shopId: number
   roleId: number
   createdAt?: Date | string
+  updatedAt?: Date | string
   deletedAt?: Date | string | null
 }
 
@@ -584,11 +608,13 @@ export type ShopMemberScalarWhereInput = {
   userId?: Prisma.IntFilter<"ShopMember"> | number
   roleId?: Prisma.IntFilter<"ShopMember"> | number
   createdAt?: Prisma.DateTimeFilter<"ShopMember"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"ShopMember"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"ShopMember"> | Date | string | null
 }
 
 export type ShopMemberCreateWithoutShopInput = {
   createdAt?: Date | string
+  updatedAt?: Date | string
   deletedAt?: Date | string | null
   user: Prisma.UserCreateNestedOneWithoutShopMembersInput
   role: Prisma.ShopRoleCreateNestedOneWithoutShopMembersInput
@@ -599,6 +625,7 @@ export type ShopMemberUncheckedCreateWithoutShopInput = {
   userId: number
   roleId: number
   createdAt?: Date | string
+  updatedAt?: Date | string
   deletedAt?: Date | string | null
 }
 
@@ -630,6 +657,7 @@ export type ShopMemberUpdateManyWithWhereWithoutShopInput = {
 
 export type ShopMemberCreateWithoutRoleInput = {
   createdAt?: Date | string
+  updatedAt?: Date | string
   deletedAt?: Date | string | null
   shop: Prisma.ShopCreateNestedOneWithoutShopMembersInput
   user: Prisma.UserCreateNestedOneWithoutShopMembersInput
@@ -640,6 +668,7 @@ export type ShopMemberUncheckedCreateWithoutRoleInput = {
   shopId: number
   userId: number
   createdAt?: Date | string
+  updatedAt?: Date | string
   deletedAt?: Date | string | null
 }
 
@@ -674,11 +703,13 @@ export type ShopMemberCreateManyUserInput = {
   shopId: number
   roleId: number
   createdAt?: Date | string
+  updatedAt?: Date | string
   deletedAt?: Date | string | null
 }
 
 export type ShopMemberUpdateWithoutUserInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shop?: Prisma.ShopUpdateOneRequiredWithoutShopMembersNestedInput
   role?: Prisma.ShopRoleUpdateOneRequiredWithoutShopMembersNestedInput
@@ -689,6 +720,7 @@ export type ShopMemberUncheckedUpdateWithoutUserInput = {
   shopId?: Prisma.IntFieldUpdateOperationsInput | number
   roleId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
@@ -697,6 +729,7 @@ export type ShopMemberUncheckedUpdateManyWithoutUserInput = {
   shopId?: Prisma.IntFieldUpdateOperationsInput | number
   roleId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
@@ -705,11 +738,13 @@ export type ShopMemberCreateManyShopInput = {
   userId: number
   roleId: number
   createdAt?: Date | string
+  updatedAt?: Date | string
   deletedAt?: Date | string | null
 }
 
 export type ShopMemberUpdateWithoutShopInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutShopMembersNestedInput
   role?: Prisma.ShopRoleUpdateOneRequiredWithoutShopMembersNestedInput
@@ -720,6 +755,7 @@ export type ShopMemberUncheckedUpdateWithoutShopInput = {
   userId?: Prisma.IntFieldUpdateOperationsInput | number
   roleId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
@@ -728,6 +764,7 @@ export type ShopMemberUncheckedUpdateManyWithoutShopInput = {
   userId?: Prisma.IntFieldUpdateOperationsInput | number
   roleId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
@@ -736,11 +773,13 @@ export type ShopMemberCreateManyRoleInput = {
   shopId: number
   userId: number
   createdAt?: Date | string
+  updatedAt?: Date | string
   deletedAt?: Date | string | null
 }
 
 export type ShopMemberUpdateWithoutRoleInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shop?: Prisma.ShopUpdateOneRequiredWithoutShopMembersNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutShopMembersNestedInput
@@ -751,6 +790,7 @@ export type ShopMemberUncheckedUpdateWithoutRoleInput = {
   shopId?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
@@ -759,6 +799,7 @@ export type ShopMemberUncheckedUpdateManyWithoutRoleInput = {
   shopId?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
@@ -770,6 +811,7 @@ export type ShopMemberSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   userId?: boolean
   roleId?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
   deletedAt?: boolean
   shop?: boolean | Prisma.ShopDefaultArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -782,6 +824,7 @@ export type ShopMemberSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   userId?: boolean
   roleId?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
   deletedAt?: boolean
   shop?: boolean | Prisma.ShopDefaultArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -794,6 +837,7 @@ export type ShopMemberSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   userId?: boolean
   roleId?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
   deletedAt?: boolean
   shop?: boolean | Prisma.ShopDefaultArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -806,10 +850,11 @@ export type ShopMemberSelectScalar = {
   userId?: boolean
   roleId?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
   deletedAt?: boolean
 }
 
-export type ShopMemberOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "shopId" | "userId" | "roleId" | "createdAt" | "deletedAt", ExtArgs["result"]["shopMember"]>
+export type ShopMemberOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "shopId" | "userId" | "roleId" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["shopMember"]>
 export type ShopMemberInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   shop?: boolean | Prisma.ShopDefaultArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -839,6 +884,7 @@ export type $ShopMemberPayload<ExtArgs extends runtime.Types.Extensions.Internal
     userId: number
     roleId: number
     createdAt: Date
+    updatedAt: Date
     deletedAt: Date | null
   }, ExtArgs["result"]["shopMember"]>
   composites: {}
@@ -1271,6 +1317,7 @@ export interface ShopMemberFieldRefs {
   readonly userId: Prisma.FieldRef<"ShopMember", 'Int'>
   readonly roleId: Prisma.FieldRef<"ShopMember", 'Int'>
   readonly createdAt: Prisma.FieldRef<"ShopMember", 'DateTime'>
+  readonly updatedAt: Prisma.FieldRef<"ShopMember", 'DateTime'>
   readonly deletedAt: Prisma.FieldRef<"ShopMember", 'DateTime'>
 }
     

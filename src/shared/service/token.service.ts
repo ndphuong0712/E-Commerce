@@ -2,6 +2,7 @@ import { Env } from '@common/config/env.config'
 import { ERROR } from '@common/constant/error.constant'
 import {
   AccessTokenPayload,
+  InviteMemberTokenPayload,
   Login2FATokenPayload,
   RefreshTokenPayload,
   Setup2FATokenPayload
@@ -34,6 +35,16 @@ export class TokenService {
       {
         secret: this.configService.get('REFRESH_TOKEN_SECRET'),
         expiresIn: this.configService.get('REFRESH_TOKEN_EXPIRES_IN')
+      }
+    )
+  }
+
+  generateInviteMemberToken(payload: Pick<InviteMemberTokenPayload, 'roleId' | 'shopId' | 'userId'>) {
+    return this.jwtService.signAsync(
+      { ...payload, uuid: uuid() },
+      {
+        secret: this.configService.get('INVITE_MEMBER_SECRET'),
+        expiresIn: this.configService.get('INVITE_MEMBER_EXPIRES_IN')
       }
     )
   }
@@ -89,6 +100,14 @@ export class TokenService {
   async verifyLogin2FAToken(token: string): Promise<Login2FATokenPayload> {
     try {
       return await this.jwtService.verifyAsync(token, { secret: this.configService.get('LOGIN_2FA_TOKEN_SECRET') })
+    } catch (err) {
+      throw ERROR.UNAUTHORIZED_WITH_MESSAGE(err.message)
+    }
+  }
+
+  async verifyInviteMemberToken(token: string): Promise<InviteMemberTokenPayload> {
+    try {
+      return await this.jwtService.verifyAsync(token, { secret: this.configService.get('INVITE_MEMBER_SECRET') })
     } catch (err) {
       throw ERROR.UNAUTHORIZED_WITH_MESSAGE(err.message)
     }

@@ -7,7 +7,7 @@ import { Request } from 'express'
 export class AccessTokenShopGuard extends AccessTokenGuard {
   async canActivate(context: ExecutionContext) {
     try {
-      return super.canActivate(context)
+      return await super.canActivate(context)
     } catch (err) {
       const request = context.switchToHttp().getRequest<Request>()
       const path = request.route.path
@@ -18,9 +18,9 @@ export class AccessTokenShopGuard extends AccessTokenGuard {
       if (userId && !isNaN(shopId) && shopId > 0) {
         const shopMember = await this.prismaService.shopMember.findUnique({
           where: { shopId_userId: { shopId, userId } },
-          include: { role: { include: { permissions: { where: { deletedAt: null, path, method } } } } }
+          include: { role: { include: { permissions: { where: { deletedAt: null, path, method } } } }, shop: true }
         })
-        if (shopMember?.role.permissions.length! > 0) {
+        if (shopMember?.role.permissions.length! > 0 && !shopMember?.shop.deletedAt) {
           return true
         }
       }

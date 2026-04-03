@@ -21,6 +21,8 @@ import { BrandModule } from '@module/brand/brand.module'
 import { CategoryModule } from '@module/category/category.module'
 import { ShopRoleModule } from '@module/shop-role/shop-role.module'
 import { AccessTokenShopGuard } from '@common/guard/access-token-shop.guard'
+import { ShopModule } from '@module/shop/shop.module'
+import { ShopMemberModule } from '@module/shop-member/shop-member.module'
 
 @Module({
   imports: [
@@ -37,7 +39,9 @@ import { AccessTokenShopGuard } from '@common/guard/access-token-shop.guard'
     MediaModule,
     BrandModule,
     CategoryModule,
-    ShopRoleModule
+    ShopRoleModule,
+    ShopModule,
+    ShopMemberModule
   ],
   controllers: [AppController],
   providers: [

@@ -2346,7 +2346,8 @@ export const ShopScalarFieldEnum = {
   phoneNumber: 'phoneNumber',
   status: 'status',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
 } as const
 
 export type ShopScalarFieldEnum = (typeof ShopScalarFieldEnum)[keyof typeof ShopScalarFieldEnum]
@@ -2370,6 +2371,7 @@ export const ShopMemberScalarFieldEnum = {
   userId: 'userId',
   roleId: 'roleId',
   createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'
 } as const
 

@@ -18,3 +18,9 @@ export type Setup2FATokenPayload = {
 } & JwtBasePayload
 
 export type Login2FATokenPayload = Omit<Setup2FATokenPayload, 'totpSecret'>
+
+export type InviteMemberTokenPayload = {
+  shopId: number
+  roleId: number
+  userId: number
+} & JwtBasePayload

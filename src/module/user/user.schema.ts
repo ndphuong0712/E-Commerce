@@ -10,7 +10,7 @@ export const UserSchema = z.object({
     .string()
     .regex(/^0\d{9}$/)
     .nullish(),
-  avatar: z.string().nullish(),
+  avatar: z.string().nullable(),
   totpSecret: z.string().nullish(),
   status: z.enum(['ACTIVE', 'BANNED']),
   roleId: z.int(),
@@ -30,6 +30,7 @@ export const CreateUserByAdminSchema = UserSchema.pick({
   name: true,
   password: true,
   phoneNumber: true,
+  avatar: true,
   status: true,
   roleId: true
 })

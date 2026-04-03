@@ -149,6 +149,7 @@ model Shop {
   status      ShopStatus @default(ACTIVE)
   createdAt   DateTime   @default(now())
   updatedAt   DateTime   @updatedAt
+  deletedAt   DateTime?
 
   owner         User           @relation(fields: [ownerId], references: [id])
   shopMembers   ShopMember[]
@@ -189,13 +190,14 @@ model ShopMember {
   userId    Int
   roleId    Int
   createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
   deletedAt DateTime?
 
   shop Shop     @relation(fields: [shopId], references: [id])
   user User     @relation(fields: [userId], references: [id])
   role ShopRole @relation(fields: [roleId], references: [id])
 
-  @@unique([shopId, userId])
+  @@unique([shopId, userId], where: { deletedAt: null })
 }
 
 model Brand {

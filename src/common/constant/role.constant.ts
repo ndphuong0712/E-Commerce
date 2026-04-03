@@ -4,3 +4,9 @@ export enum ROLE {
   OPERATOR = 'operator',
   USER = 'user'
 }
+export enum SHOP_ROLE {
+  OWNER = 'owner',
+  MANAGER = 'manager',
+  STAFF = 'staff',
+  SUPPORT = 'support'
+}

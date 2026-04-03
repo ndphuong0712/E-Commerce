@@ -15,4 +15,8 @@ export class ShopRoleRepository {
   findAll() {
     return this.prismaService.shopRole.findMany()
   }
+
+  findRoleByName(name: string) {
+    return this.prismaService.shopRole.findUnique({ where: { name } })
+  }
 }
