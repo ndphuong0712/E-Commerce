@@ -23,3 +23,5 @@ export const InviteMemberSchema = ShopMemberShema.pick({
 export const AcceptInviteSchema = z.object({
   token: z.string()
 })
+
+export const UpdateShopMemberSchema = ShopMemberShema.pick({ roleId: true })

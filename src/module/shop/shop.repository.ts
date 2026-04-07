@@ -1,8 +1,9 @@
 import { Injectable } from '@nestjs/common'
-import { CreateShop, UpdateShop } from '@module/shop/shop.type'
+import { CreateShop, UpdateShop, UpdateShopForAdmin } from '@module/shop/shop.type'
 import { PrismaService } from '@shared/service/prisma.service'
 import { Tx } from '@common/type/prisma.type'
 import { ERROR } from '@common/constant/error.constant'
+import { PaginationQuery } from '@common/type/pagination.type'
 
 @Injectable()
 export class ShopRepository {
@@ -21,18 +22,23 @@ export class ShopRepository {
     return this.prismaService.shop.findUnique({ where: { id } })
   }
 
-  async update(id: number, data: UpdateShop) {
-    const shop = await this.prismaService.shop.update({
+  update(id: number, data: UpdateShop | UpdateShopForAdmin) {
+    return this.prismaService.shop.update({
       where: { id },
       data: data
     })
-    if (!shop) throw ERROR.SHOP_NOT_FOUND()
-    return shop
   }
 
-  async softDelete(id: number) {
-    const shop = await this.prismaService.shop.softDelete(id)
-    if (!shop) throw ERROR.SHOP_NOT_FOUND()
-    return shop
+  softDelete(id: number) {
+    return this.prismaService.shop.softDelete(id)
+  }
+
+  async findList(query: PaginationQuery) {
+    const { limit, page } = query
+    const [items, total] = await Promise.all([
+      this.prismaService.shop.findMany({ skip: (page - 1) * limit, take: limit }),
+      this.prismaService.shop.count()
+    ])
+    return { items, total }
   }
 }

@@ -1,11 +1,12 @@
 import { Injectable } from '@nestjs/common'
 import { ShopRepository } from '@module/shop/shop.repository'
 import { ERROR } from '@common/constant/error.constant'
-import { CreateShop, UpdateShop } from '@module/shop/shop.type'
+import { CreateShop, UpdateShop, UpdateShopForAdmin } from '@module/shop/shop.type'
 import { PrismaService } from '@shared/service/prisma.service'
 import { ShopMemberService } from '@module/shop-member/shop-member.service'
 import { SHOP_ROLE } from '@common/constant/role.constant'
 import { ShopRoleService } from '@module/shop-role/shop-role.service'
+import { PaginationQuery } from '@common/type/pagination.type'
 
 @Injectable()
 export class ShopService {
@@ -26,7 +27,7 @@ export class ShopService {
     })
   }
 
-  async findById(id: number) {
+  async getById(id: number) {
     const shop = await this.shopRepository.findById(id)
     if (!shop) throw ERROR.SHOP_NOT_FOUND()
     return shop
@@ -40,6 +41,16 @@ export class ShopService {
 
   async delete(id: number) {
     const shop = await this.shopRepository.softDelete(id)
+    if (!shop) throw ERROR.SHOP_NOT_FOUND()
+    return shop
+  }
+
+  findList(query: PaginationQuery) {
+    return this.shopRepository.findList(query)
+  }
+
+  async updateByAdmin(id: number, input: UpdateShopForAdmin) {
+    const shop = await this.shopRepository.update(id, input)
     if (!shop) throw ERROR.SHOP_NOT_FOUND()
     return shop
   }

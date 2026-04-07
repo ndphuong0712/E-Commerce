@@ -29,3 +29,12 @@ export const UpdateShopSchema = ShopSchema.pick({
   address: true,
   phoneNumber: true
 }).extend({ status: z.enum(['INACTIVE', 'ACTIVE']) })
+
+export const UpdateShopForAdminSchema = ShopSchema.pick({
+  name: true,
+  description: true,
+  logo: true,
+  address: true,
+  phoneNumber: true,
+  status: true
+})
