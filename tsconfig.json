@@ -9,7 +9,6 @@
     "target": "ES2023",
     "sourceMap": true,
     "outDir": "./dist",
-    "baseUrl": "./",
     "incremental": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
@@ -20,11 +19,11 @@
     "esModuleInterop": true,
     "jsx": "react-jsx",
     "paths": {
-      "@common/*": ["src/common/*"],
-      "@shared/*": ["src/shared/*"],
-      "@module/*": ["src/module/*"],
-      "src/*": ["src/*"],
-      "prisma/*": ["prisma/*"]
+      "@common/*": ["./src/common/*"],
+      "@shared/*": ["./src/shared/*"],
+      "@module/*": ["./src/module/*"],
+      "src/*": ["./src/*"], 
+      "prisma/*": ["./prisma/*"]
     }
   },
   "include": ["src/**/*.ts", "prisma/**/*.ts"]

@@ -49,7 +49,7 @@ export type OrderMinAggregateOutputType = {
   updatedById: number | null
   receiverName: string | null
   receiverPhone: string | null
-  address: string | null
+  receiverAddress: string | null
   createdAt: Date | null
   updatedAt: Date | null
   deletedAt: Date | null
@@ -64,7 +64,7 @@ export type OrderMaxAggregateOutputType = {
   updatedById: number | null
   receiverName: string | null
   receiverPhone: string | null
-  address: string | null
+  receiverAddress: string | null
   createdAt: Date | null
   updatedAt: Date | null
   deletedAt: Date | null
@@ -79,7 +79,7 @@ export type OrderCountAggregateOutputType = {
   updatedById: number
   receiverName: number
   receiverPhone: number
-  address: number
+  receiverAddress: number
   createdAt: number
   updatedAt: number
   deletedAt: number
@@ -110,7 +110,7 @@ export type OrderMinAggregateInputType = {
   updatedById?: true
   receiverName?: true
   receiverPhone?: true
-  address?: true
+  receiverAddress?: true
   createdAt?: true
   updatedAt?: true
   deletedAt?: true
@@ -125,7 +125,7 @@ export type OrderMaxAggregateInputType = {
   updatedById?: true
   receiverName?: true
   receiverPhone?: true
-  address?: true
+  receiverAddress?: true
   createdAt?: true
   updatedAt?: true
   deletedAt?: true
@@ -140,7 +140,7 @@ export type OrderCountAggregateInputType = {
   updatedById?: true
   receiverName?: true
   receiverPhone?: true
-  address?: true
+  receiverAddress?: true
   createdAt?: true
   updatedAt?: true
   deletedAt?: true
@@ -242,7 +242,7 @@ export type OrderGroupByOutputType = {
   updatedById: number
   receiverName: string
   receiverPhone: string
-  address: string
+  receiverAddress: string
   createdAt: Date
   updatedAt: Date
   deletedAt: Date | null
@@ -280,7 +280,7 @@ export type OrderWhereInput = {
   updatedById?: Prisma.IntFilter<"Order"> | number
   receiverName?: Prisma.StringFilter<"Order"> | string
   receiverPhone?: Prisma.StringFilter<"Order"> | string
-  address?: Prisma.StringFilter<"Order"> | string
+  receiverAddress?: Prisma.StringFilter<"Order"> | string
   createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
@@ -298,7 +298,7 @@ export type OrderOrderByWithRelationInput = {
   updatedById?: Prisma.SortOrder
   receiverName?: Prisma.SortOrder
   receiverPhone?: Prisma.SortOrder
-  address?: Prisma.SortOrder
+  receiverAddress?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -319,7 +319,7 @@ export type OrderWhereUniqueInput = Prisma.AtLeast<{
   updatedById?: Prisma.IntFilter<"Order"> | number
   receiverName?: Prisma.StringFilter<"Order"> | string
   receiverPhone?: Prisma.StringFilter<"Order"> | string
-  address?: Prisma.StringFilter<"Order"> | string
+  receiverAddress?: Prisma.StringFilter<"Order"> | string
   createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
@@ -337,7 +337,7 @@ export type OrderOrderByWithAggregationInput = {
   updatedById?: Prisma.SortOrder
   receiverName?: Prisma.SortOrder
   receiverPhone?: Prisma.SortOrder
-  address?: Prisma.SortOrder
+  receiverAddress?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -360,7 +360,7 @@ export type OrderScalarWhereWithAggregatesInput = {
   updatedById?: Prisma.IntWithAggregatesFilter<"Order"> | number
   receiverName?: Prisma.StringWithAggregatesFilter<"Order"> | string
   receiverPhone?: Prisma.StringWithAggregatesFilter<"Order"> | string
-  address?: Prisma.StringWithAggregatesFilter<"Order"> | string
+  receiverAddress?: Prisma.StringWithAggregatesFilter<"Order"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Order"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Order"> | Date | string
   deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Order"> | Date | string | null
@@ -372,7 +372,7 @@ export type OrderCreateInput = {
   totalAmount: number
   receiverName: string
   receiverPhone: string
-  address: string
+  receiverAddress: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -390,7 +390,7 @@ export type OrderUncheckedCreateInput = {
   updatedById: number
   receiverName: string
   receiverPhone: string
-  address: string
+  receiverAddress: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -403,7 +403,7 @@ export type OrderUpdateInput = {
   totalAmount?: Prisma.FloatFieldUpdateOperationsInput | number
   receiverName?: Prisma.StringFieldUpdateOperationsInput | string
   receiverPhone?: Prisma.StringFieldUpdateOperationsInput | string
-  address?: Prisma.StringFieldUpdateOperationsInput | string
+  receiverAddress?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -421,7 +421,7 @@ export type OrderUncheckedUpdateInput = {
   updatedById?: Prisma.IntFieldUpdateOperationsInput | number
   receiverName?: Prisma.StringFieldUpdateOperationsInput | string
   receiverPhone?: Prisma.StringFieldUpdateOperationsInput | string
-  address?: Prisma.StringFieldUpdateOperationsInput | string
+  receiverAddress?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -437,7 +437,7 @@ export type OrderCreateManyInput = {
   updatedById: number
   receiverName: string
   receiverPhone: string
-  address: string
+  receiverAddress: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -449,7 +449,7 @@ export type OrderUpdateManyMutationInput = {
   totalAmount?: Prisma.FloatFieldUpdateOperationsInput | number
   receiverName?: Prisma.StringFieldUpdateOperationsInput | string
   receiverPhone?: Prisma.StringFieldUpdateOperationsInput | string
-  address?: Prisma.StringFieldUpdateOperationsInput | string
+  receiverAddress?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -464,7 +464,7 @@ export type OrderUncheckedUpdateManyInput = {
   updatedById?: Prisma.IntFieldUpdateOperationsInput | number
   receiverName?: Prisma.StringFieldUpdateOperationsInput | string
   receiverPhone?: Prisma.StringFieldUpdateOperationsInput | string
-  address?: Prisma.StringFieldUpdateOperationsInput | string
+  receiverAddress?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -489,7 +489,7 @@ export type OrderCountOrderByAggregateInput = {
   updatedById?: Prisma.SortOrder
   receiverName?: Prisma.SortOrder
   receiverPhone?: Prisma.SortOrder
-  address?: Prisma.SortOrder
+  receiverAddress?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -511,7 +511,7 @@ export type OrderMaxOrderByAggregateInput = {
   updatedById?: Prisma.SortOrder
   receiverName?: Prisma.SortOrder
   receiverPhone?: Prisma.SortOrder
-  address?: Prisma.SortOrder
+  receiverAddress?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -526,7 +526,7 @@ export type OrderMinOrderByAggregateInput = {
   updatedById?: Prisma.SortOrder
   receiverName?: Prisma.SortOrder
   receiverPhone?: Prisma.SortOrder
-  address?: Prisma.SortOrder
+  receiverAddress?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -656,7 +656,7 @@ export type OrderCreateWithoutUserInput = {
   totalAmount: number
   receiverName: string
   receiverPhone: string
-  address: string
+  receiverAddress: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -672,7 +672,7 @@ export type OrderUncheckedCreateWithoutUserInput = {
   updatedById: number
   receiverName: string
   receiverPhone: string
-  address: string
+  receiverAddress: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -695,7 +695,7 @@ export type OrderCreateWithoutUpdatedByInput = {
   totalAmount: number
   receiverName: string
   receiverPhone: string
-  address: string
+  receiverAddress: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -711,7 +711,7 @@ export type OrderUncheckedCreateWithoutUpdatedByInput = {
   totalAmount: number
   receiverName: string
   receiverPhone: string
-  address: string
+  receiverAddress: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -756,7 +756,7 @@ export type OrderScalarWhereInput = {
   updatedById?: Prisma.IntFilter<"Order"> | number
   receiverName?: Prisma.StringFilter<"Order"> | string
   receiverPhone?: Prisma.StringFilter<"Order"> | string
-  address?: Prisma.StringFilter<"Order"> | string
+  receiverAddress?: Prisma.StringFilter<"Order"> | string
   createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
@@ -784,7 +784,7 @@ export type OrderCreateWithoutOrderItemsInput = {
   totalAmount: number
   receiverName: string
   receiverPhone: string
-  address: string
+  receiverAddress: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -801,7 +801,7 @@ export type OrderUncheckedCreateWithoutOrderItemsInput = {
   updatedById: number
   receiverName: string
   receiverPhone: string
-  address: string
+  receiverAddress: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -829,7 +829,7 @@ export type OrderUpdateWithoutOrderItemsInput = {
   totalAmount?: Prisma.FloatFieldUpdateOperationsInput | number
   receiverName?: Prisma.StringFieldUpdateOperationsInput | string
   receiverPhone?: Prisma.StringFieldUpdateOperationsInput | string
-  address?: Prisma.StringFieldUpdateOperationsInput | string
+  receiverAddress?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -846,7 +846,7 @@ export type OrderUncheckedUpdateWithoutOrderItemsInput = {
   updatedById?: Prisma.IntFieldUpdateOperationsInput | number
   receiverName?: Prisma.StringFieldUpdateOperationsInput | string
   receiverPhone?: Prisma.StringFieldUpdateOperationsInput | string
-  address?: Prisma.StringFieldUpdateOperationsInput | string
+  receiverAddress?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -860,7 +860,7 @@ export type OrderCreateManyUserInput = {
   updatedById: number
   receiverName: string
   receiverPhone: string
-  address: string
+  receiverAddress: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -874,7 +874,7 @@ export type OrderCreateManyUpdatedByInput = {
   totalAmount: number
   receiverName: string
   receiverPhone: string
-  address: string
+  receiverAddress: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -886,7 +886,7 @@ export type OrderUpdateWithoutUserInput = {
   totalAmount?: Prisma.FloatFieldUpdateOperationsInput | number
   receiverName?: Prisma.StringFieldUpdateOperationsInput | string
   receiverPhone?: Prisma.StringFieldUpdateOperationsInput | string
-  address?: Prisma.StringFieldUpdateOperationsInput | string
+  receiverAddress?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -902,7 +902,7 @@ export type OrderUncheckedUpdateWithoutUserInput = {
   updatedById?: Prisma.IntFieldUpdateOperationsInput | number
   receiverName?: Prisma.StringFieldUpdateOperationsInput | string
   receiverPhone?: Prisma.StringFieldUpdateOperationsInput | string
-  address?: Prisma.StringFieldUpdateOperationsInput | string
+  receiverAddress?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -917,7 +917,7 @@ export type OrderUncheckedUpdateManyWithoutUserInput = {
   updatedById?: Prisma.IntFieldUpdateOperationsInput | number
   receiverName?: Prisma.StringFieldUpdateOperationsInput | string
   receiverPhone?: Prisma.StringFieldUpdateOperationsInput | string
-  address?: Prisma.StringFieldUpdateOperationsInput | string
+  receiverAddress?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -929,7 +929,7 @@ export type OrderUpdateWithoutUpdatedByInput = {
   totalAmount?: Prisma.FloatFieldUpdateOperationsInput | number
   receiverName?: Prisma.StringFieldUpdateOperationsInput | string
   receiverPhone?: Prisma.StringFieldUpdateOperationsInput | string
-  address?: Prisma.StringFieldUpdateOperationsInput | string
+  receiverAddress?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -945,7 +945,7 @@ export type OrderUncheckedUpdateWithoutUpdatedByInput = {
   totalAmount?: Prisma.FloatFieldUpdateOperationsInput | number
   receiverName?: Prisma.StringFieldUpdateOperationsInput | string
   receiverPhone?: Prisma.StringFieldUpdateOperationsInput | string
-  address?: Prisma.StringFieldUpdateOperationsInput | string
+  receiverAddress?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -960,7 +960,7 @@ export type OrderUncheckedUpdateManyWithoutUpdatedByInput = {
   totalAmount?: Prisma.FloatFieldUpdateOperationsInput | number
   receiverName?: Prisma.StringFieldUpdateOperationsInput | string
   receiverPhone?: Prisma.StringFieldUpdateOperationsInput | string
-  address?: Prisma.StringFieldUpdateOperationsInput | string
+  receiverAddress?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1006,7 +1006,7 @@ export type OrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   updatedById?: boolean
   receiverName?: boolean
   receiverPhone?: boolean
-  address?: boolean
+  receiverAddress?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
@@ -1025,7 +1025,7 @@ export type OrderSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   updatedById?: boolean
   receiverName?: boolean
   receiverPhone?: boolean
-  address?: boolean
+  receiverAddress?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
@@ -1042,7 +1042,7 @@ export type OrderSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   updatedById?: boolean
   receiverName?: boolean
   receiverPhone?: boolean
-  address?: boolean
+  receiverAddress?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
@@ -1059,13 +1059,13 @@ export type OrderSelectScalar = {
   updatedById?: boolean
   receiverName?: boolean
   receiverPhone?: boolean
-  address?: boolean
+  receiverAddress?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
 }
 
-export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "status" | "paymentMethod" | "userId" | "totalAmount" | "updatedById" | "receiverName" | "receiverPhone" | "address" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["order"]>
+export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "status" | "paymentMethod" | "userId" | "totalAmount" | "updatedById" | "receiverName" | "receiverPhone" | "receiverAddress" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["order"]>
 export type OrderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   updatedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -1097,7 +1097,7 @@ export type $OrderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     updatedById: number
     receiverName: string
     receiverPhone: string
-    address: string
+    receiverAddress: string
     createdAt: Date
     updatedAt: Date
     deletedAt: Date | null
@@ -1535,7 +1535,7 @@ export interface OrderFieldRefs {
   readonly updatedById: Prisma.FieldRef<"Order", 'Int'>
   readonly receiverName: Prisma.FieldRef<"Order", 'String'>
   readonly receiverPhone: Prisma.FieldRef<"Order", 'String'>
-  readonly address: Prisma.FieldRef<"Order", 'String'>
+  readonly receiverAddress: Prisma.FieldRef<"Order", 'String'>
   readonly createdAt: Prisma.FieldRef<"Order", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Order", 'DateTime'>
   readonly deletedAt: Prisma.FieldRef<"Order", 'DateTime'>

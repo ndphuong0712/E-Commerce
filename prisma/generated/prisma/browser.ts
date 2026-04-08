@@ -83,16 +83,6 @@ export type Category = Prisma.CategoryModel
  */
 export type Product = Prisma.ProductModel
 /**
- * Model Variant
- * 
- */
-export type Variant = Prisma.VariantModel
-/**
- * Model VariantOption
- * 
- */
-export type VariantOption = Prisma.VariantOptionModel
-/**
  * Model SKU
  * 
  */
@@ -132,8 +122,3 @@ export type Conversation = Prisma.ConversationModel
  * 
  */
 export type Message = Prisma.MessageModel
-/**
- * Model Media
- * 
- */
-export type Media = Prisma.MediaModel

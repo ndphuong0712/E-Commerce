@@ -68,6 +68,7 @@ export type ReviewCountAggregateOutputType = {
   content: number
   userId: number
   orderItemId: number
+  medias: number
   createdAt: number
   updatedAt: number
   deletedAt: number
@@ -117,6 +118,7 @@ export type ReviewCountAggregateInputType = {
   content?: true
   userId?: true
   orderItemId?: true
+  medias?: true
   createdAt?: true
   updatedAt?: true
   deletedAt?: true
@@ -215,6 +217,7 @@ export type ReviewGroupByOutputType = {
   content: string | null
   userId: number
   orderItemId: number
+  medias: string[]
   createdAt: Date
   updatedAt: Date
   deletedAt: Date | null
@@ -249,12 +252,12 @@ export type ReviewWhereInput = {
   content?: Prisma.StringNullableFilter<"Review"> | string | null
   userId?: Prisma.IntFilter<"Review"> | number
   orderItemId?: Prisma.IntFilter<"Review"> | number
+  medias?: Prisma.StringNullableListFilter<"Review">
   createdAt?: Prisma.DateTimeFilter<"Review"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Review"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Review"> | Date | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   OrderItem?: Prisma.XOR<Prisma.OrderItemScalarRelationFilter, Prisma.OrderItemWhereInput>
-  medias?: Prisma.MediaListRelationFilter
 }
 
 export type ReviewOrderByWithRelationInput = {
@@ -263,12 +266,12 @@ export type ReviewOrderByWithRelationInput = {
   content?: Prisma.SortOrderInput | Prisma.SortOrder
   userId?: Prisma.SortOrder
   orderItemId?: Prisma.SortOrder
+  medias?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
   OrderItem?: Prisma.OrderItemOrderByWithRelationInput
-  medias?: Prisma.MediaOrderByRelationAggregateInput
 }
 
 export type ReviewWhereUniqueInput = Prisma.AtLeast<{
@@ -280,12 +283,12 @@ export type ReviewWhereUniqueInput = Prisma.AtLeast<{
   rating?: Prisma.IntFilter<"Review"> | number
   content?: Prisma.StringNullableFilter<"Review"> | string | null
   userId?: Prisma.IntFilter<"Review"> | number
+  medias?: Prisma.StringNullableListFilter<"Review">
   createdAt?: Prisma.DateTimeFilter<"Review"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Review"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Review"> | Date | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   OrderItem?: Prisma.XOR<Prisma.OrderItemScalarRelationFilter, Prisma.OrderItemWhereInput>
-  medias?: Prisma.MediaListRelationFilter
 }, "id" | "orderItemId">
 
 export type ReviewOrderByWithAggregationInput = {
@@ -294,6 +297,7 @@ export type ReviewOrderByWithAggregationInput = {
   content?: Prisma.SortOrderInput | Prisma.SortOrder
   userId?: Prisma.SortOrder
   orderItemId?: Prisma.SortOrder
+  medias?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -313,6 +317,7 @@ export type ReviewScalarWhereWithAggregatesInput = {
   content?: Prisma.StringNullableWithAggregatesFilter<"Review"> | string | null
   userId?: Prisma.IntWithAggregatesFilter<"Review"> | number
   orderItemId?: Prisma.IntWithAggregatesFilter<"Review"> | number
+  medias?: Prisma.StringNullableListFilter<"Review">
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Review"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Review"> | Date | string
   deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Review"> | Date | string | null
@@ -321,12 +326,12 @@ export type ReviewScalarWhereWithAggregatesInput = {
 export type ReviewCreateInput = {
   rating: number
   content?: string | null
+  medias?: Prisma.ReviewCreatemediasInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   user: Prisma.UserCreateNestedOneWithoutReviewsInput
   OrderItem: Prisma.OrderItemCreateNestedOneWithoutReviewInput
-  medias?: Prisma.MediaCreateNestedManyWithoutReviewInput
 }
 
 export type ReviewUncheckedCreateInput = {
@@ -335,21 +340,21 @@ export type ReviewUncheckedCreateInput = {
   content?: string | null
   userId: number
   orderItemId: number
+  medias?: Prisma.ReviewCreatemediasInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
-  medias?: Prisma.MediaUncheckedCreateNestedManyWithoutReviewInput
 }
 
 export type ReviewUpdateInput = {
   rating?: Prisma.IntFieldUpdateOperationsInput | number
   content?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  medias?: Prisma.ReviewUpdatemediasInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutReviewsNestedInput
   OrderItem?: Prisma.OrderItemUpdateOneRequiredWithoutReviewNestedInput
-  medias?: Prisma.MediaUpdateManyWithoutReviewNestedInput
 }
 
 export type ReviewUncheckedUpdateInput = {
@@ -358,10 +363,10 @@ export type ReviewUncheckedUpdateInput = {
   content?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.IntFieldUpdateOperationsInput | number
   orderItemId?: Prisma.IntFieldUpdateOperationsInput | number
+  medias?: Prisma.ReviewUpdatemediasInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  medias?: Prisma.MediaUncheckedUpdateManyWithoutReviewNestedInput
 }
 
 export type ReviewCreateManyInput = {
@@ -370,6 +375,7 @@ export type ReviewCreateManyInput = {
   content?: string | null
   userId: number
   orderItemId: number
+  medias?: Prisma.ReviewCreatemediasInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -378,6 +384,7 @@ export type ReviewCreateManyInput = {
 export type ReviewUpdateManyMutationInput = {
   rating?: Prisma.IntFieldUpdateOperationsInput | number
   content?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  medias?: Prisma.ReviewUpdatemediasInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -389,6 +396,7 @@ export type ReviewUncheckedUpdateManyInput = {
   content?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.IntFieldUpdateOperationsInput | number
   orderItemId?: Prisma.IntFieldUpdateOperationsInput | number
+  medias?: Prisma.ReviewUpdatemediasInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -415,6 +423,7 @@ export type ReviewCountOrderByAggregateInput = {
   content?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   orderItemId?: Prisma.SortOrder
+  medias?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -530,30 +539,23 @@ export type ReviewUncheckedUpdateOneWithoutOrderItemNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ReviewUpdateToOneWithWhereWithoutOrderItemInput, Prisma.ReviewUpdateWithoutOrderItemInput>, Prisma.ReviewUncheckedUpdateWithoutOrderItemInput>
 }
 
-export type ReviewCreateNestedOneWithoutMediasInput = {
-  create?: Prisma.XOR<Prisma.ReviewCreateWithoutMediasInput, Prisma.ReviewUncheckedCreateWithoutMediasInput>
-  connectOrCreate?: Prisma.ReviewCreateOrConnectWithoutMediasInput
-  connect?: Prisma.ReviewWhereUniqueInput
+export type ReviewCreatemediasInput = {
+  set: string[]
 }
 
-export type ReviewUpdateOneWithoutMediasNestedInput = {
-  create?: Prisma.XOR<Prisma.ReviewCreateWithoutMediasInput, Prisma.ReviewUncheckedCreateWithoutMediasInput>
-  connectOrCreate?: Prisma.ReviewCreateOrConnectWithoutMediasInput
-  upsert?: Prisma.ReviewUpsertWithoutMediasInput
-  disconnect?: Prisma.ReviewWhereInput | boolean
-  delete?: Prisma.ReviewWhereInput | boolean
-  connect?: Prisma.ReviewWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ReviewUpdateToOneWithWhereWithoutMediasInput, Prisma.ReviewUpdateWithoutMediasInput>, Prisma.ReviewUncheckedUpdateWithoutMediasInput>
+export type ReviewUpdatemediasInput = {
+  set?: string[]
+  push?: string | string[]
 }
 
 export type ReviewCreateWithoutUserInput = {
   rating: number
   content?: string | null
+  medias?: Prisma.ReviewCreatemediasInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   OrderItem: Prisma.OrderItemCreateNestedOneWithoutReviewInput
-  medias?: Prisma.MediaCreateNestedManyWithoutReviewInput
 }
 
 export type ReviewUncheckedCreateWithoutUserInput = {
@@ -561,10 +563,10 @@ export type ReviewUncheckedCreateWithoutUserInput = {
   rating: number
   content?: string | null
   orderItemId: number
+  medias?: Prisma.ReviewCreatemediasInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
-  medias?: Prisma.MediaUncheckedCreateNestedManyWithoutReviewInput
 }
 
 export type ReviewCreateOrConnectWithoutUserInput = {
@@ -602,6 +604,7 @@ export type ReviewScalarWhereInput = {
   content?: Prisma.StringNullableFilter<"Review"> | string | null
   userId?: Prisma.IntFilter<"Review"> | number
   orderItemId?: Prisma.IntFilter<"Review"> | number
+  medias?: Prisma.StringNullableListFilter<"Review">
   createdAt?: Prisma.DateTimeFilter<"Review"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Review"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Review"> | Date | string | null
@@ -610,11 +613,11 @@ export type ReviewScalarWhereInput = {
 export type ReviewCreateWithoutOrderItemInput = {
   rating: number
   content?: string | null
+  medias?: Prisma.ReviewCreatemediasInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   user: Prisma.UserCreateNestedOneWithoutReviewsInput
-  medias?: Prisma.MediaCreateNestedManyWithoutReviewInput
 }
 
 export type ReviewUncheckedCreateWithoutOrderItemInput = {
@@ -622,10 +625,10 @@ export type ReviewUncheckedCreateWithoutOrderItemInput = {
   rating: number
   content?: string | null
   userId: number
+  medias?: Prisma.ReviewCreatemediasInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
-  medias?: Prisma.MediaUncheckedCreateNestedManyWithoutReviewInput
 }
 
 export type ReviewCreateOrConnectWithoutOrderItemInput = {
@@ -647,11 +650,11 @@ export type ReviewUpdateToOneWithWhereWithoutOrderItemInput = {
 export type ReviewUpdateWithoutOrderItemInput = {
   rating?: Prisma.IntFieldUpdateOperationsInput | number
   content?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  medias?: Prisma.ReviewUpdatemediasInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutReviewsNestedInput
-  medias?: Prisma.MediaUpdateManyWithoutReviewNestedInput
 }
 
 export type ReviewUncheckedUpdateWithoutOrderItemInput = {
@@ -659,65 +662,7 @@ export type ReviewUncheckedUpdateWithoutOrderItemInput = {
   rating?: Prisma.IntFieldUpdateOperationsInput | number
   content?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.IntFieldUpdateOperationsInput | number
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  medias?: Prisma.MediaUncheckedUpdateManyWithoutReviewNestedInput
-}
-
-export type ReviewCreateWithoutMediasInput = {
-  rating: number
-  content?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  deletedAt?: Date | string | null
-  user: Prisma.UserCreateNestedOneWithoutReviewsInput
-  OrderItem: Prisma.OrderItemCreateNestedOneWithoutReviewInput
-}
-
-export type ReviewUncheckedCreateWithoutMediasInput = {
-  id?: number
-  rating: number
-  content?: string | null
-  userId: number
-  orderItemId: number
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  deletedAt?: Date | string | null
-}
-
-export type ReviewCreateOrConnectWithoutMediasInput = {
-  where: Prisma.ReviewWhereUniqueInput
-  create: Prisma.XOR<Prisma.ReviewCreateWithoutMediasInput, Prisma.ReviewUncheckedCreateWithoutMediasInput>
-}
-
-export type ReviewUpsertWithoutMediasInput = {
-  update: Prisma.XOR<Prisma.ReviewUpdateWithoutMediasInput, Prisma.ReviewUncheckedUpdateWithoutMediasInput>
-  create: Prisma.XOR<Prisma.ReviewCreateWithoutMediasInput, Prisma.ReviewUncheckedCreateWithoutMediasInput>
-  where?: Prisma.ReviewWhereInput
-}
-
-export type ReviewUpdateToOneWithWhereWithoutMediasInput = {
-  where?: Prisma.ReviewWhereInput
-  data: Prisma.XOR<Prisma.ReviewUpdateWithoutMediasInput, Prisma.ReviewUncheckedUpdateWithoutMediasInput>
-}
-
-export type ReviewUpdateWithoutMediasInput = {
-  rating?: Prisma.IntFieldUpdateOperationsInput | number
-  content?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  user?: Prisma.UserUpdateOneRequiredWithoutReviewsNestedInput
-  OrderItem?: Prisma.OrderItemUpdateOneRequiredWithoutReviewNestedInput
-}
-
-export type ReviewUncheckedUpdateWithoutMediasInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  rating?: Prisma.IntFieldUpdateOperationsInput | number
-  content?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
-  orderItemId?: Prisma.IntFieldUpdateOperationsInput | number
+  medias?: Prisma.ReviewUpdatemediasInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -728,6 +673,7 @@ export type ReviewCreateManyUserInput = {
   rating: number
   content?: string | null
   orderItemId: number
+  medias?: Prisma.ReviewCreatemediasInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -736,11 +682,11 @@ export type ReviewCreateManyUserInput = {
 export type ReviewUpdateWithoutUserInput = {
   rating?: Prisma.IntFieldUpdateOperationsInput | number
   content?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  medias?: Prisma.ReviewUpdatemediasInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   OrderItem?: Prisma.OrderItemUpdateOneRequiredWithoutReviewNestedInput
-  medias?: Prisma.MediaUpdateManyWithoutReviewNestedInput
 }
 
 export type ReviewUncheckedUpdateWithoutUserInput = {
@@ -748,10 +694,10 @@ export type ReviewUncheckedUpdateWithoutUserInput = {
   rating?: Prisma.IntFieldUpdateOperationsInput | number
   content?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderItemId?: Prisma.IntFieldUpdateOperationsInput | number
+  medias?: Prisma.ReviewUpdatemediasInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  medias?: Prisma.MediaUncheckedUpdateManyWithoutReviewNestedInput
 }
 
 export type ReviewUncheckedUpdateManyWithoutUserInput = {
@@ -759,40 +705,12 @@ export type ReviewUncheckedUpdateManyWithoutUserInput = {
   rating?: Prisma.IntFieldUpdateOperationsInput | number
   content?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderItemId?: Prisma.IntFieldUpdateOperationsInput | number
+  medias?: Prisma.ReviewUpdatemediasInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
-
-/**
- * Count Type ReviewCountOutputType
- */
-
-export type ReviewCountOutputType = {
-  medias: number
-}
-
-export type ReviewCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  medias?: boolean | ReviewCountOutputTypeCountMediasArgs
-}
-
-/**
- * ReviewCountOutputType without action
- */
-export type ReviewCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the ReviewCountOutputType
-   */
-  select?: Prisma.ReviewCountOutputTypeSelect<ExtArgs> | null
-}
-
-/**
- * ReviewCountOutputType without action
- */
-export type ReviewCountOutputTypeCountMediasArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.MediaWhereInput
-}
 
 
 export type ReviewSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -801,13 +719,12 @@ export type ReviewSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   content?: boolean
   userId?: boolean
   orderItemId?: boolean
+  medias?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   OrderItem?: boolean | Prisma.OrderItemDefaultArgs<ExtArgs>
-  medias?: boolean | Prisma.Review$mediasArgs<ExtArgs>
-  _count?: boolean | Prisma.ReviewCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["review"]>
 
 export type ReviewSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -816,6 +733,7 @@ export type ReviewSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   content?: boolean
   userId?: boolean
   orderItemId?: boolean
+  medias?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
@@ -829,6 +747,7 @@ export type ReviewSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   content?: boolean
   userId?: boolean
   orderItemId?: boolean
+  medias?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
@@ -842,17 +761,16 @@ export type ReviewSelectScalar = {
   content?: boolean
   userId?: boolean
   orderItemId?: boolean
+  medias?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
 }
 
-export type ReviewOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "rating" | "content" | "userId" | "orderItemId" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["review"]>
+export type ReviewOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "rating" | "content" | "userId" | "orderItemId" | "medias" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["review"]>
 export type ReviewInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   OrderItem?: boolean | Prisma.OrderItemDefaultArgs<ExtArgs>
-  medias?: boolean | Prisma.Review$mediasArgs<ExtArgs>
-  _count?: boolean | Prisma.ReviewCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ReviewIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -868,7 +786,6 @@ export type $ReviewPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
     OrderItem: Prisma.$OrderItemPayload<ExtArgs>
-    medias: Prisma.$MediaPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -876,6 +793,7 @@ export type $ReviewPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     content: string | null
     userId: number
     orderItemId: number
+    medias: string[]
     createdAt: Date
     updatedAt: Date
     deletedAt: Date | null
@@ -1275,7 +1193,6 @@ export interface Prisma__ReviewClient<T, Null = never, ExtArgs extends runtime.T
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   OrderItem<T extends Prisma.OrderItemDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrderItemDefaultArgs<ExtArgs>>): Prisma.Prisma__OrderItemClient<runtime.Types.Result.GetResult<Prisma.$OrderItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  medias<T extends Prisma.Review$mediasArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Review$mediasArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MediaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1310,6 +1227,7 @@ export interface ReviewFieldRefs {
   readonly content: Prisma.FieldRef<"Review", 'String'>
   readonly userId: Prisma.FieldRef<"Review", 'Int'>
   readonly orderItemId: Prisma.FieldRef<"Review", 'Int'>
+  readonly medias: Prisma.FieldRef<"Review", 'String[]'>
   readonly createdAt: Prisma.FieldRef<"Review", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Review", 'DateTime'>
   readonly deletedAt: Prisma.FieldRef<"Review", 'DateTime'>
@@ -1706,30 +1624,6 @@ export type ReviewDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Limit how many Reviews to delete.
    */
   limit?: number
-}
-
-/**
- * Review.medias
- */
-export type Review$mediasArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Media
-   */
-  select?: Prisma.MediaSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Media
-   */
-  omit?: Prisma.MediaOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.MediaInclude<ExtArgs> | null
-  where?: Prisma.MediaWhereInput
-  orderBy?: Prisma.MediaOrderByWithRelationInput | Prisma.MediaOrderByWithRelationInput[]
-  cursor?: Prisma.MediaWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.MediaScalarFieldEnum | Prisma.MediaScalarFieldEnum[]
 }
 
 /**

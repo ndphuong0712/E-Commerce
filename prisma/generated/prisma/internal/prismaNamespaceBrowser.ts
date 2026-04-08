@@ -64,8 +64,6 @@ export const ModelName = {
   Brand: 'Brand',
   Category: 'Category',
   Product: 'Product',
-  Variant: 'Variant',
-  VariantOption: 'VariantOption',
   SKU: 'SKU',
   ProductSKUSnapshot: 'ProductSKUSnapshot',
   Order: 'Order',
@@ -73,8 +71,7 @@ export const ModelName = {
   CartItem: 'CartItem',
   Review: 'Review',
   Conversation: 'Conversation',
-  Message: 'Message',
-  Media: 'Media'
+  Message: 'Message'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -261,6 +258,10 @@ export const ProductScalarFieldEnum = {
   virtualPrice: 'virtualPrice',
   brandId: 'brandId',
   shopId: 'shopId',
+  medias: 'medias',
+  thumbnail: 'thumbnail',
+  variants: 'variants',
+  inStock: 'inStock',
   createdById: 'createdById',
   updatedById: 'updatedById',
   createdAt: 'createdAt',
@@ -269,34 +270,6 @@ export const ProductScalarFieldEnum = {
 } as const
 
 export type ProductScalarFieldEnum = (typeof ProductScalarFieldEnum)[keyof typeof ProductScalarFieldEnum]
-
-
-export const VariantScalarFieldEnum = {
-  id: 'id',
-  name: 'name',
-  productId: 'productId',
-  createdById: 'createdById',
-  updatedById: 'updatedById',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt',
-  deletedAt: 'deletedAt'
-} as const
-
-export type VariantScalarFieldEnum = (typeof VariantScalarFieldEnum)[keyof typeof VariantScalarFieldEnum]
-
-
-export const VariantOptionScalarFieldEnum = {
-  id: 'id',
-  value: 'value',
-  variantId: 'variantId',
-  createdById: 'createdById',
-  updatedById: 'updatedById',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt',
-  deletedAt: 'deletedAt'
-} as const
-
-export type VariantOptionScalarFieldEnum = (typeof VariantOptionScalarFieldEnum)[keyof typeof VariantOptionScalarFieldEnum]
 
 
 export const SKUScalarFieldEnum = {
@@ -337,7 +310,7 @@ export const OrderScalarFieldEnum = {
   updatedById: 'updatedById',
   receiverName: 'receiverName',
   receiverPhone: 'receiverPhone',
-  address: 'address',
+  receiverAddress: 'receiverAddress',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'
@@ -375,6 +348,7 @@ export const ReviewScalarFieldEnum = {
   content: 'content',
   userId: 'userId',
   orderItemId: 'orderItemId',
+  medias: 'medias',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'
@@ -399,24 +373,12 @@ export const MessageScalarFieldEnum = {
   conversationId: 'conversationId',
   senderId: 'senderId',
   content: 'content',
+  medias: 'medias',
   createdAt: 'createdAt',
   deletedAt: 'deletedAt'
 } as const
 
 export type MessageScalarFieldEnum = (typeof MessageScalarFieldEnum)[keyof typeof MessageScalarFieldEnum]
-
-
-export const MediaScalarFieldEnum = {
-  id: 'id',
-  type: 'type',
-  url: 'url',
-  order: 'order',
-  productId: 'productId',
-  reviewId: 'reviewId',
-  messageId: 'messageId'
-} as const
-
-export type MediaScalarFieldEnum = (typeof MediaScalarFieldEnum)[keyof typeof MediaScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -425,6 +387,13 @@ export const SortOrder = {
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {
@@ -441,4 +410,13 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 

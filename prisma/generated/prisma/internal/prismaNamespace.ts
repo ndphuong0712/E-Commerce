@@ -397,8 +397,6 @@ export const ModelName = {
   Brand: 'Brand',
   Category: 'Category',
   Product: 'Product',
-  Variant: 'Variant',
-  VariantOption: 'VariantOption',
   SKU: 'SKU',
   ProductSKUSnapshot: 'ProductSKUSnapshot',
   Order: 'Order',
@@ -406,8 +404,7 @@ export const ModelName = {
   CartItem: 'CartItem',
   Review: 'Review',
   Conversation: 'Conversation',
-  Message: 'Message',
-  Media: 'Media'
+  Message: 'Message'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -423,7 +420,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "verificationCode" | "role" | "permission" | "user" | "refreshToken" | "device" | "address" | "shop" | "shopRole" | "shopMember" | "brand" | "category" | "product" | "variant" | "variantOption" | "sKU" | "productSKUSnapshot" | "order" | "orderItem" | "cartItem" | "review" | "conversation" | "message" | "media"
+    modelProps: "verificationCode" | "role" | "permission" | "user" | "refreshToken" | "device" | "address" | "shop" | "shopRole" | "shopMember" | "brand" | "category" | "product" | "sKU" | "productSKUSnapshot" | "order" | "orderItem" | "cartItem" | "review" | "conversation" | "message"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1389,154 +1386,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    Variant: {
-      payload: Prisma.$VariantPayload<ExtArgs>
-      fields: Prisma.VariantFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.VariantFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$VariantPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.VariantFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$VariantPayload>
-        }
-        findFirst: {
-          args: Prisma.VariantFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$VariantPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.VariantFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$VariantPayload>
-        }
-        findMany: {
-          args: Prisma.VariantFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$VariantPayload>[]
-        }
-        create: {
-          args: Prisma.VariantCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$VariantPayload>
-        }
-        createMany: {
-          args: Prisma.VariantCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.VariantCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$VariantPayload>[]
-        }
-        delete: {
-          args: Prisma.VariantDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$VariantPayload>
-        }
-        update: {
-          args: Prisma.VariantUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$VariantPayload>
-        }
-        deleteMany: {
-          args: Prisma.VariantDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.VariantUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.VariantUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$VariantPayload>[]
-        }
-        upsert: {
-          args: Prisma.VariantUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$VariantPayload>
-        }
-        aggregate: {
-          args: Prisma.VariantAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateVariant>
-        }
-        groupBy: {
-          args: Prisma.VariantGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.VariantGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.VariantCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.VariantCountAggregateOutputType> | number
-        }
-      }
-    }
-    VariantOption: {
-      payload: Prisma.$VariantOptionPayload<ExtArgs>
-      fields: Prisma.VariantOptionFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.VariantOptionFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$VariantOptionPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.VariantOptionFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$VariantOptionPayload>
-        }
-        findFirst: {
-          args: Prisma.VariantOptionFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$VariantOptionPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.VariantOptionFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$VariantOptionPayload>
-        }
-        findMany: {
-          args: Prisma.VariantOptionFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$VariantOptionPayload>[]
-        }
-        create: {
-          args: Prisma.VariantOptionCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$VariantOptionPayload>
-        }
-        createMany: {
-          args: Prisma.VariantOptionCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.VariantOptionCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$VariantOptionPayload>[]
-        }
-        delete: {
-          args: Prisma.VariantOptionDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$VariantOptionPayload>
-        }
-        update: {
-          args: Prisma.VariantOptionUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$VariantOptionPayload>
-        }
-        deleteMany: {
-          args: Prisma.VariantOptionDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.VariantOptionUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.VariantOptionUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$VariantOptionPayload>[]
-        }
-        upsert: {
-          args: Prisma.VariantOptionUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$VariantOptionPayload>
-        }
-        aggregate: {
-          args: Prisma.VariantOptionAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateVariantOption>
-        }
-        groupBy: {
-          args: Prisma.VariantOptionGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.VariantOptionGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.VariantOptionCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.VariantOptionCountAggregateOutputType> | number
-        }
-      }
-    }
     SKU: {
       payload: Prisma.$SKUPayload<ExtArgs>
       fields: Prisma.SKUFieldRefs
@@ -2129,80 +1978,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    Media: {
-      payload: Prisma.$MediaPayload<ExtArgs>
-      fields: Prisma.MediaFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.MediaFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MediaPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.MediaFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MediaPayload>
-        }
-        findFirst: {
-          args: Prisma.MediaFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MediaPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.MediaFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MediaPayload>
-        }
-        findMany: {
-          args: Prisma.MediaFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MediaPayload>[]
-        }
-        create: {
-          args: Prisma.MediaCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MediaPayload>
-        }
-        createMany: {
-          args: Prisma.MediaCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.MediaCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MediaPayload>[]
-        }
-        delete: {
-          args: Prisma.MediaDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MediaPayload>
-        }
-        update: {
-          args: Prisma.MediaUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MediaPayload>
-        }
-        deleteMany: {
-          args: Prisma.MediaDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.MediaUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.MediaUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MediaPayload>[]
-        }
-        upsert: {
-          args: Prisma.MediaUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MediaPayload>
-        }
-        aggregate: {
-          args: Prisma.MediaAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateMedia>
-        }
-        groupBy: {
-          args: Prisma.MediaGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.MediaGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.MediaCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.MediaCountAggregateOutputType> | number
-        }
-      }
-    }
   }
 } & {
   other: {
@@ -2410,6 +2185,10 @@ export const ProductScalarFieldEnum = {
   virtualPrice: 'virtualPrice',
   brandId: 'brandId',
   shopId: 'shopId',
+  medias: 'medias',
+  thumbnail: 'thumbnail',
+  variants: 'variants',
+  inStock: 'inStock',
   createdById: 'createdById',
   updatedById: 'updatedById',
   createdAt: 'createdAt',
@@ -2418,34 +2197,6 @@ export const ProductScalarFieldEnum = {
 } as const
 
 export type ProductScalarFieldEnum = (typeof ProductScalarFieldEnum)[keyof typeof ProductScalarFieldEnum]
-
-
-export const VariantScalarFieldEnum = {
-  id: 'id',
-  name: 'name',
-  productId: 'productId',
-  createdById: 'createdById',
-  updatedById: 'updatedById',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt',
-  deletedAt: 'deletedAt'
-} as const
-
-export type VariantScalarFieldEnum = (typeof VariantScalarFieldEnum)[keyof typeof VariantScalarFieldEnum]
-
-
-export const VariantOptionScalarFieldEnum = {
-  id: 'id',
-  value: 'value',
-  variantId: 'variantId',
-  createdById: 'createdById',
-  updatedById: 'updatedById',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt',
-  deletedAt: 'deletedAt'
-} as const
-
-export type VariantOptionScalarFieldEnum = (typeof VariantOptionScalarFieldEnum)[keyof typeof VariantOptionScalarFieldEnum]
 
 
 export const SKUScalarFieldEnum = {
@@ -2486,7 +2237,7 @@ export const OrderScalarFieldEnum = {
   updatedById: 'updatedById',
   receiverName: 'receiverName',
   receiverPhone: 'receiverPhone',
-  address: 'address',
+  receiverAddress: 'receiverAddress',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'
@@ -2524,6 +2275,7 @@ export const ReviewScalarFieldEnum = {
   content: 'content',
   userId: 'userId',
   orderItemId: 'orderItemId',
+  medias: 'medias',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'
@@ -2548,24 +2300,12 @@ export const MessageScalarFieldEnum = {
   conversationId: 'conversationId',
   senderId: 'senderId',
   content: 'content',
+  medias: 'medias',
   createdAt: 'createdAt',
   deletedAt: 'deletedAt'
 } as const
 
 export type MessageScalarFieldEnum = (typeof MessageScalarFieldEnum)[keyof typeof MessageScalarFieldEnum]
-
-
-export const MediaScalarFieldEnum = {
-  id: 'id',
-  type: 'type',
-  url: 'url',
-  order: 'order',
-  productId: 'productId',
-  reviewId: 'reviewId',
-  messageId: 'messageId'
-} as const
-
-export type MediaScalarFieldEnum = (typeof MediaScalarFieldEnum)[keyof typeof MediaScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -2574,6 +2314,13 @@ export const SortOrder = {
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {
@@ -2590,6 +2337,15 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
 
 
@@ -2718,6 +2474,20 @@ export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaMode
 
 
 /**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
+
+/**
  * Reference to a field of type 'OrderStatus'
  */
 export type EnumOrderStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrderStatus'>
@@ -2742,20 +2512,6 @@ export type EnumPaymentMethodFieldRefInput<$PrismaModel> = FieldRefInputType<$Pr
  * Reference to a field of type 'PaymentMethod[]'
  */
 export type ListEnumPaymentMethodFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentMethod[]'>
-    
-
-
-/**
- * Reference to a field of type 'MediaType'
- */
-export type EnumMediaTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MediaType'>
-    
-
-
-/**
- * Reference to a field of type 'MediaType[]'
- */
-export type ListEnumMediaTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MediaType[]'>
     
 
 /**
@@ -2866,8 +2622,6 @@ export type GlobalOmitConfig = {
   brand?: Prisma.BrandOmit
   category?: Prisma.CategoryOmit
   product?: Prisma.ProductOmit
-  variant?: Prisma.VariantOmit
-  variantOption?: Prisma.VariantOptionOmit
   sKU?: Prisma.SKUOmit
   productSKUSnapshot?: Prisma.ProductSKUSnapshotOmit
   order?: Prisma.OrderOmit
@@ -2876,7 +2630,6 @@ export type GlobalOmitConfig = {
   review?: Prisma.ReviewOmit
   conversation?: Prisma.ConversationOmit
   message?: Prisma.MessageOmit
-  media?: Prisma.MediaOmit
 }
 
 /* Types for Logging */
