@@ -12,7 +12,7 @@ export class AccessTokenShopGuard extends AccessTokenGuard {
       const request = context.switchToHttp().getRequest<Request>()
       const path = request.route.path
       const method = request.method as Permission['method']
-      const userId = (request as any).user?.userId
+      const userId = (request as any).tmp?.userId
       const shopIdHeader = request.headers['x-shop-id']
       const shopId = Number(shopIdHeader)
       if (userId && !isNaN(shopId) && shopId > 0) {
@@ -25,6 +25,8 @@ export class AccessTokenShopGuard extends AccessTokenGuard {
           !shopMember?.shop.deletedAt &&
           shopMember?.shop.status !== 'BANNED'
         ) {
+          ;(request as any).user = (request as any).tmp
+          ;(request as any).shopId = shopId
           return true
         }
       }

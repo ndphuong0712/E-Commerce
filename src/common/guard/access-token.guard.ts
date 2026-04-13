@@ -25,8 +25,9 @@ export class AccessTokenGuard implements CanActivate {
       where: { id: payload.roleId },
       include: { permissions: { where: { deletedAt: null, path, method } } }
     })
-    ;(request as any).user = payload
+    ;(request as any).tmp = payload
     if (role?.permissions.length! > 0) {
+      ;(request as any).user = payload
       return true
     }
     throw ERROR.ACCESS_DENIED()

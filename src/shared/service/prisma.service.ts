@@ -116,4 +116,12 @@ export class PrismaService {
   get shop() {
     return this.client.shop
   }
+
+  get product() {
+    return this.client.product
+  }
+
+  get sku() {
+    return this.client.sKU
+  }
 }

@@ -1,15 +1,15 @@
 import { Env } from '@common/config/env.config'
-import { PutObjectCommand, S3Client } from '@aws-sdk/client-s3'
+import { PutObjectCommand, S3 } from '@aws-sdk/client-s3'
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner'
 import { Injectable } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
 
 @Injectable()
 export class S3Service {
-  private readonly s3Client: S3Client
+  private readonly s3: S3
 
   constructor(private readonly configService: ConfigService<Env>) {
-    this.s3Client = new S3Client({
+    this.s3 = new S3({
       region: this.configService.get('AWS_S3_REGION'),
       credentials: {
         accessKeyId: this.configService.get('AWS_S3_ACCESSS_KEY') as string,
@@ -25,9 +25,16 @@ export class S3Service {
       ContentType: contentType
     })
 
-    const url = await getSignedUrl(this.s3Client, command, {
+    const url = await getSignedUrl(this.s3, command, {
       expiresIn: this.configService.get('PRESIGNED_URL_EXPIRES_IN_SECONDS')
     })
     return url
+  }
+
+  delete(key: string) {
+    return this.s3.deleteObject({
+      Bucket: this.configService.get('AWS_S3_BUCKET'),
+      Key: key
+    })
   }
 }

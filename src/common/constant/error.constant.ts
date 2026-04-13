@@ -31,6 +31,7 @@ export const ERROR = {
   CANNOT_DELETE_OWNER: () => new ForbiddenException({ error: 'Cannot delete owner' }),
   SHOP_MEMBER_FORBIDDEN: () =>
     new ForbiddenException({ error: 'You are not allowed to access members outside your shop' }),
+  PRODUCT_FORBIDDEN: () => new ForbiddenException({ error: 'Cannot access products from another shop' }),
 
   EMAIL_ALREADY_EXISTS: () => new UnprocessableEntityException({ error: { email: 'Email already exists' } }),
   EMAIL_NOT_FOUND: () => new UnprocessableEntityException({ error: { email: 'Email not found' } }),
@@ -56,6 +57,7 @@ export const ERROR = {
   BRAND_NOT_FOUND: () => new NotFoundException({ error: 'Brand not found' }),
   CATEGORY_NOT_FOUND: () => new NotFoundException({ error: 'Category not found' }),
   SHOP_MEMBER_NOT_FOUND: () => new NotFoundException({ error: 'Shop member not found' }),
+  PRODUCT_NOT_FOUND: () => new NotFoundException({ error: 'Product not found' }),
 
   TWO_FA_ALREADY_ENABLED: () => new BadRequestException({ error: '2FA is already enabled' }),
   TWO_FA_NOT_ENABLED: () => new BadRequestException({ error: '2FA is not enabled' }),
@@ -68,6 +70,8 @@ export const ERROR = {
   USER_ALREADY_MEMBER: () => new BadRequestException({ error: 'User is already a member of this shop' }),
   CANNOT_INVITE_OWNER_ROLE: () => new BadRequestException({ error: 'Cannot invite user with owner role' }),
   INVALID_SHOP_ROLE_ID: () => new BadRequestException({ error: 'Invalid shopRoleId' }),
+  CREATE_PRODUCT_ERROR: () => new BadRequestException({ error: 'Create product error' }),
+  UPDATED_PRODUCT_ERROR: () => new BadRequestException({ error: 'Update product error' }),
 
   ROLE_ASSIGNED_TO_USERS: () => new ConflictException({ error: 'Role is currently assigned to users' }),
   SHOP_MEMBER_ALREADY_EXISTS: () => new ConflictException({ error: 'Shop member alredy exist' })

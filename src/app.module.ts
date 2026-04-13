@@ -23,6 +23,7 @@ import { ShopRoleModule } from '@module/shop-role/shop-role.module'
 import { AccessTokenShopGuard } from '@common/guard/access-token-shop.guard'
 import { ShopModule } from '@module/shop/shop.module'
 import { ShopMemberModule } from '@module/shop-member/shop-member.module'
+import { ProductModule } from './module/product/product.module';
 
 @Module({
   imports: [
@@ -41,7 +42,8 @@ import { ShopMemberModule } from '@module/shop-member/shop-member.module'
     CategoryModule,
     ShopRoleModule,
     ShopModule,
-    ShopMemberModule
+    ShopMemberModule,
+    ProductModule
   ],
   controllers: [AppController],
   providers: [

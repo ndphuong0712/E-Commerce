@@ -46,6 +46,14 @@ export const HTTPMethod = {
 export type HTTPMethod = (typeof HTTPMethod)[keyof typeof HTTPMethod]
 
 
+export const ProductStatus = {
+  DRAFT: 'DRAFT',
+  ACTIVE: 'ACTIVE'
+} as const
+
+export type ProductStatus = (typeof ProductStatus)[keyof typeof ProductStatus]
+
+
 export const OrderStatus = {
   PENDING: 'PENDING',
   CONFIRMED: 'CONFIRMED',

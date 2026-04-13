@@ -32,6 +32,7 @@ export type ProductAvgAggregateOutputType = {
   virtualPrice: number | null
   brandId: number | null
   shopId: number | null
+  soldCount: number | null
   createdById: number | null
   updatedById: number | null
 }
@@ -42,6 +43,7 @@ export type ProductSumAggregateOutputType = {
   virtualPrice: number | null
   brandId: number | null
   shopId: number | null
+  soldCount: number | null
   createdById: number | null
   updatedById: number | null
 }
@@ -56,6 +58,8 @@ export type ProductMinAggregateOutputType = {
   shopId: number | null
   thumbnail: string | null
   inStock: boolean | null
+  status: $Enums.ProductStatus | null
+  soldCount: number | null
   createdById: number | null
   updatedById: number | null
   createdAt: Date | null
@@ -73,6 +77,8 @@ export type ProductMaxAggregateOutputType = {
   shopId: number | null
   thumbnail: string | null
   inStock: boolean | null
+  status: $Enums.ProductStatus | null
+  soldCount: number | null
   createdById: number | null
   updatedById: number | null
   createdAt: Date | null
@@ -92,6 +98,8 @@ export type ProductCountAggregateOutputType = {
   thumbnail: number
   variants: number
   inStock: number
+  status: number
+  soldCount: number
   createdById: number
   updatedById: number
   createdAt: number
@@ -107,6 +115,7 @@ export type ProductAvgAggregateInputType = {
   virtualPrice?: true
   brandId?: true
   shopId?: true
+  soldCount?: true
   createdById?: true
   updatedById?: true
 }
@@ -117,6 +126,7 @@ export type ProductSumAggregateInputType = {
   virtualPrice?: true
   brandId?: true
   shopId?: true
+  soldCount?: true
   createdById?: true
   updatedById?: true
 }
@@ -131,6 +141,8 @@ export type ProductMinAggregateInputType = {
   shopId?: true
   thumbnail?: true
   inStock?: true
+  status?: true
+  soldCount?: true
   createdById?: true
   updatedById?: true
   createdAt?: true
@@ -148,6 +160,8 @@ export type ProductMaxAggregateInputType = {
   shopId?: true
   thumbnail?: true
   inStock?: true
+  status?: true
+  soldCount?: true
   createdById?: true
   updatedById?: true
   createdAt?: true
@@ -167,6 +181,8 @@ export type ProductCountAggregateInputType = {
   thumbnail?: true
   variants?: true
   inStock?: true
+  status?: true
+  soldCount?: true
   createdById?: true
   updatedById?: true
   createdAt?: true
@@ -273,6 +289,8 @@ export type ProductGroupByOutputType = {
   thumbnail: string
   variants: runtime.JsonValue
   inStock: boolean
+  status: $Enums.ProductStatus
+  soldCount: number
   createdById: number
   updatedById: number
   createdAt: Date
@@ -315,6 +333,8 @@ export type ProductWhereInput = {
   thumbnail?: Prisma.StringFilter<"Product"> | string
   variants?: Prisma.JsonFilter<"Product">
   inStock?: Prisma.BoolFilter<"Product"> | boolean
+  status?: Prisma.EnumProductStatusFilter<"Product"> | $Enums.ProductStatus
+  soldCount?: Prisma.IntFilter<"Product"> | number
   createdById?: Prisma.IntFilter<"Product"> | number
   updatedById?: Prisma.IntFilter<"Product"> | number
   createdAt?: Prisma.DateTimeFilter<"Product"> | Date | string
@@ -340,6 +360,8 @@ export type ProductOrderByWithRelationInput = {
   thumbnail?: Prisma.SortOrder
   variants?: Prisma.SortOrder
   inStock?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  soldCount?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   updatedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -368,6 +390,8 @@ export type ProductWhereUniqueInput = Prisma.AtLeast<{
   thumbnail?: Prisma.StringFilter<"Product"> | string
   variants?: Prisma.JsonFilter<"Product">
   inStock?: Prisma.BoolFilter<"Product"> | boolean
+  status?: Prisma.EnumProductStatusFilter<"Product"> | $Enums.ProductStatus
+  soldCount?: Prisma.IntFilter<"Product"> | number
   createdById?: Prisma.IntFilter<"Product"> | number
   updatedById?: Prisma.IntFilter<"Product"> | number
   createdAt?: Prisma.DateTimeFilter<"Product"> | Date | string
@@ -393,6 +417,8 @@ export type ProductOrderByWithAggregationInput = {
   thumbnail?: Prisma.SortOrder
   variants?: Prisma.SortOrder
   inStock?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  soldCount?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   updatedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -420,6 +446,8 @@ export type ProductScalarWhereWithAggregatesInput = {
   thumbnail?: Prisma.StringWithAggregatesFilter<"Product"> | string
   variants?: Prisma.JsonWithAggregatesFilter<"Product">
   inStock?: Prisma.BoolWithAggregatesFilter<"Product"> | boolean
+  status?: Prisma.EnumProductStatusWithAggregatesFilter<"Product"> | $Enums.ProductStatus
+  soldCount?: Prisma.IntWithAggregatesFilter<"Product"> | number
   createdById?: Prisma.IntWithAggregatesFilter<"Product"> | number
   updatedById?: Prisma.IntWithAggregatesFilter<"Product"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Product"> | Date | string
@@ -436,6 +464,8 @@ export type ProductCreateInput = {
   thumbnail: string
   variants: Prisma.JsonNullValueInput | runtime.InputJsonValue
   inStock: boolean
+  status: $Enums.ProductStatus
+  soldCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -459,6 +489,8 @@ export type ProductUncheckedCreateInput = {
   thumbnail: string
   variants: Prisma.JsonNullValueInput | runtime.InputJsonValue
   inStock: boolean
+  status: $Enums.ProductStatus
+  soldCount?: number
   createdById: number
   updatedById: number
   createdAt?: Date | string
@@ -477,6 +509,8 @@ export type ProductUpdateInput = {
   thumbnail?: Prisma.StringFieldUpdateOperationsInput | string
   variants?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   inStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  soldCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -500,6 +534,8 @@ export type ProductUncheckedUpdateInput = {
   thumbnail?: Prisma.StringFieldUpdateOperationsInput | string
   variants?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   inStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  soldCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdById?: Prisma.IntFieldUpdateOperationsInput | number
   updatedById?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -521,6 +557,8 @@ export type ProductCreateManyInput = {
   thumbnail: string
   variants: Prisma.JsonNullValueInput | runtime.InputJsonValue
   inStock: boolean
+  status: $Enums.ProductStatus
+  soldCount?: number
   createdById: number
   updatedById: number
   createdAt?: Date | string
@@ -537,6 +575,8 @@ export type ProductUpdateManyMutationInput = {
   thumbnail?: Prisma.StringFieldUpdateOperationsInput | string
   variants?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   inStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  soldCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -554,6 +594,8 @@ export type ProductUncheckedUpdateManyInput = {
   thumbnail?: Prisma.StringFieldUpdateOperationsInput | string
   variants?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   inStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  soldCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdById?: Prisma.IntFieldUpdateOperationsInput | number
   updatedById?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -591,6 +633,8 @@ export type ProductCountOrderByAggregateInput = {
   thumbnail?: Prisma.SortOrder
   variants?: Prisma.SortOrder
   inStock?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  soldCount?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   updatedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -604,6 +648,7 @@ export type ProductAvgOrderByAggregateInput = {
   virtualPrice?: Prisma.SortOrder
   brandId?: Prisma.SortOrder
   shopId?: Prisma.SortOrder
+  soldCount?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   updatedById?: Prisma.SortOrder
 }
@@ -618,6 +663,8 @@ export type ProductMaxOrderByAggregateInput = {
   shopId?: Prisma.SortOrder
   thumbnail?: Prisma.SortOrder
   inStock?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  soldCount?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   updatedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -635,6 +682,8 @@ export type ProductMinOrderByAggregateInput = {
   shopId?: Prisma.SortOrder
   thumbnail?: Prisma.SortOrder
   inStock?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  soldCount?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   updatedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -648,6 +697,7 @@ export type ProductSumOrderByAggregateInput = {
   virtualPrice?: Prisma.SortOrder
   brandId?: Prisma.SortOrder
   shopId?: Prisma.SortOrder
+  soldCount?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   updatedById?: Prisma.SortOrder
 }
@@ -880,6 +930,10 @@ export type ProductUpdatemediasInput = {
   push?: string | string[]
 }
 
+export type EnumProductStatusFieldUpdateOperationsInput = {
+  set?: $Enums.ProductStatus
+}
+
 export type ProductCreateNestedOneWithoutSkusInput = {
   create?: Prisma.XOR<Prisma.ProductCreateWithoutSkusInput, Prisma.ProductUncheckedCreateWithoutSkusInput>
   connectOrCreate?: Prisma.ProductCreateOrConnectWithoutSkusInput
@@ -903,6 +957,8 @@ export type ProductCreateWithoutCreatedByInput = {
   thumbnail: string
   variants: Prisma.JsonNullValueInput | runtime.InputJsonValue
   inStock: boolean
+  status: $Enums.ProductStatus
+  soldCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -925,6 +981,8 @@ export type ProductUncheckedCreateWithoutCreatedByInput = {
   thumbnail: string
   variants: Prisma.JsonNullValueInput | runtime.InputJsonValue
   inStock: boolean
+  status: $Enums.ProductStatus
+  soldCount?: number
   updatedById: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -952,6 +1010,8 @@ export type ProductCreateWithoutUpdatedByInput = {
   thumbnail: string
   variants: Prisma.JsonNullValueInput | runtime.InputJsonValue
   inStock: boolean
+  status: $Enums.ProductStatus
+  soldCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -974,6 +1034,8 @@ export type ProductUncheckedCreateWithoutUpdatedByInput = {
   thumbnail: string
   variants: Prisma.JsonNullValueInput | runtime.InputJsonValue
   inStock: boolean
+  status: $Enums.ProductStatus
+  soldCount?: number
   createdById: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1023,6 +1085,8 @@ export type ProductScalarWhereInput = {
   thumbnail?: Prisma.StringFilter<"Product"> | string
   variants?: Prisma.JsonFilter<"Product">
   inStock?: Prisma.BoolFilter<"Product"> | boolean
+  status?: Prisma.EnumProductStatusFilter<"Product"> | $Enums.ProductStatus
+  soldCount?: Prisma.IntFilter<"Product"> | number
   createdById?: Prisma.IntFilter<"Product"> | number
   updatedById?: Prisma.IntFilter<"Product"> | number
   createdAt?: Prisma.DateTimeFilter<"Product"> | Date | string
@@ -1055,6 +1119,8 @@ export type ProductCreateWithoutShopInput = {
   thumbnail: string
   variants: Prisma.JsonNullValueInput | runtime.InputJsonValue
   inStock: boolean
+  status: $Enums.ProductStatus
+  soldCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -1076,6 +1142,8 @@ export type ProductUncheckedCreateWithoutShopInput = {
   thumbnail: string
   variants: Prisma.JsonNullValueInput | runtime.InputJsonValue
   inStock: boolean
+  status: $Enums.ProductStatus
+  soldCount?: number
   createdById: number
   updatedById: number
   createdAt?: Date | string
@@ -1120,6 +1188,8 @@ export type ProductCreateWithoutBrandInput = {
   thumbnail: string
   variants: Prisma.JsonNullValueInput | runtime.InputJsonValue
   inStock: boolean
+  status: $Enums.ProductStatus
+  soldCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -1141,6 +1211,8 @@ export type ProductUncheckedCreateWithoutBrandInput = {
   thumbnail: string
   variants: Prisma.JsonNullValueInput | runtime.InputJsonValue
   inStock: boolean
+  status: $Enums.ProductStatus
+  soldCount?: number
   createdById: number
   updatedById: number
   createdAt?: Date | string
@@ -1185,6 +1257,8 @@ export type ProductCreateWithoutCategoriesInput = {
   thumbnail: string
   variants: Prisma.JsonNullValueInput | runtime.InputJsonValue
   inStock: boolean
+  status: $Enums.ProductStatus
+  soldCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -1207,6 +1281,8 @@ export type ProductUncheckedCreateWithoutCategoriesInput = {
   thumbnail: string
   variants: Prisma.JsonNullValueInput | runtime.InputJsonValue
   inStock: boolean
+  status: $Enums.ProductStatus
+  soldCount?: number
   createdById: number
   updatedById: number
   createdAt?: Date | string
@@ -1245,6 +1321,8 @@ export type ProductCreateWithoutSkusInput = {
   thumbnail: string
   variants: Prisma.JsonNullValueInput | runtime.InputJsonValue
   inStock: boolean
+  status: $Enums.ProductStatus
+  soldCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -1267,6 +1345,8 @@ export type ProductUncheckedCreateWithoutSkusInput = {
   thumbnail: string
   variants: Prisma.JsonNullValueInput | runtime.InputJsonValue
   inStock: boolean
+  status: $Enums.ProductStatus
+  soldCount?: number
   createdById: number
   updatedById: number
   createdAt?: Date | string
@@ -1300,6 +1380,8 @@ export type ProductUpdateWithoutSkusInput = {
   thumbnail?: Prisma.StringFieldUpdateOperationsInput | string
   variants?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   inStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  soldCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1322,6 +1404,8 @@ export type ProductUncheckedUpdateWithoutSkusInput = {
   thumbnail?: Prisma.StringFieldUpdateOperationsInput | string
   variants?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   inStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  soldCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdById?: Prisma.IntFieldUpdateOperationsInput | number
   updatedById?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1342,6 +1426,8 @@ export type ProductCreateManyCreatedByInput = {
   thumbnail: string
   variants: Prisma.JsonNullValueInput | runtime.InputJsonValue
   inStock: boolean
+  status: $Enums.ProductStatus
+  soldCount?: number
   updatedById: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1360,6 +1446,8 @@ export type ProductCreateManyUpdatedByInput = {
   thumbnail: string
   variants: Prisma.JsonNullValueInput | runtime.InputJsonValue
   inStock: boolean
+  status: $Enums.ProductStatus
+  soldCount?: number
   createdById: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1375,6 +1463,8 @@ export type ProductUpdateWithoutCreatedByInput = {
   thumbnail?: Prisma.StringFieldUpdateOperationsInput | string
   variants?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   inStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  soldCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1397,6 +1487,8 @@ export type ProductUncheckedUpdateWithoutCreatedByInput = {
   thumbnail?: Prisma.StringFieldUpdateOperationsInput | string
   variants?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   inStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  soldCount?: Prisma.IntFieldUpdateOperationsInput | number
   updatedById?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1417,6 +1509,8 @@ export type ProductUncheckedUpdateManyWithoutCreatedByInput = {
   thumbnail?: Prisma.StringFieldUpdateOperationsInput | string
   variants?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   inStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  soldCount?: Prisma.IntFieldUpdateOperationsInput | number
   updatedById?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1432,6 +1526,8 @@ export type ProductUpdateWithoutUpdatedByInput = {
   thumbnail?: Prisma.StringFieldUpdateOperationsInput | string
   variants?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   inStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  soldCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1454,6 +1550,8 @@ export type ProductUncheckedUpdateWithoutUpdatedByInput = {
   thumbnail?: Prisma.StringFieldUpdateOperationsInput | string
   variants?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   inStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  soldCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdById?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1474,6 +1572,8 @@ export type ProductUncheckedUpdateManyWithoutUpdatedByInput = {
   thumbnail?: Prisma.StringFieldUpdateOperationsInput | string
   variants?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   inStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  soldCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdById?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1491,6 +1591,8 @@ export type ProductCreateManyShopInput = {
   thumbnail: string
   variants: Prisma.JsonNullValueInput | runtime.InputJsonValue
   inStock: boolean
+  status: $Enums.ProductStatus
+  soldCount?: number
   createdById: number
   updatedById: number
   createdAt?: Date | string
@@ -1507,6 +1609,8 @@ export type ProductUpdateWithoutShopInput = {
   thumbnail?: Prisma.StringFieldUpdateOperationsInput | string
   variants?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   inStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  soldCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1528,6 +1632,8 @@ export type ProductUncheckedUpdateWithoutShopInput = {
   thumbnail?: Prisma.StringFieldUpdateOperationsInput | string
   variants?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   inStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  soldCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdById?: Prisma.IntFieldUpdateOperationsInput | number
   updatedById?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1548,6 +1654,8 @@ export type ProductUncheckedUpdateManyWithoutShopInput = {
   thumbnail?: Prisma.StringFieldUpdateOperationsInput | string
   variants?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   inStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  soldCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdById?: Prisma.IntFieldUpdateOperationsInput | number
   updatedById?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1566,6 +1674,8 @@ export type ProductCreateManyBrandInput = {
   thumbnail: string
   variants: Prisma.JsonNullValueInput | runtime.InputJsonValue
   inStock: boolean
+  status: $Enums.ProductStatus
+  soldCount?: number
   createdById: number
   updatedById: number
   createdAt?: Date | string
@@ -1582,6 +1692,8 @@ export type ProductUpdateWithoutBrandInput = {
   thumbnail?: Prisma.StringFieldUpdateOperationsInput | string
   variants?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   inStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  soldCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1603,6 +1715,8 @@ export type ProductUncheckedUpdateWithoutBrandInput = {
   thumbnail?: Prisma.StringFieldUpdateOperationsInput | string
   variants?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   inStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  soldCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdById?: Prisma.IntFieldUpdateOperationsInput | number
   updatedById?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1623,6 +1737,8 @@ export type ProductUncheckedUpdateManyWithoutBrandInput = {
   thumbnail?: Prisma.StringFieldUpdateOperationsInput | string
   variants?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   inStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  soldCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdById?: Prisma.IntFieldUpdateOperationsInput | number
   updatedById?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1639,6 +1755,8 @@ export type ProductUpdateWithoutCategoriesInput = {
   thumbnail?: Prisma.StringFieldUpdateOperationsInput | string
   variants?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   inStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  soldCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1661,6 +1779,8 @@ export type ProductUncheckedUpdateWithoutCategoriesInput = {
   thumbnail?: Prisma.StringFieldUpdateOperationsInput | string
   variants?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   inStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  soldCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdById?: Prisma.IntFieldUpdateOperationsInput | number
   updatedById?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1681,6 +1801,8 @@ export type ProductUncheckedUpdateManyWithoutCategoriesInput = {
   thumbnail?: Prisma.StringFieldUpdateOperationsInput | string
   variants?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   inStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  soldCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdById?: Prisma.IntFieldUpdateOperationsInput | number
   updatedById?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1740,6 +1862,8 @@ export type ProductSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   thumbnail?: boolean
   variants?: boolean
   inStock?: boolean
+  status?: boolean
+  soldCount?: boolean
   createdById?: boolean
   updatedById?: boolean
   createdAt?: boolean
@@ -1766,6 +1890,8 @@ export type ProductSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   thumbnail?: boolean
   variants?: boolean
   inStock?: boolean
+  status?: boolean
+  soldCount?: boolean
   createdById?: boolean
   updatedById?: boolean
   createdAt?: boolean
@@ -1789,6 +1915,8 @@ export type ProductSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   thumbnail?: boolean
   variants?: boolean
   inStock?: boolean
+  status?: boolean
+  soldCount?: boolean
   createdById?: boolean
   updatedById?: boolean
   createdAt?: boolean
@@ -1812,6 +1940,8 @@ export type ProductSelectScalar = {
   thumbnail?: boolean
   variants?: boolean
   inStock?: boolean
+  status?: boolean
+  soldCount?: boolean
   createdById?: boolean
   updatedById?: boolean
   createdAt?: boolean
@@ -1819,7 +1949,7 @@ export type ProductSelectScalar = {
   deletedAt?: boolean
 }
 
-export type ProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "basePrice" | "virtualPrice" | "brandId" | "shopId" | "medias" | "thumbnail" | "variants" | "inStock" | "createdById" | "updatedById" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["product"]>
+export type ProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "basePrice" | "virtualPrice" | "brandId" | "shopId" | "medias" | "thumbnail" | "variants" | "inStock" | "status" | "soldCount" | "createdById" | "updatedById" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["product"]>
 export type ProductInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   brand?: boolean | Prisma.Product$brandArgs<ExtArgs>
   shop?: boolean | Prisma.ShopDefaultArgs<ExtArgs>
@@ -1864,6 +1994,8 @@ export type $ProductPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     thumbnail: string
     variants: runtime.JsonValue
     inStock: boolean
+    status: $Enums.ProductStatus
+    soldCount: number
     createdById: number
     updatedById: number
     createdAt: Date
@@ -2309,6 +2441,8 @@ export interface ProductFieldRefs {
   readonly thumbnail: Prisma.FieldRef<"Product", 'String'>
   readonly variants: Prisma.FieldRef<"Product", 'Json'>
   readonly inStock: Prisma.FieldRef<"Product", 'Boolean'>
+  readonly status: Prisma.FieldRef<"Product", 'ProductStatus'>
+  readonly soldCount: Prisma.FieldRef<"Product", 'Int'>
   readonly createdById: Prisma.FieldRef<"Product", 'Int'>
   readonly updatedById: Prisma.FieldRef<"Product", 'Int'>
   readonly createdAt: Prisma.FieldRef<"Product", 'DateTime'>

@@ -211,7 +211,7 @@ model Brand {
 model Category {
   id               Int       @id @default(autoincrement())
   name             String
-  image            String
+  image            String?
   parentCategoryId Int?
   createdAt        DateTime  @default(now())
   updatedAt        DateTime  @updatedAt
@@ -225,9 +225,9 @@ model Category {
 }
 
 model Product {
-  id           Int       @id @default(autoincrement())
+  id           Int           @id @default(autoincrement())
   name         String
-  description  String    @default("")
+  description  String        @default("")
   basePrice    Float
   virtualPrice Float
   brandId      Int?
@@ -236,10 +236,12 @@ model Product {
   thumbnail    String
   variants     Json // [{value: string, options: string[]}]
   inStock      Boolean
+  status       ProductStatus
+  soldCount    Int           @default(0)
   createdById  Int
   updatedById  Int
-  createdAt    DateTime  @default(now())
-  updatedAt    DateTime  @updatedAt
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
   deletedAt    DateTime?
 
   brand     Brand? @relation(fields: [brandId], references: [id])
@@ -249,6 +251,11 @@ model Product {
 
   skus       SKU[]
   categories Category[]
+}
+
+enum ProductStatus {
+  DRAFT
+  ACTIVE
 }
 
 model SKU {

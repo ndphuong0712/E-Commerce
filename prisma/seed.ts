@@ -260,7 +260,12 @@ async function main() {
     { method: 'GET', path: '/shop-member' },
     { method: 'GET', path: '/shop-member/me' },
     { method: 'PUT', path: '/shop-member/:id' },
-    { method: 'DELETE', path: '/shop-member/:id' }
+    { method: 'DELETE', path: '/shop-member/:id' },
+    { method: 'POST', path: '/product' },
+    { method: 'GET', path: '/product/:id' },
+    { method: 'PUT', path: '/product/:id' },
+    { method: 'DELETE', path: '/product/:id' },
+    { method: 'GET', path: '/product' }
   ]
   const managerRolePermissionsData: {
     method: string

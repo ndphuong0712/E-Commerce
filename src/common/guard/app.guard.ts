@@ -15,7 +15,12 @@ export class AppGuard implements CanActivate {
   ) {
     this.guardMap = {
       AccessToken: this.accessTokenGuard,
-      AccessTokenShop: this.accessTokenShopGuard
+      AccessTokenShop: this.accessTokenShopGuard,
+      None: {
+        canActivate() {
+          return true
+        }
+      }
     }
   }
   async canActivate(context: ExecutionContext) {
