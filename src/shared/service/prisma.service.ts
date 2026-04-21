@@ -124,4 +124,8 @@ export class PrismaService {
   get sku() {
     return this.client.sKU
   }
+
+  get cartItem() {
+    return this.client.cartItem
+  }
 }

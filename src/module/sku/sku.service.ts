@@ -17,4 +17,8 @@ export class SkuService {
   deleteMany(ids: number[]) {
     return this.skuRepository.deleteMany(ids)
   }
+
+  findByIdWithProductShop(id: number) {
+    return this.skuRepository.findByIdWithProductShop(id)
+  }
 }

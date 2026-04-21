@@ -17,4 +17,11 @@ export class SkuRepository {
   deleteMany(ids: number[]) {
     return this.prismaService.sku.updateMany({ where: { id: { in: ids } }, data: { deletedAt: new Date() } })
   }
+
+  findByIdWithProductShop(id: number) {
+    return this.prismaService.sku.findUnique({
+      where: { id, product: { deletedAt: null, status: 'ACTIVE', shop: { deletedAt: null, status: 'ACTIVE' } } },
+      include: { product: { include: { shop: true } } }
+    })
+  }
 }

@@ -24,6 +24,7 @@ import { AccessTokenShopGuard } from '@common/guard/access-token-shop.guard'
 import { ShopModule } from '@module/shop/shop.module'
 import { ShopMemberModule } from '@module/shop-member/shop-member.module'
 import { ProductModule } from './module/product/product.module';
+import { CartItemModule } from '@module/cart-item/cart-item.module'
 
 @Module({
   imports: [
@@ -43,7 +44,8 @@ import { ProductModule } from './module/product/product.module';
     ShopRoleModule,
     ShopModule,
     ShopMemberModule,
-    ProductModule
+    ProductModule,
+    CartItemModule
   ],
   controllers: [AppController],
   providers: [

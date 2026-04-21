@@ -56,7 +56,11 @@ async function main() {
     { method: 'PUT', path: '/me/password' },
     { method: 'POST', path: '/shop' },
     { method: 'POST', path: '/shop-member/accept' },
-    { method: 'GET', path: '/shop-member/shop' }
+    { method: 'GET', path: '/shop-member/shop' },
+    { method: 'POST', path: '/cart-item' },
+    { method: 'PUT', path: '/cart-item/:id' },
+    { method: 'POST', path: '/cart-item/delete' },
+    { method: 'GET', path: '/cart-item' }
   ]
   const permissions = await prismaService.permission.findMany({ where: { deletedAt: null } })
   const userRolePermissions = permissions.filter((permission) =>
