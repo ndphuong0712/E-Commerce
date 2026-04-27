@@ -83,8 +83,7 @@ model User {
   shopMembers     ShopMember[]
   createdProducts Product[]      @relation("User_Product_Create")
   updatedProducts Product[]      @relation("User_Product_Update")
-  orders          Order[]        @relation("User_Order")
-  updatedOrders   Order[]        @relation("User_Order_Update")
+  orders          Order[]
   cartItems       CartItem[]
   reviews         Review[]
   conversations   Conversation[]
@@ -151,6 +150,7 @@ model Shop {
   shopMembers   ShopMember[]
   products      Product[]
   conversations Conversation[]
+  orders        Order[]
 }
 
 enum ShopStatus {
@@ -251,6 +251,7 @@ model Product {
 
   skus       SKU[]
   categories Category[]
+  orderItems OrderItem[]
 }
 
 enum ProductStatus {
@@ -269,27 +270,11 @@ model SKU {
   updatedAt DateTime  @updatedAt
   deletedAt DateTime?
 
-  product             Product              @relation(fields: [productId], references: [id])
-  productSKUSnapshots ProductSKUSnapshot[]
-  cartItems           CartItem[]
-
-  @@unique([value, productId], where: { deletedAt: null })
-}
-
-model ProductSKUSnapshot {
-  id          Int      @id @default(autoincrement())
-  productName String
-  price       Float
-  skuValue    String
-  image       String
-  version     Int
-  skuId       Int
-  createdAt   DateTime @default(now())
-
-  sku        SKU         @relation(fields: [skuId], references: [id])
+  product    Product     @relation(fields: [productId], references: [id])
+  cartItems  CartItem[]
   orderItems OrderItem[]
 
-  @@unique([skuId, version])
+  @@unique([value, productId], where: { deletedAt: null })
 }
 
 model Order {
@@ -297,8 +282,10 @@ model Order {
   status          OrderStatus   @default(PENDING)
   paymentMethod   PaymentMethod
   userId          Int
+  shopId          Int
+  shipping_fee    Float
+  subtotalAmount  Float
   totalAmount     Float
-  updatedById     Int
   receiverName    String
   receiverPhone   String
   receiverAddress String
@@ -306,8 +293,9 @@ model Order {
   updatedAt       DateTime      @updatedAt
   deletedAt       DateTime?
 
-  user       User        @relation("User_Order", fields: [userId], references: [id])
-  updatedBy  User        @relation("User_Order_Update", fields: [updatedById], references: [id])
+  user User @relation(fields: [userId], references: [id])
+  shop Shop @relation(fields: [shopId], references: [id])
+
   OrderItems OrderItem[]
 }
 
@@ -326,17 +314,20 @@ enum PaymentMethod {
 }
 
 model OrderItem {
-  id                   Int   @id @default(autoincrement())
-  orderId              Int
-  productSKUSnapshotId Int
-  quantity             Int
-  totalAmount          Float
+  id          Int    @id @default(autoincrement())
+  orderId     Int
+  quantity    Int
+  productName String
+  skuPrice    Float
+  skuImage    String
+  skuValue    String
+  skuId       Int
+  productId   Int
 
-  order              Order              @relation(fields: [orderId], references: [id])
-  productSKUSnapshot ProductSKUSnapshot @relation(fields: [productSKUSnapshotId], references: [id])
-  review             Review?
-
-  @@unique([orderId, productSKUSnapshotId])
+  product Product @relation(fields: [productId], references: [id])
+  sku     SKU     @relation(fields: [skuId], references: [id])
+  order   Order   @relation(fields: [orderId], references: [id])
+  review  Review?
 }
 
 model CartItem {

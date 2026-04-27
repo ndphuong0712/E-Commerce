@@ -284,7 +284,6 @@ export type UserWhereInput = {
   createdProducts?: Prisma.ProductListRelationFilter
   updatedProducts?: Prisma.ProductListRelationFilter
   orders?: Prisma.OrderListRelationFilter
-  updatedOrders?: Prisma.OrderListRelationFilter
   cartItems?: Prisma.CartItemListRelationFilter
   reviews?: Prisma.ReviewListRelationFilter
   conversations?: Prisma.ConversationListRelationFilter
@@ -312,7 +311,6 @@ export type UserOrderByWithRelationInput = {
   createdProducts?: Prisma.ProductOrderByRelationAggregateInput
   updatedProducts?: Prisma.ProductOrderByRelationAggregateInput
   orders?: Prisma.OrderOrderByRelationAggregateInput
-  updatedOrders?: Prisma.OrderOrderByRelationAggregateInput
   cartItems?: Prisma.CartItemOrderByRelationAggregateInput
   reviews?: Prisma.ReviewOrderByRelationAggregateInput
   conversations?: Prisma.ConversationOrderByRelationAggregateInput
@@ -343,7 +341,6 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   createdProducts?: Prisma.ProductListRelationFilter
   updatedProducts?: Prisma.ProductListRelationFilter
   orders?: Prisma.OrderListRelationFilter
-  updatedOrders?: Prisma.OrderListRelationFilter
   cartItems?: Prisma.CartItemListRelationFilter
   reviews?: Prisma.ReviewListRelationFilter
   conversations?: Prisma.ConversationListRelationFilter
@@ -407,7 +404,6 @@ export type UserCreateInput = {
   createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductCreateNestedManyWithoutUpdatedByInput
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
-  updatedOrders?: Prisma.OrderCreateNestedManyWithoutUpdatedByInput
   cartItems?: Prisma.CartItemCreateNestedManyWithoutUserInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutUserInput
   conversations?: Prisma.ConversationCreateNestedManyWithoutBuyerInput
@@ -434,7 +430,6 @@ export type UserUncheckedCreateInput = {
   createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutUpdatedByInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
-  updatedOrders?: Prisma.OrderUncheckedCreateNestedManyWithoutUpdatedByInput
   cartItems?: Prisma.CartItemUncheckedCreateNestedManyWithoutUserInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutUserInput
   conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutBuyerInput
@@ -460,7 +455,6 @@ export type UserUpdateInput = {
   createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUpdateManyWithoutUpdatedByNestedInput
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
-  updatedOrders?: Prisma.OrderUpdateManyWithoutUpdatedByNestedInput
   cartItems?: Prisma.CartItemUpdateManyWithoutUserNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutUserNestedInput
   conversations?: Prisma.ConversationUpdateManyWithoutBuyerNestedInput
@@ -487,7 +481,6 @@ export type UserUncheckedUpdateInput = {
   createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUncheckedUpdateManyWithoutUpdatedByNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
-  updatedOrders?: Prisma.OrderUncheckedUpdateManyWithoutUpdatedByNestedInput
   cartItems?: Prisma.CartItemUncheckedUpdateManyWithoutUserNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutUserNestedInput
   conversations?: Prisma.ConversationUncheckedUpdateManyWithoutBuyerNestedInput
@@ -747,26 +740,12 @@ export type UserCreateNestedOneWithoutOrdersInput = {
   connect?: Prisma.UserWhereUniqueInput
 }
 
-export type UserCreateNestedOneWithoutUpdatedOrdersInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutUpdatedOrdersInput, Prisma.UserUncheckedCreateWithoutUpdatedOrdersInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutUpdatedOrdersInput
-  connect?: Prisma.UserWhereUniqueInput
-}
-
 export type UserUpdateOneRequiredWithoutOrdersNestedInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutOrdersInput, Prisma.UserUncheckedCreateWithoutOrdersInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutOrdersInput
   upsert?: Prisma.UserUpsertWithoutOrdersInput
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutOrdersInput, Prisma.UserUpdateWithoutOrdersInput>, Prisma.UserUncheckedUpdateWithoutOrdersInput>
-}
-
-export type UserUpdateOneRequiredWithoutUpdatedOrdersNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutUpdatedOrdersInput, Prisma.UserUncheckedCreateWithoutUpdatedOrdersInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutUpdatedOrdersInput
-  upsert?: Prisma.UserUpsertWithoutUpdatedOrdersInput
-  connect?: Prisma.UserWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutUpdatedOrdersInput, Prisma.UserUpdateWithoutUpdatedOrdersInput>, Prisma.UserUncheckedUpdateWithoutUpdatedOrdersInput>
 }
 
 export type UserCreateNestedOneWithoutCartItemsInput = {
@@ -843,7 +822,6 @@ export type UserCreateWithoutRoleInput = {
   createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductCreateNestedManyWithoutUpdatedByInput
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
-  updatedOrders?: Prisma.OrderCreateNestedManyWithoutUpdatedByInput
   cartItems?: Prisma.CartItemCreateNestedManyWithoutUserInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutUserInput
   conversations?: Prisma.ConversationCreateNestedManyWithoutBuyerInput
@@ -869,7 +847,6 @@ export type UserUncheckedCreateWithoutRoleInput = {
   createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutUpdatedByInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
-  updatedOrders?: Prisma.OrderUncheckedCreateNestedManyWithoutUpdatedByInput
   cartItems?: Prisma.CartItemUncheckedCreateNestedManyWithoutUserInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutUserInput
   conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutBuyerInput
@@ -938,7 +915,6 @@ export type UserCreateWithoutDevicesInput = {
   createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductCreateNestedManyWithoutUpdatedByInput
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
-  updatedOrders?: Prisma.OrderCreateNestedManyWithoutUpdatedByInput
   cartItems?: Prisma.CartItemCreateNestedManyWithoutUserInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutUserInput
   conversations?: Prisma.ConversationCreateNestedManyWithoutBuyerInput
@@ -964,7 +940,6 @@ export type UserUncheckedCreateWithoutDevicesInput = {
   createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutUpdatedByInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
-  updatedOrders?: Prisma.OrderUncheckedCreateNestedManyWithoutUpdatedByInput
   cartItems?: Prisma.CartItemUncheckedCreateNestedManyWithoutUserInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutUserInput
   conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutBuyerInput
@@ -1005,7 +980,6 @@ export type UserUpdateWithoutDevicesInput = {
   createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUpdateManyWithoutUpdatedByNestedInput
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
-  updatedOrders?: Prisma.OrderUpdateManyWithoutUpdatedByNestedInput
   cartItems?: Prisma.CartItemUpdateManyWithoutUserNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutUserNestedInput
   conversations?: Prisma.ConversationUpdateManyWithoutBuyerNestedInput
@@ -1031,7 +1005,6 @@ export type UserUncheckedUpdateWithoutDevicesInput = {
   createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUncheckedUpdateManyWithoutUpdatedByNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
-  updatedOrders?: Prisma.OrderUncheckedUpdateManyWithoutUpdatedByNestedInput
   cartItems?: Prisma.CartItemUncheckedUpdateManyWithoutUserNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutUserNestedInput
   conversations?: Prisma.ConversationUncheckedUpdateManyWithoutBuyerNestedInput
@@ -1056,7 +1029,6 @@ export type UserCreateWithoutAddressesInput = {
   createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductCreateNestedManyWithoutUpdatedByInput
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
-  updatedOrders?: Prisma.OrderCreateNestedManyWithoutUpdatedByInput
   cartItems?: Prisma.CartItemCreateNestedManyWithoutUserInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutUserInput
   conversations?: Prisma.ConversationCreateNestedManyWithoutBuyerInput
@@ -1082,7 +1054,6 @@ export type UserUncheckedCreateWithoutAddressesInput = {
   createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutUpdatedByInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
-  updatedOrders?: Prisma.OrderUncheckedCreateNestedManyWithoutUpdatedByInput
   cartItems?: Prisma.CartItemUncheckedCreateNestedManyWithoutUserInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutUserInput
   conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutBuyerInput
@@ -1123,7 +1094,6 @@ export type UserUpdateWithoutAddressesInput = {
   createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUpdateManyWithoutUpdatedByNestedInput
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
-  updatedOrders?: Prisma.OrderUpdateManyWithoutUpdatedByNestedInput
   cartItems?: Prisma.CartItemUpdateManyWithoutUserNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutUserNestedInput
   conversations?: Prisma.ConversationUpdateManyWithoutBuyerNestedInput
@@ -1149,7 +1119,6 @@ export type UserUncheckedUpdateWithoutAddressesInput = {
   createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUncheckedUpdateManyWithoutUpdatedByNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
-  updatedOrders?: Prisma.OrderUncheckedUpdateManyWithoutUpdatedByNestedInput
   cartItems?: Prisma.CartItemUncheckedUpdateManyWithoutUserNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutUserNestedInput
   conversations?: Prisma.ConversationUncheckedUpdateManyWithoutBuyerNestedInput
@@ -1174,7 +1143,6 @@ export type UserCreateWithoutShopsInput = {
   createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductCreateNestedManyWithoutUpdatedByInput
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
-  updatedOrders?: Prisma.OrderCreateNestedManyWithoutUpdatedByInput
   cartItems?: Prisma.CartItemCreateNestedManyWithoutUserInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutUserInput
   conversations?: Prisma.ConversationCreateNestedManyWithoutBuyerInput
@@ -1200,7 +1168,6 @@ export type UserUncheckedCreateWithoutShopsInput = {
   createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutUpdatedByInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
-  updatedOrders?: Prisma.OrderUncheckedCreateNestedManyWithoutUpdatedByInput
   cartItems?: Prisma.CartItemUncheckedCreateNestedManyWithoutUserInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutUserInput
   conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutBuyerInput
@@ -1241,7 +1208,6 @@ export type UserUpdateWithoutShopsInput = {
   createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUpdateManyWithoutUpdatedByNestedInput
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
-  updatedOrders?: Prisma.OrderUpdateManyWithoutUpdatedByNestedInput
   cartItems?: Prisma.CartItemUpdateManyWithoutUserNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutUserNestedInput
   conversations?: Prisma.ConversationUpdateManyWithoutBuyerNestedInput
@@ -1267,7 +1233,6 @@ export type UserUncheckedUpdateWithoutShopsInput = {
   createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUncheckedUpdateManyWithoutUpdatedByNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
-  updatedOrders?: Prisma.OrderUncheckedUpdateManyWithoutUpdatedByNestedInput
   cartItems?: Prisma.CartItemUncheckedUpdateManyWithoutUserNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutUserNestedInput
   conversations?: Prisma.ConversationUncheckedUpdateManyWithoutBuyerNestedInput
@@ -1292,7 +1257,6 @@ export type UserCreateWithoutShopMembersInput = {
   createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductCreateNestedManyWithoutUpdatedByInput
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
-  updatedOrders?: Prisma.OrderCreateNestedManyWithoutUpdatedByInput
   cartItems?: Prisma.CartItemCreateNestedManyWithoutUserInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutUserInput
   conversations?: Prisma.ConversationCreateNestedManyWithoutBuyerInput
@@ -1318,7 +1282,6 @@ export type UserUncheckedCreateWithoutShopMembersInput = {
   createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutUpdatedByInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
-  updatedOrders?: Prisma.OrderUncheckedCreateNestedManyWithoutUpdatedByInput
   cartItems?: Prisma.CartItemUncheckedCreateNestedManyWithoutUserInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutUserInput
   conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutBuyerInput
@@ -1359,7 +1322,6 @@ export type UserUpdateWithoutShopMembersInput = {
   createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUpdateManyWithoutUpdatedByNestedInput
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
-  updatedOrders?: Prisma.OrderUpdateManyWithoutUpdatedByNestedInput
   cartItems?: Prisma.CartItemUpdateManyWithoutUserNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutUserNestedInput
   conversations?: Prisma.ConversationUpdateManyWithoutBuyerNestedInput
@@ -1385,7 +1347,6 @@ export type UserUncheckedUpdateWithoutShopMembersInput = {
   createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUncheckedUpdateManyWithoutUpdatedByNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
-  updatedOrders?: Prisma.OrderUncheckedUpdateManyWithoutUpdatedByNestedInput
   cartItems?: Prisma.CartItemUncheckedUpdateManyWithoutUserNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutUserNestedInput
   conversations?: Prisma.ConversationUncheckedUpdateManyWithoutBuyerNestedInput
@@ -1410,7 +1371,6 @@ export type UserCreateWithoutCreatedProductsInput = {
   shopMembers?: Prisma.ShopMemberCreateNestedManyWithoutUserInput
   updatedProducts?: Prisma.ProductCreateNestedManyWithoutUpdatedByInput
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
-  updatedOrders?: Prisma.OrderCreateNestedManyWithoutUpdatedByInput
   cartItems?: Prisma.CartItemCreateNestedManyWithoutUserInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutUserInput
   conversations?: Prisma.ConversationCreateNestedManyWithoutBuyerInput
@@ -1436,7 +1396,6 @@ export type UserUncheckedCreateWithoutCreatedProductsInput = {
   shopMembers?: Prisma.ShopMemberUncheckedCreateNestedManyWithoutUserInput
   updatedProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutUpdatedByInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
-  updatedOrders?: Prisma.OrderUncheckedCreateNestedManyWithoutUpdatedByInput
   cartItems?: Prisma.CartItemUncheckedCreateNestedManyWithoutUserInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutUserInput
   conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutBuyerInput
@@ -1466,7 +1425,6 @@ export type UserCreateWithoutUpdatedProductsInput = {
   shopMembers?: Prisma.ShopMemberCreateNestedManyWithoutUserInput
   createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
-  updatedOrders?: Prisma.OrderCreateNestedManyWithoutUpdatedByInput
   cartItems?: Prisma.CartItemCreateNestedManyWithoutUserInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutUserInput
   conversations?: Prisma.ConversationCreateNestedManyWithoutBuyerInput
@@ -1492,7 +1450,6 @@ export type UserUncheckedCreateWithoutUpdatedProductsInput = {
   shopMembers?: Prisma.ShopMemberUncheckedCreateNestedManyWithoutUserInput
   createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
-  updatedOrders?: Prisma.OrderUncheckedCreateNestedManyWithoutUpdatedByInput
   cartItems?: Prisma.CartItemUncheckedCreateNestedManyWithoutUserInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutUserInput
   conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutBuyerInput
@@ -1533,7 +1490,6 @@ export type UserUpdateWithoutCreatedProductsInput = {
   shopMembers?: Prisma.ShopMemberUpdateManyWithoutUserNestedInput
   updatedProducts?: Prisma.ProductUpdateManyWithoutUpdatedByNestedInput
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
-  updatedOrders?: Prisma.OrderUpdateManyWithoutUpdatedByNestedInput
   cartItems?: Prisma.CartItemUpdateManyWithoutUserNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutUserNestedInput
   conversations?: Prisma.ConversationUpdateManyWithoutBuyerNestedInput
@@ -1559,7 +1515,6 @@ export type UserUncheckedUpdateWithoutCreatedProductsInput = {
   shopMembers?: Prisma.ShopMemberUncheckedUpdateManyWithoutUserNestedInput
   updatedProducts?: Prisma.ProductUncheckedUpdateManyWithoutUpdatedByNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
-  updatedOrders?: Prisma.OrderUncheckedUpdateManyWithoutUpdatedByNestedInput
   cartItems?: Prisma.CartItemUncheckedUpdateManyWithoutUserNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutUserNestedInput
   conversations?: Prisma.ConversationUncheckedUpdateManyWithoutBuyerNestedInput
@@ -1595,7 +1550,6 @@ export type UserUpdateWithoutUpdatedProductsInput = {
   shopMembers?: Prisma.ShopMemberUpdateManyWithoutUserNestedInput
   createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
-  updatedOrders?: Prisma.OrderUpdateManyWithoutUpdatedByNestedInput
   cartItems?: Prisma.CartItemUpdateManyWithoutUserNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutUserNestedInput
   conversations?: Prisma.ConversationUpdateManyWithoutBuyerNestedInput
@@ -1621,7 +1575,6 @@ export type UserUncheckedUpdateWithoutUpdatedProductsInput = {
   shopMembers?: Prisma.ShopMemberUncheckedUpdateManyWithoutUserNestedInput
   createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
-  updatedOrders?: Prisma.OrderUncheckedUpdateManyWithoutUpdatedByNestedInput
   cartItems?: Prisma.CartItemUncheckedUpdateManyWithoutUserNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutUserNestedInput
   conversations?: Prisma.ConversationUncheckedUpdateManyWithoutBuyerNestedInput
@@ -1646,7 +1599,6 @@ export type UserCreateWithoutOrdersInput = {
   shopMembers?: Prisma.ShopMemberCreateNestedManyWithoutUserInput
   createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductCreateNestedManyWithoutUpdatedByInput
-  updatedOrders?: Prisma.OrderCreateNestedManyWithoutUpdatedByInput
   cartItems?: Prisma.CartItemCreateNestedManyWithoutUserInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutUserInput
   conversations?: Prisma.ConversationCreateNestedManyWithoutBuyerInput
@@ -1672,7 +1624,6 @@ export type UserUncheckedCreateWithoutOrdersInput = {
   shopMembers?: Prisma.ShopMemberUncheckedCreateNestedManyWithoutUserInput
   createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutUpdatedByInput
-  updatedOrders?: Prisma.OrderUncheckedCreateNestedManyWithoutUpdatedByInput
   cartItems?: Prisma.CartItemUncheckedCreateNestedManyWithoutUserInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutUserInput
   conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutBuyerInput
@@ -1682,62 +1633,6 @@ export type UserUncheckedCreateWithoutOrdersInput = {
 export type UserCreateOrConnectWithoutOrdersInput = {
   where: Prisma.UserWhereUniqueInput
   create: Prisma.XOR<Prisma.UserCreateWithoutOrdersInput, Prisma.UserUncheckedCreateWithoutOrdersInput>
-}
-
-export type UserCreateWithoutUpdatedOrdersInput = {
-  email: string
-  name: string
-  password: string
-  phoneNumber?: string | null
-  avatar?: string | null
-  totpSecret?: string | null
-  status?: $Enums.UserStatus
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  deletedAt?: Date | string | null
-  role: Prisma.RoleCreateNestedOneWithoutUserInput
-  devices?: Prisma.DeviceCreateNestedManyWithoutUserInput
-  addresses?: Prisma.AddressCreateNestedManyWithoutUserInput
-  shops?: Prisma.ShopCreateNestedManyWithoutOwnerInput
-  shopMembers?: Prisma.ShopMemberCreateNestedManyWithoutUserInput
-  createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput
-  updatedProducts?: Prisma.ProductCreateNestedManyWithoutUpdatedByInput
-  orders?: Prisma.OrderCreateNestedManyWithoutUserInput
-  cartItems?: Prisma.CartItemCreateNestedManyWithoutUserInput
-  reviews?: Prisma.ReviewCreateNestedManyWithoutUserInput
-  conversations?: Prisma.ConversationCreateNestedManyWithoutBuyerInput
-  messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
-}
-
-export type UserUncheckedCreateWithoutUpdatedOrdersInput = {
-  id?: number
-  email: string
-  name: string
-  password: string
-  phoneNumber?: string | null
-  avatar?: string | null
-  roleId: number
-  totpSecret?: string | null
-  status?: $Enums.UserStatus
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  deletedAt?: Date | string | null
-  devices?: Prisma.DeviceUncheckedCreateNestedManyWithoutUserInput
-  addresses?: Prisma.AddressUncheckedCreateNestedManyWithoutUserInput
-  shops?: Prisma.ShopUncheckedCreateNestedManyWithoutOwnerInput
-  shopMembers?: Prisma.ShopMemberUncheckedCreateNestedManyWithoutUserInput
-  createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput
-  updatedProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutUpdatedByInput
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
-  cartItems?: Prisma.CartItemUncheckedCreateNestedManyWithoutUserInput
-  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutUserInput
-  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutBuyerInput
-  messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
-}
-
-export type UserCreateOrConnectWithoutUpdatedOrdersInput = {
-  where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutUpdatedOrdersInput, Prisma.UserUncheckedCreateWithoutUpdatedOrdersInput>
 }
 
 export type UserUpsertWithoutOrdersInput = {
@@ -1769,7 +1664,6 @@ export type UserUpdateWithoutOrdersInput = {
   shopMembers?: Prisma.ShopMemberUpdateManyWithoutUserNestedInput
   createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUpdateManyWithoutUpdatedByNestedInput
-  updatedOrders?: Prisma.OrderUpdateManyWithoutUpdatedByNestedInput
   cartItems?: Prisma.CartItemUpdateManyWithoutUserNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutUserNestedInput
   conversations?: Prisma.ConversationUpdateManyWithoutBuyerNestedInput
@@ -1795,69 +1689,6 @@ export type UserUncheckedUpdateWithoutOrdersInput = {
   shopMembers?: Prisma.ShopMemberUncheckedUpdateManyWithoutUserNestedInput
   createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUncheckedUpdateManyWithoutUpdatedByNestedInput
-  updatedOrders?: Prisma.OrderUncheckedUpdateManyWithoutUpdatedByNestedInput
-  cartItems?: Prisma.CartItemUncheckedUpdateManyWithoutUserNestedInput
-  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutUserNestedInput
-  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutBuyerNestedInput
-  messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
-}
-
-export type UserUpsertWithoutUpdatedOrdersInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutUpdatedOrdersInput, Prisma.UserUncheckedUpdateWithoutUpdatedOrdersInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutUpdatedOrdersInput, Prisma.UserUncheckedCreateWithoutUpdatedOrdersInput>
-  where?: Prisma.UserWhereInput
-}
-
-export type UserUpdateToOneWithWhereWithoutUpdatedOrdersInput = {
-  where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutUpdatedOrdersInput, Prisma.UserUncheckedUpdateWithoutUpdatedOrdersInput>
-}
-
-export type UserUpdateWithoutUpdatedOrdersInput = {
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  password?: Prisma.StringFieldUpdateOperationsInput | string
-  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  role?: Prisma.RoleUpdateOneRequiredWithoutUserNestedInput
-  devices?: Prisma.DeviceUpdateManyWithoutUserNestedInput
-  addresses?: Prisma.AddressUpdateManyWithoutUserNestedInput
-  shops?: Prisma.ShopUpdateManyWithoutOwnerNestedInput
-  shopMembers?: Prisma.ShopMemberUpdateManyWithoutUserNestedInput
-  createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput
-  updatedProducts?: Prisma.ProductUpdateManyWithoutUpdatedByNestedInput
-  orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
-  cartItems?: Prisma.CartItemUpdateManyWithoutUserNestedInput
-  reviews?: Prisma.ReviewUpdateManyWithoutUserNestedInput
-  conversations?: Prisma.ConversationUpdateManyWithoutBuyerNestedInput
-  messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
-}
-
-export type UserUncheckedUpdateWithoutUpdatedOrdersInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  password?: Prisma.StringFieldUpdateOperationsInput | string
-  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  roleId?: Prisma.IntFieldUpdateOperationsInput | number
-  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  devices?: Prisma.DeviceUncheckedUpdateManyWithoutUserNestedInput
-  addresses?: Prisma.AddressUncheckedUpdateManyWithoutUserNestedInput
-  shops?: Prisma.ShopUncheckedUpdateManyWithoutOwnerNestedInput
-  shopMembers?: Prisma.ShopMemberUncheckedUpdateManyWithoutUserNestedInput
-  createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput
-  updatedProducts?: Prisma.ProductUncheckedUpdateManyWithoutUpdatedByNestedInput
-  orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
   cartItems?: Prisma.CartItemUncheckedUpdateManyWithoutUserNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutUserNestedInput
   conversations?: Prisma.ConversationUncheckedUpdateManyWithoutBuyerNestedInput
@@ -1883,7 +1714,6 @@ export type UserCreateWithoutCartItemsInput = {
   createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductCreateNestedManyWithoutUpdatedByInput
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
-  updatedOrders?: Prisma.OrderCreateNestedManyWithoutUpdatedByInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutUserInput
   conversations?: Prisma.ConversationCreateNestedManyWithoutBuyerInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
@@ -1909,7 +1739,6 @@ export type UserUncheckedCreateWithoutCartItemsInput = {
   createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutUpdatedByInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
-  updatedOrders?: Prisma.OrderUncheckedCreateNestedManyWithoutUpdatedByInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutUserInput
   conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutBuyerInput
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
@@ -1950,7 +1779,6 @@ export type UserUpdateWithoutCartItemsInput = {
   createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUpdateManyWithoutUpdatedByNestedInput
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
-  updatedOrders?: Prisma.OrderUpdateManyWithoutUpdatedByNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutUserNestedInput
   conversations?: Prisma.ConversationUpdateManyWithoutBuyerNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
@@ -1976,7 +1804,6 @@ export type UserUncheckedUpdateWithoutCartItemsInput = {
   createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUncheckedUpdateManyWithoutUpdatedByNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
-  updatedOrders?: Prisma.OrderUncheckedUpdateManyWithoutUpdatedByNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutUserNestedInput
   conversations?: Prisma.ConversationUncheckedUpdateManyWithoutBuyerNestedInput
   messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -2001,7 +1828,6 @@ export type UserCreateWithoutReviewsInput = {
   createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductCreateNestedManyWithoutUpdatedByInput
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
-  updatedOrders?: Prisma.OrderCreateNestedManyWithoutUpdatedByInput
   cartItems?: Prisma.CartItemCreateNestedManyWithoutUserInput
   conversations?: Prisma.ConversationCreateNestedManyWithoutBuyerInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
@@ -2027,7 +1853,6 @@ export type UserUncheckedCreateWithoutReviewsInput = {
   createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutUpdatedByInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
-  updatedOrders?: Prisma.OrderUncheckedCreateNestedManyWithoutUpdatedByInput
   cartItems?: Prisma.CartItemUncheckedCreateNestedManyWithoutUserInput
   conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutBuyerInput
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
@@ -2068,7 +1893,6 @@ export type UserUpdateWithoutReviewsInput = {
   createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUpdateManyWithoutUpdatedByNestedInput
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
-  updatedOrders?: Prisma.OrderUpdateManyWithoutUpdatedByNestedInput
   cartItems?: Prisma.CartItemUpdateManyWithoutUserNestedInput
   conversations?: Prisma.ConversationUpdateManyWithoutBuyerNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
@@ -2094,7 +1918,6 @@ export type UserUncheckedUpdateWithoutReviewsInput = {
   createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUncheckedUpdateManyWithoutUpdatedByNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
-  updatedOrders?: Prisma.OrderUncheckedUpdateManyWithoutUpdatedByNestedInput
   cartItems?: Prisma.CartItemUncheckedUpdateManyWithoutUserNestedInput
   conversations?: Prisma.ConversationUncheckedUpdateManyWithoutBuyerNestedInput
   messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -2119,7 +1942,6 @@ export type UserCreateWithoutConversationsInput = {
   createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductCreateNestedManyWithoutUpdatedByInput
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
-  updatedOrders?: Prisma.OrderCreateNestedManyWithoutUpdatedByInput
   cartItems?: Prisma.CartItemCreateNestedManyWithoutUserInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutUserInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
@@ -2145,7 +1967,6 @@ export type UserUncheckedCreateWithoutConversationsInput = {
   createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutUpdatedByInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
-  updatedOrders?: Prisma.OrderUncheckedCreateNestedManyWithoutUpdatedByInput
   cartItems?: Prisma.CartItemUncheckedCreateNestedManyWithoutUserInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutUserInput
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
@@ -2186,7 +2007,6 @@ export type UserUpdateWithoutConversationsInput = {
   createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUpdateManyWithoutUpdatedByNestedInput
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
-  updatedOrders?: Prisma.OrderUpdateManyWithoutUpdatedByNestedInput
   cartItems?: Prisma.CartItemUpdateManyWithoutUserNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutUserNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
@@ -2212,7 +2032,6 @@ export type UserUncheckedUpdateWithoutConversationsInput = {
   createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUncheckedUpdateManyWithoutUpdatedByNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
-  updatedOrders?: Prisma.OrderUncheckedUpdateManyWithoutUpdatedByNestedInput
   cartItems?: Prisma.CartItemUncheckedUpdateManyWithoutUserNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutUserNestedInput
   messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -2237,7 +2056,6 @@ export type UserCreateWithoutMessagesInput = {
   createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductCreateNestedManyWithoutUpdatedByInput
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
-  updatedOrders?: Prisma.OrderCreateNestedManyWithoutUpdatedByInput
   cartItems?: Prisma.CartItemCreateNestedManyWithoutUserInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutUserInput
   conversations?: Prisma.ConversationCreateNestedManyWithoutBuyerInput
@@ -2263,7 +2081,6 @@ export type UserUncheckedCreateWithoutMessagesInput = {
   createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput
   updatedProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutUpdatedByInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
-  updatedOrders?: Prisma.OrderUncheckedCreateNestedManyWithoutUpdatedByInput
   cartItems?: Prisma.CartItemUncheckedCreateNestedManyWithoutUserInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutUserInput
   conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutBuyerInput
@@ -2304,7 +2121,6 @@ export type UserUpdateWithoutMessagesInput = {
   createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUpdateManyWithoutUpdatedByNestedInput
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
-  updatedOrders?: Prisma.OrderUpdateManyWithoutUpdatedByNestedInput
   cartItems?: Prisma.CartItemUpdateManyWithoutUserNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutUserNestedInput
   conversations?: Prisma.ConversationUpdateManyWithoutBuyerNestedInput
@@ -2330,7 +2146,6 @@ export type UserUncheckedUpdateWithoutMessagesInput = {
   createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUncheckedUpdateManyWithoutUpdatedByNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
-  updatedOrders?: Prisma.OrderUncheckedUpdateManyWithoutUpdatedByNestedInput
   cartItems?: Prisma.CartItemUncheckedUpdateManyWithoutUserNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutUserNestedInput
   conversations?: Prisma.ConversationUncheckedUpdateManyWithoutBuyerNestedInput
@@ -2368,7 +2183,6 @@ export type UserUpdateWithoutRoleInput = {
   createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUpdateManyWithoutUpdatedByNestedInput
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
-  updatedOrders?: Prisma.OrderUpdateManyWithoutUpdatedByNestedInput
   cartItems?: Prisma.CartItemUpdateManyWithoutUserNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutUserNestedInput
   conversations?: Prisma.ConversationUpdateManyWithoutBuyerNestedInput
@@ -2394,7 +2208,6 @@ export type UserUncheckedUpdateWithoutRoleInput = {
   createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput
   updatedProducts?: Prisma.ProductUncheckedUpdateManyWithoutUpdatedByNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
-  updatedOrders?: Prisma.OrderUncheckedUpdateManyWithoutUpdatedByNestedInput
   cartItems?: Prisma.CartItemUncheckedUpdateManyWithoutUserNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutUserNestedInput
   conversations?: Prisma.ConversationUncheckedUpdateManyWithoutBuyerNestedInput
@@ -2428,7 +2241,6 @@ export type UserCountOutputType = {
   createdProducts: number
   updatedProducts: number
   orders: number
-  updatedOrders: number
   cartItems: number
   reviews: number
   conversations: number
@@ -2443,7 +2255,6 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   createdProducts?: boolean | UserCountOutputTypeCountCreatedProductsArgs
   updatedProducts?: boolean | UserCountOutputTypeCountUpdatedProductsArgs
   orders?: boolean | UserCountOutputTypeCountOrdersArgs
-  updatedOrders?: boolean | UserCountOutputTypeCountUpdatedOrdersArgs
   cartItems?: boolean | UserCountOutputTypeCountCartItemsArgs
   reviews?: boolean | UserCountOutputTypeCountReviewsArgs
   conversations?: boolean | UserCountOutputTypeCountConversationsArgs
@@ -2512,13 +2323,6 @@ export type UserCountOutputTypeCountOrdersArgs<ExtArgs extends runtime.Types.Ext
 /**
  * UserCountOutputType without action
  */
-export type UserCountOutputTypeCountUpdatedOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.OrderWhereInput
-}
-
-/**
- * UserCountOutputType without action
- */
 export type UserCountOutputTypeCountCartItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.CartItemWhereInput
 }
@@ -2566,7 +2370,6 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   createdProducts?: boolean | Prisma.User$createdProductsArgs<ExtArgs>
   updatedProducts?: boolean | Prisma.User$updatedProductsArgs<ExtArgs>
   orders?: boolean | Prisma.User$ordersArgs<ExtArgs>
-  updatedOrders?: boolean | Prisma.User$updatedOrdersArgs<ExtArgs>
   cartItems?: boolean | Prisma.User$cartItemsArgs<ExtArgs>
   reviews?: boolean | Prisma.User$reviewsArgs<ExtArgs>
   conversations?: boolean | Prisma.User$conversationsArgs<ExtArgs>
@@ -2631,7 +2434,6 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   createdProducts?: boolean | Prisma.User$createdProductsArgs<ExtArgs>
   updatedProducts?: boolean | Prisma.User$updatedProductsArgs<ExtArgs>
   orders?: boolean | Prisma.User$ordersArgs<ExtArgs>
-  updatedOrders?: boolean | Prisma.User$updatedOrdersArgs<ExtArgs>
   cartItems?: boolean | Prisma.User$cartItemsArgs<ExtArgs>
   reviews?: boolean | Prisma.User$reviewsArgs<ExtArgs>
   conversations?: boolean | Prisma.User$conversationsArgs<ExtArgs>
@@ -2656,7 +2458,6 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     createdProducts: Prisma.$ProductPayload<ExtArgs>[]
     updatedProducts: Prisma.$ProductPayload<ExtArgs>[]
     orders: Prisma.$OrderPayload<ExtArgs>[]
-    updatedOrders: Prisma.$OrderPayload<ExtArgs>[]
     cartItems: Prisma.$CartItemPayload<ExtArgs>[]
     reviews: Prisma.$ReviewPayload<ExtArgs>[]
     conversations: Prisma.$ConversationPayload<ExtArgs>[]
@@ -3077,7 +2878,6 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   createdProducts<T extends Prisma.User$createdProductsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdProductsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   updatedProducts<T extends Prisma.User$updatedProductsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$updatedProductsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   orders<T extends Prisma.User$ordersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  updatedOrders<T extends Prisma.User$updatedOrdersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$updatedOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   cartItems<T extends Prisma.User$cartItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$cartItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CartItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reviews<T extends Prisma.User$reviewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reviewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   conversations<T extends Prisma.User$conversationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$conversationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -3666,30 +3466,6 @@ export type User$updatedProductsArgs<ExtArgs extends runtime.Types.Extensions.In
  * User.orders
  */
 export type User$ordersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Order
-   */
-  select?: Prisma.OrderSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Order
-   */
-  omit?: Prisma.OrderOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.OrderInclude<ExtArgs> | null
-  where?: Prisma.OrderWhereInput
-  orderBy?: Prisma.OrderOrderByWithRelationInput | Prisma.OrderOrderByWithRelationInput[]
-  cursor?: Prisma.OrderWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.OrderScalarFieldEnum | Prisma.OrderScalarFieldEnum[]
-}
-
-/**
- * User.updatedOrders
- */
-export type User$updatedOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the Order
    */

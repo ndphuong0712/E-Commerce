@@ -65,7 +65,6 @@ export const ModelName = {
   Category: 'Category',
   Product: 'Product',
   SKU: 'SKU',
-  ProductSKUSnapshot: 'ProductSKUSnapshot',
   Order: 'Order',
   OrderItem: 'OrderItem',
   CartItem: 'CartItem',
@@ -289,27 +288,15 @@ export const SKUScalarFieldEnum = {
 export type SKUScalarFieldEnum = (typeof SKUScalarFieldEnum)[keyof typeof SKUScalarFieldEnum]
 
 
-export const ProductSKUSnapshotScalarFieldEnum = {
-  id: 'id',
-  productName: 'productName',
-  price: 'price',
-  skuValue: 'skuValue',
-  image: 'image',
-  version: 'version',
-  skuId: 'skuId',
-  createdAt: 'createdAt'
-} as const
-
-export type ProductSKUSnapshotScalarFieldEnum = (typeof ProductSKUSnapshotScalarFieldEnum)[keyof typeof ProductSKUSnapshotScalarFieldEnum]
-
-
 export const OrderScalarFieldEnum = {
   id: 'id',
   status: 'status',
   paymentMethod: 'paymentMethod',
   userId: 'userId',
+  shopId: 'shopId',
+  shipping_fee: 'shipping_fee',
+  subtotalAmount: 'subtotalAmount',
   totalAmount: 'totalAmount',
-  updatedById: 'updatedById',
   receiverName: 'receiverName',
   receiverPhone: 'receiverPhone',
   receiverAddress: 'receiverAddress',
@@ -324,9 +311,13 @@ export type OrderScalarFieldEnum = (typeof OrderScalarFieldEnum)[keyof typeof Or
 export const OrderItemScalarFieldEnum = {
   id: 'id',
   orderId: 'orderId',
-  productSKUSnapshotId: 'productSKUSnapshotId',
   quantity: 'quantity',
-  totalAmount: 'totalAmount'
+  productName: 'productName',
+  skuPrice: 'skuPrice',
+  skuImage: 'skuImage',
+  skuValue: 'skuValue',
+  skuId: 'skuId',
+  productId: 'productId'
 } as const
 
 export type OrderItemScalarFieldEnum = (typeof OrderItemScalarFieldEnum)[keyof typeof OrderItemScalarFieldEnum]

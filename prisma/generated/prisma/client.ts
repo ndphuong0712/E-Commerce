@@ -110,11 +110,6 @@ export type Product = Prisma.ProductModel
  */
 export type SKU = Prisma.SKUModel
 /**
- * Model ProductSKUSnapshot
- * 
- */
-export type ProductSKUSnapshot = Prisma.ProductSKUSnapshotModel
-/**
  * Model Order
  * 
  */

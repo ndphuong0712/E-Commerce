@@ -261,8 +261,8 @@ export type SKUWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"SKU"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"SKU"> | Date | string | null
   product?: Prisma.XOR<Prisma.ProductScalarRelationFilter, Prisma.ProductWhereInput>
-  productSKUSnapshots?: Prisma.ProductSKUSnapshotListRelationFilter
   cartItems?: Prisma.CartItemListRelationFilter
+  orderItems?: Prisma.OrderItemListRelationFilter
 }
 
 export type SKUOrderByWithRelationInput = {
@@ -276,8 +276,8 @@ export type SKUOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   product?: Prisma.ProductOrderByWithRelationInput
-  productSKUSnapshots?: Prisma.ProductSKUSnapshotOrderByRelationAggregateInput
   cartItems?: Prisma.CartItemOrderByRelationAggregateInput
+  orderItems?: Prisma.OrderItemOrderByRelationAggregateInput
 }
 
 export type SKUWhereUniqueInput = Prisma.AtLeast<{
@@ -295,8 +295,8 @@ export type SKUWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"SKU"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"SKU"> | Date | string | null
   product?: Prisma.XOR<Prisma.ProductScalarRelationFilter, Prisma.ProductWhereInput>
-  productSKUSnapshots?: Prisma.ProductSKUSnapshotListRelationFilter
   cartItems?: Prisma.CartItemListRelationFilter
+  orderItems?: Prisma.OrderItemListRelationFilter
 }, "id" | "value_productId">
 
 export type SKUOrderByWithAggregationInput = {
@@ -340,8 +340,8 @@ export type SKUCreateInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   product: Prisma.ProductCreateNestedOneWithoutSkusInput
-  productSKUSnapshots?: Prisma.ProductSKUSnapshotCreateNestedManyWithoutSkuInput
   cartItems?: Prisma.CartItemCreateNestedManyWithoutSkuInput
+  orderItems?: Prisma.OrderItemCreateNestedManyWithoutSkuInput
 }
 
 export type SKUUncheckedCreateInput = {
@@ -354,8 +354,8 @@ export type SKUUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
-  productSKUSnapshots?: Prisma.ProductSKUSnapshotUncheckedCreateNestedManyWithoutSkuInput
   cartItems?: Prisma.CartItemUncheckedCreateNestedManyWithoutSkuInput
+  orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutSkuInput
 }
 
 export type SKUUpdateInput = {
@@ -367,8 +367,8 @@ export type SKUUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   product?: Prisma.ProductUpdateOneRequiredWithoutSkusNestedInput
-  productSKUSnapshots?: Prisma.ProductSKUSnapshotUpdateManyWithoutSkuNestedInput
   cartItems?: Prisma.CartItemUpdateManyWithoutSkuNestedInput
+  orderItems?: Prisma.OrderItemUpdateManyWithoutSkuNestedInput
 }
 
 export type SKUUncheckedUpdateInput = {
@@ -381,8 +381,8 @@ export type SKUUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  productSKUSnapshots?: Prisma.ProductSKUSnapshotUncheckedUpdateManyWithoutSkuNestedInput
   cartItems?: Prisma.CartItemUncheckedUpdateManyWithoutSkuNestedInput
+  orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutSkuNestedInput
 }
 
 export type SKUCreateManyInput = {
@@ -531,18 +531,18 @@ export type SKUUncheckedUpdateManyWithoutProductNestedInput = {
   deleteMany?: Prisma.SKUScalarWhereInput | Prisma.SKUScalarWhereInput[]
 }
 
-export type SKUCreateNestedOneWithoutProductSKUSnapshotsInput = {
-  create?: Prisma.XOR<Prisma.SKUCreateWithoutProductSKUSnapshotsInput, Prisma.SKUUncheckedCreateWithoutProductSKUSnapshotsInput>
-  connectOrCreate?: Prisma.SKUCreateOrConnectWithoutProductSKUSnapshotsInput
+export type SKUCreateNestedOneWithoutOrderItemsInput = {
+  create?: Prisma.XOR<Prisma.SKUCreateWithoutOrderItemsInput, Prisma.SKUUncheckedCreateWithoutOrderItemsInput>
+  connectOrCreate?: Prisma.SKUCreateOrConnectWithoutOrderItemsInput
   connect?: Prisma.SKUWhereUniqueInput
 }
 
-export type SKUUpdateOneRequiredWithoutProductSKUSnapshotsNestedInput = {
-  create?: Prisma.XOR<Prisma.SKUCreateWithoutProductSKUSnapshotsInput, Prisma.SKUUncheckedCreateWithoutProductSKUSnapshotsInput>
-  connectOrCreate?: Prisma.SKUCreateOrConnectWithoutProductSKUSnapshotsInput
-  upsert?: Prisma.SKUUpsertWithoutProductSKUSnapshotsInput
+export type SKUUpdateOneRequiredWithoutOrderItemsNestedInput = {
+  create?: Prisma.XOR<Prisma.SKUCreateWithoutOrderItemsInput, Prisma.SKUUncheckedCreateWithoutOrderItemsInput>
+  connectOrCreate?: Prisma.SKUCreateOrConnectWithoutOrderItemsInput
+  upsert?: Prisma.SKUUpsertWithoutOrderItemsInput
   connect?: Prisma.SKUWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.SKUUpdateToOneWithWhereWithoutProductSKUSnapshotsInput, Prisma.SKUUpdateWithoutProductSKUSnapshotsInput>, Prisma.SKUUncheckedUpdateWithoutProductSKUSnapshotsInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SKUUpdateToOneWithWhereWithoutOrderItemsInput, Prisma.SKUUpdateWithoutOrderItemsInput>, Prisma.SKUUncheckedUpdateWithoutOrderItemsInput>
 }
 
 export type SKUCreateNestedOneWithoutCartItemsInput = {
@@ -567,8 +567,8 @@ export type SKUCreateWithoutProductInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
-  productSKUSnapshots?: Prisma.ProductSKUSnapshotCreateNestedManyWithoutSkuInput
   cartItems?: Prisma.CartItemCreateNestedManyWithoutSkuInput
+  orderItems?: Prisma.OrderItemCreateNestedManyWithoutSkuInput
 }
 
 export type SKUUncheckedCreateWithoutProductInput = {
@@ -580,8 +580,8 @@ export type SKUUncheckedCreateWithoutProductInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
-  productSKUSnapshots?: Prisma.ProductSKUSnapshotUncheckedCreateNestedManyWithoutSkuInput
   cartItems?: Prisma.CartItemUncheckedCreateNestedManyWithoutSkuInput
+  orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutSkuInput
 }
 
 export type SKUCreateOrConnectWithoutProductInput = {
@@ -625,7 +625,7 @@ export type SKUScalarWhereInput = {
   deletedAt?: Prisma.DateTimeNullableFilter<"SKU"> | Date | string | null
 }
 
-export type SKUCreateWithoutProductSKUSnapshotsInput = {
+export type SKUCreateWithoutOrderItemsInput = {
   value: string
   price: number
   stock: number
@@ -637,7 +637,7 @@ export type SKUCreateWithoutProductSKUSnapshotsInput = {
   cartItems?: Prisma.CartItemCreateNestedManyWithoutSkuInput
 }
 
-export type SKUUncheckedCreateWithoutProductSKUSnapshotsInput = {
+export type SKUUncheckedCreateWithoutOrderItemsInput = {
   id?: number
   value: string
   price: number
@@ -650,23 +650,23 @@ export type SKUUncheckedCreateWithoutProductSKUSnapshotsInput = {
   cartItems?: Prisma.CartItemUncheckedCreateNestedManyWithoutSkuInput
 }
 
-export type SKUCreateOrConnectWithoutProductSKUSnapshotsInput = {
+export type SKUCreateOrConnectWithoutOrderItemsInput = {
   where: Prisma.SKUWhereUniqueInput
-  create: Prisma.XOR<Prisma.SKUCreateWithoutProductSKUSnapshotsInput, Prisma.SKUUncheckedCreateWithoutProductSKUSnapshotsInput>
+  create: Prisma.XOR<Prisma.SKUCreateWithoutOrderItemsInput, Prisma.SKUUncheckedCreateWithoutOrderItemsInput>
 }
 
-export type SKUUpsertWithoutProductSKUSnapshotsInput = {
-  update: Prisma.XOR<Prisma.SKUUpdateWithoutProductSKUSnapshotsInput, Prisma.SKUUncheckedUpdateWithoutProductSKUSnapshotsInput>
-  create: Prisma.XOR<Prisma.SKUCreateWithoutProductSKUSnapshotsInput, Prisma.SKUUncheckedCreateWithoutProductSKUSnapshotsInput>
+export type SKUUpsertWithoutOrderItemsInput = {
+  update: Prisma.XOR<Prisma.SKUUpdateWithoutOrderItemsInput, Prisma.SKUUncheckedUpdateWithoutOrderItemsInput>
+  create: Prisma.XOR<Prisma.SKUCreateWithoutOrderItemsInput, Prisma.SKUUncheckedCreateWithoutOrderItemsInput>
   where?: Prisma.SKUWhereInput
 }
 
-export type SKUUpdateToOneWithWhereWithoutProductSKUSnapshotsInput = {
+export type SKUUpdateToOneWithWhereWithoutOrderItemsInput = {
   where?: Prisma.SKUWhereInput
-  data: Prisma.XOR<Prisma.SKUUpdateWithoutProductSKUSnapshotsInput, Prisma.SKUUncheckedUpdateWithoutProductSKUSnapshotsInput>
+  data: Prisma.XOR<Prisma.SKUUpdateWithoutOrderItemsInput, Prisma.SKUUncheckedUpdateWithoutOrderItemsInput>
 }
 
-export type SKUUpdateWithoutProductSKUSnapshotsInput = {
+export type SKUUpdateWithoutOrderItemsInput = {
   value?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   stock?: Prisma.IntFieldUpdateOperationsInput | number
@@ -678,7 +678,7 @@ export type SKUUpdateWithoutProductSKUSnapshotsInput = {
   cartItems?: Prisma.CartItemUpdateManyWithoutSkuNestedInput
 }
 
-export type SKUUncheckedUpdateWithoutProductSKUSnapshotsInput = {
+export type SKUUncheckedUpdateWithoutOrderItemsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   value?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -700,7 +700,7 @@ export type SKUCreateWithoutCartItemsInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   product: Prisma.ProductCreateNestedOneWithoutSkusInput
-  productSKUSnapshots?: Prisma.ProductSKUSnapshotCreateNestedManyWithoutSkuInput
+  orderItems?: Prisma.OrderItemCreateNestedManyWithoutSkuInput
 }
 
 export type SKUUncheckedCreateWithoutCartItemsInput = {
@@ -713,7 +713,7 @@ export type SKUUncheckedCreateWithoutCartItemsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
-  productSKUSnapshots?: Prisma.ProductSKUSnapshotUncheckedCreateNestedManyWithoutSkuInput
+  orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutSkuInput
 }
 
 export type SKUCreateOrConnectWithoutCartItemsInput = {
@@ -741,7 +741,7 @@ export type SKUUpdateWithoutCartItemsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   product?: Prisma.ProductUpdateOneRequiredWithoutSkusNestedInput
-  productSKUSnapshots?: Prisma.ProductSKUSnapshotUpdateManyWithoutSkuNestedInput
+  orderItems?: Prisma.OrderItemUpdateManyWithoutSkuNestedInput
 }
 
 export type SKUUncheckedUpdateWithoutCartItemsInput = {
@@ -754,7 +754,7 @@ export type SKUUncheckedUpdateWithoutCartItemsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  productSKUSnapshots?: Prisma.ProductSKUSnapshotUncheckedUpdateManyWithoutSkuNestedInput
+  orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutSkuNestedInput
 }
 
 export type SKUCreateManyProductInput = {
@@ -776,8 +776,8 @@ export type SKUUpdateWithoutProductInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  productSKUSnapshots?: Prisma.ProductSKUSnapshotUpdateManyWithoutSkuNestedInput
   cartItems?: Prisma.CartItemUpdateManyWithoutSkuNestedInput
+  orderItems?: Prisma.OrderItemUpdateManyWithoutSkuNestedInput
 }
 
 export type SKUUncheckedUpdateWithoutProductInput = {
@@ -789,8 +789,8 @@ export type SKUUncheckedUpdateWithoutProductInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  productSKUSnapshots?: Prisma.ProductSKUSnapshotUncheckedUpdateManyWithoutSkuNestedInput
   cartItems?: Prisma.CartItemUncheckedUpdateManyWithoutSkuNestedInput
+  orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutSkuNestedInput
 }
 
 export type SKUUncheckedUpdateManyWithoutProductInput = {
@@ -810,13 +810,13 @@ export type SKUUncheckedUpdateManyWithoutProductInput = {
  */
 
 export type SKUCountOutputType = {
-  productSKUSnapshots: number
   cartItems: number
+  orderItems: number
 }
 
 export type SKUCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  productSKUSnapshots?: boolean | SKUCountOutputTypeCountProductSKUSnapshotsArgs
   cartItems?: boolean | SKUCountOutputTypeCountCartItemsArgs
+  orderItems?: boolean | SKUCountOutputTypeCountOrderItemsArgs
 }
 
 /**
@@ -832,15 +832,15 @@ export type SKUCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensio
 /**
  * SKUCountOutputType without action
  */
-export type SKUCountOutputTypeCountProductSKUSnapshotsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.ProductSKUSnapshotWhereInput
+export type SKUCountOutputTypeCountCartItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CartItemWhereInput
 }
 
 /**
  * SKUCountOutputType without action
  */
-export type SKUCountOutputTypeCountCartItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.CartItemWhereInput
+export type SKUCountOutputTypeCountOrderItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OrderItemWhereInput
 }
 
 
@@ -855,8 +855,8 @@ export type SKUSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = ru
   updatedAt?: boolean
   deletedAt?: boolean
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
-  productSKUSnapshots?: boolean | Prisma.SKU$productSKUSnapshotsArgs<ExtArgs>
   cartItems?: boolean | Prisma.SKU$cartItemsArgs<ExtArgs>
+  orderItems?: boolean | Prisma.SKU$orderItemsArgs<ExtArgs>
   _count?: boolean | Prisma.SKUCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["sKU"]>
 
@@ -901,8 +901,8 @@ export type SKUSelectScalar = {
 export type SKUOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "value" | "price" | "stock" | "image" | "productId" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["sKU"]>
 export type SKUInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
-  productSKUSnapshots?: boolean | Prisma.SKU$productSKUSnapshotsArgs<ExtArgs>
   cartItems?: boolean | Prisma.SKU$cartItemsArgs<ExtArgs>
+  orderItems?: boolean | Prisma.SKU$orderItemsArgs<ExtArgs>
   _count?: boolean | Prisma.SKUCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type SKUIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -916,8 +916,8 @@ export type $SKUPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   name: "SKU"
   objects: {
     product: Prisma.$ProductPayload<ExtArgs>
-    productSKUSnapshots: Prisma.$ProductSKUSnapshotPayload<ExtArgs>[]
     cartItems: Prisma.$CartItemPayload<ExtArgs>[]
+    orderItems: Prisma.$OrderItemPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1324,8 +1324,8 @@ readonly fields: SKUFieldRefs;
 export interface Prisma__SKUClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   product<T extends Prisma.ProductDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductDefaultArgs<ExtArgs>>): Prisma.Prisma__ProductClient<runtime.Types.Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  productSKUSnapshots<T extends Prisma.SKU$productSKUSnapshotsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SKU$productSKUSnapshotsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductSKUSnapshotPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   cartItems<T extends Prisma.SKU$cartItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SKU$cartItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CartItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  orderItems<T extends Prisma.SKU$orderItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SKU$orderItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1760,30 +1760,6 @@ export type SKUDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.InternalA
 }
 
 /**
- * SKU.productSKUSnapshots
- */
-export type SKU$productSKUSnapshotsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the ProductSKUSnapshot
-   */
-  select?: Prisma.ProductSKUSnapshotSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the ProductSKUSnapshot
-   */
-  omit?: Prisma.ProductSKUSnapshotOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ProductSKUSnapshotInclude<ExtArgs> | null
-  where?: Prisma.ProductSKUSnapshotWhereInput
-  orderBy?: Prisma.ProductSKUSnapshotOrderByWithRelationInput | Prisma.ProductSKUSnapshotOrderByWithRelationInput[]
-  cursor?: Prisma.ProductSKUSnapshotWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.ProductSKUSnapshotScalarFieldEnum | Prisma.ProductSKUSnapshotScalarFieldEnum[]
-}
-
-/**
  * SKU.cartItems
  */
 export type SKU$cartItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1805,6 +1781,30 @@ export type SKU$cartItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   distinct?: Prisma.CartItemScalarFieldEnum | Prisma.CartItemScalarFieldEnum[]
+}
+
+/**
+ * SKU.orderItems
+ */
+export type SKU$orderItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OrderItem
+   */
+  select?: Prisma.OrderItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OrderItem
+   */
+  omit?: Prisma.OrderItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OrderItemInclude<ExtArgs> | null
+  where?: Prisma.OrderItemWhereInput
+  orderBy?: Prisma.OrderItemOrderByWithRelationInput | Prisma.OrderItemOrderByWithRelationInput[]
+  cursor?: Prisma.OrderItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OrderItemScalarFieldEnum | Prisma.OrderItemScalarFieldEnum[]
 }
 
 /**

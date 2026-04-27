@@ -398,7 +398,6 @@ export const ModelName = {
   Category: 'Category',
   Product: 'Product',
   SKU: 'SKU',
-  ProductSKUSnapshot: 'ProductSKUSnapshot',
   Order: 'Order',
   OrderItem: 'OrderItem',
   CartItem: 'CartItem',
@@ -420,7 +419,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "verificationCode" | "role" | "permission" | "user" | "refreshToken" | "device" | "address" | "shop" | "shopRole" | "shopMember" | "brand" | "category" | "product" | "sKU" | "productSKUSnapshot" | "order" | "orderItem" | "cartItem" | "review" | "conversation" | "message"
+    modelProps: "verificationCode" | "role" | "permission" | "user" | "refreshToken" | "device" | "address" | "shop" | "shopRole" | "shopMember" | "brand" | "category" | "product" | "sKU" | "order" | "orderItem" | "cartItem" | "review" | "conversation" | "message"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1460,80 +1459,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    ProductSKUSnapshot: {
-      payload: Prisma.$ProductSKUSnapshotPayload<ExtArgs>
-      fields: Prisma.ProductSKUSnapshotFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.ProductSKUSnapshotFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductSKUSnapshotPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.ProductSKUSnapshotFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductSKUSnapshotPayload>
-        }
-        findFirst: {
-          args: Prisma.ProductSKUSnapshotFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductSKUSnapshotPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.ProductSKUSnapshotFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductSKUSnapshotPayload>
-        }
-        findMany: {
-          args: Prisma.ProductSKUSnapshotFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductSKUSnapshotPayload>[]
-        }
-        create: {
-          args: Prisma.ProductSKUSnapshotCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductSKUSnapshotPayload>
-        }
-        createMany: {
-          args: Prisma.ProductSKUSnapshotCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.ProductSKUSnapshotCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductSKUSnapshotPayload>[]
-        }
-        delete: {
-          args: Prisma.ProductSKUSnapshotDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductSKUSnapshotPayload>
-        }
-        update: {
-          args: Prisma.ProductSKUSnapshotUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductSKUSnapshotPayload>
-        }
-        deleteMany: {
-          args: Prisma.ProductSKUSnapshotDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.ProductSKUSnapshotUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.ProductSKUSnapshotUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductSKUSnapshotPayload>[]
-        }
-        upsert: {
-          args: Prisma.ProductSKUSnapshotUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductSKUSnapshotPayload>
-        }
-        aggregate: {
-          args: Prisma.ProductSKUSnapshotAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateProductSKUSnapshot>
-        }
-        groupBy: {
-          args: Prisma.ProductSKUSnapshotGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.ProductSKUSnapshotGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.ProductSKUSnapshotCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.ProductSKUSnapshotCountAggregateOutputType> | number
-        }
-      }
-    }
     Order: {
       payload: Prisma.$OrderPayload<ExtArgs>
       fields: Prisma.OrderFieldRefs
@@ -2216,27 +2141,15 @@ export const SKUScalarFieldEnum = {
 export type SKUScalarFieldEnum = (typeof SKUScalarFieldEnum)[keyof typeof SKUScalarFieldEnum]
 
 
-export const ProductSKUSnapshotScalarFieldEnum = {
-  id: 'id',
-  productName: 'productName',
-  price: 'price',
-  skuValue: 'skuValue',
-  image: 'image',
-  version: 'version',
-  skuId: 'skuId',
-  createdAt: 'createdAt'
-} as const
-
-export type ProductSKUSnapshotScalarFieldEnum = (typeof ProductSKUSnapshotScalarFieldEnum)[keyof typeof ProductSKUSnapshotScalarFieldEnum]
-
-
 export const OrderScalarFieldEnum = {
   id: 'id',
   status: 'status',
   paymentMethod: 'paymentMethod',
   userId: 'userId',
+  shopId: 'shopId',
+  shipping_fee: 'shipping_fee',
+  subtotalAmount: 'subtotalAmount',
   totalAmount: 'totalAmount',
-  updatedById: 'updatedById',
   receiverName: 'receiverName',
   receiverPhone: 'receiverPhone',
   receiverAddress: 'receiverAddress',
@@ -2251,9 +2164,13 @@ export type OrderScalarFieldEnum = (typeof OrderScalarFieldEnum)[keyof typeof Or
 export const OrderItemScalarFieldEnum = {
   id: 'id',
   orderId: 'orderId',
-  productSKUSnapshotId: 'productSKUSnapshotId',
   quantity: 'quantity',
-  totalAmount: 'totalAmount'
+  productName: 'productName',
+  skuPrice: 'skuPrice',
+  skuImage: 'skuImage',
+  skuValue: 'skuValue',
+  skuId: 'skuId',
+  productId: 'productId'
 } as const
 
 export type OrderItemScalarFieldEnum = (typeof OrderItemScalarFieldEnum)[keyof typeof OrderItemScalarFieldEnum]
@@ -2639,7 +2556,6 @@ export type GlobalOmitConfig = {
   category?: Prisma.CategoryOmit
   product?: Prisma.ProductOmit
   sKU?: Prisma.SKUOmit
-  productSKUSnapshot?: Prisma.ProductSKUSnapshotOmit
   order?: Prisma.OrderOmit
   orderItem?: Prisma.OrderItemOmit
   cartItem?: Prisma.CartItemOmit

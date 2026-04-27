@@ -47,7 +47,7 @@ export class CartItemService {
 
   async findAll(userId: number) {
     const cartItems = await this.cartItemRepository.findByUserId(userId)
-    const groupedMap = new Map<number, (typeof cartItems)[number][]>()
+    const groupedMap = new Map<number, typeof cartItems>()
     for (const item of cartItems) {
       const shopId = item.sku.product.shop.id
       if (!groupedMap.has(shopId)) {
