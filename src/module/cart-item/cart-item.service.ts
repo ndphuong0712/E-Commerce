@@ -1,3 +1,4 @@
+import { Tx } from '@common/type/prisma.type'
 import { CreateCartItem, UpdateCartItem } from '@module/cart-item/cart-item.type'
 import { Injectable } from '@nestjs/common'
 import { CartItemRepository } from '@module/cart-item/cart-item.repository'
@@ -11,14 +12,19 @@ export class CartItemService {
     private readonly skuService: SkuService
   ) {}
 
-  async create(userId: number, data: CreateCartItem) {
+  async create(userId: number, data: CreateCartItem, tx?: Tx) {
     const sku = await this.skuService.findByIdWithProductShop(data.skuId)
     if (!sku) throw ERROR.SKU_NOT_FOUND()
-    if (sku.stock < data.quality) throw ERROR.INSUFFICIENT_STOCK()
-    return this.cartItemRepository.create(userId, data)
+
+    const existingCartItem = await this.cartItemRepository.findBySkuIdAndUserId(data.skuId, userId)
+    const totalQuantity = (existingCartItem?.quantity || 0) + data.quantity
+
+    if (sku.stock < totalQuantity) throw ERROR.INSUFFICIENT_STOCK()
+
+    return this.cartItemRepository.create(userId, data, tx)
   }
 
-  async update(id: number, userId: number, data: UpdateCartItem) {
+  async update(id: number, userId: number, data: UpdateCartItem, tx?: Tx) {
     const cartItem = await this.cartItemRepository.findById(id)
 
     if (!cartItem) {
@@ -31,17 +37,21 @@ export class CartItemService {
 
     const sku = await this.skuService.findByIdWithProductShop(cartItem.skuId)
     if (!sku) throw ERROR.SKU_NOT_FOUND()
-    if (sku.stock < data.quality) throw ERROR.INSUFFICIENT_STOCK()
+    if (sku.stock < data.quantity) throw ERROR.INSUFFICIENT_STOCK()
 
-    const updatedCartITem = await this.cartItemRepository.update(id, data)
+    const updatedCartITem = await this.cartItemRepository.update(id, data, tx)
     if (!updatedCartITem) {
       throw ERROR.CART_ITEM_NOT_FOUND()
     }
     return updatedCartITem
   }
 
-  async deleteMany(userId: number, ids: number[]) {
-    const data = await this.cartItemRepository.deleteMany(userId, ids)
+  async delete(id: number, tx?: Tx) {
+    return this.cartItemRepository.delete(id, tx)
+  }
+
+  async deleteMany(userId: number, ids: number[], tx?: Tx) {
+    const data = await this.cartItemRepository.deleteMany(userId, ids, tx)
     return `Delete ${data.count} cart items successfully`
   }
 
@@ -56,5 +66,9 @@ export class CartItemService {
       groupedMap.get(shopId)!.push(item)
     }
     return Array.from(groupedMap.values())
+  }
+
+  findByIdWithSkuProductShop(id: number) {
+    return this.cartItemRepository.findByIdWithSkuProductShop(id)
   }
 }

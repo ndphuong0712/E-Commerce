@@ -1,3 +1,4 @@
+import { Tx } from '@common/type/prisma.type'
 import { CreateCartItem, UpdateCartItem } from '@module/cart-item/cart-item.type'
 import { Injectable } from '@nestjs/common'
 import { PrismaService } from '@shared/service/prisma.service'
@@ -6,8 +7,8 @@ import { PrismaService } from '@shared/service/prisma.service'
 export class CartItemRepository {
   constructor(private readonly prismaService: PrismaService) {}
 
-  create(userId: number, data: CreateCartItem) {
-    return this.prismaService.cartItem.upsert({
+  create(userId: number, data: CreateCartItem, tx: Tx = this.prismaService.client) {
+    return tx.cartItem.upsert({
       where: {
         skuId_userId: {
           skuId: data.skuId,
@@ -15,8 +16,8 @@ export class CartItemRepository {
         }
       },
       update: {
-        quality: {
-          increment: data.quality
+        quantity: {
+          increment: data.quantity
         }
       },
       create: {
@@ -26,15 +27,19 @@ export class CartItemRepository {
     })
   }
 
-  update(id: number, data: UpdateCartItem) {
-    return this.prismaService.cartItem.update({
+  update(id: number, data: UpdateCartItem, tx: Tx = this.prismaService.client) {
+    return tx.cartItem.update({
       where: { id },
       data
     })
   }
 
-  deleteMany(userId: number, ids: number[]) {
-    return this.prismaService.cartItem.deleteMany({
+  delete(id: number, tx: Tx = this.prismaService.client) {
+    return tx.cartItem.delete({ where: { id } })
+  }
+
+  deleteMany(userId: number, ids: number[], tx: Tx = this.prismaService.client) {
+    return tx.cartItem.deleteMany({
       where: {
         id: { in: ids },
         userId
@@ -72,6 +77,27 @@ export class CartItemRepository {
     return this.prismaService.cartItem.findUnique({
       where: { id },
       include: { sku: true }
+    })
+  }
+
+  findByIdWithSkuProductShop(id: number) {
+    return this.prismaService.cartItem.findUnique({
+      where: {
+        id,
+        sku: { deletedAt: null, product: { deletedAt: null, shop: { deletedAt: null } } }
+      },
+      include: { sku: { include: { product: { include: { shop: true } } } } }
+    })
+  }
+
+  findBySkuIdAndUserId(skuId: number, userId: number) {
+    return this.prismaService.cartItem.findUnique({
+      where: {
+        skuId_userId: {
+          skuId,
+          userId
+        }
+      }
     })
   }
 }

@@ -66,6 +66,7 @@ export const ModelName = {
   Product: 'Product',
   SKU: 'SKU',
   Order: 'Order',
+  Payment: 'Payment',
   OrderItem: 'OrderItem',
   CartItem: 'CartItem',
   Review: 'Review',
@@ -291,7 +292,7 @@ export type SKUScalarFieldEnum = (typeof SKUScalarFieldEnum)[keyof typeof SKUSca
 export const OrderScalarFieldEnum = {
   id: 'id',
   status: 'status',
-  paymentMethod: 'paymentMethod',
+  paymentId: 'paymentId',
   userId: 'userId',
   shopId: 'shopId',
   shipping_fee: 'shipping_fee',
@@ -306,6 +307,19 @@ export const OrderScalarFieldEnum = {
 } as const
 
 export type OrderScalarFieldEnum = (typeof OrderScalarFieldEnum)[keyof typeof OrderScalarFieldEnum]
+
+
+export const PaymentScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  method: 'method',
+  status: 'status',
+  totalAmount: 'totalAmount',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PaymentScalarFieldEnum = (typeof PaymentScalarFieldEnum)[keyof typeof PaymentScalarFieldEnum]
 
 
 export const OrderItemScalarFieldEnum = {
@@ -325,7 +339,7 @@ export type OrderItemScalarFieldEnum = (typeof OrderItemScalarFieldEnum)[keyof t
 
 export const CartItemScalarFieldEnum = {
   id: 'id',
-  quality: 'quality',
+  quantity: 'quantity',
   skuId: 'skuId',
   userId: 'userId',
   createdAt: 'createdAt',

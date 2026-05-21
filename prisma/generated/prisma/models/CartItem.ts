@@ -28,21 +28,21 @@ export type AggregateCartItem = {
 
 export type CartItemAvgAggregateOutputType = {
   id: number | null
-  quality: number | null
+  quantity: number | null
   skuId: number | null
   userId: number | null
 }
 
 export type CartItemSumAggregateOutputType = {
   id: number | null
-  quality: number | null
+  quantity: number | null
   skuId: number | null
   userId: number | null
 }
 
 export type CartItemMinAggregateOutputType = {
   id: number | null
-  quality: number | null
+  quantity: number | null
   skuId: number | null
   userId: number | null
   createdAt: Date | null
@@ -51,7 +51,7 @@ export type CartItemMinAggregateOutputType = {
 
 export type CartItemMaxAggregateOutputType = {
   id: number | null
-  quality: number | null
+  quantity: number | null
   skuId: number | null
   userId: number | null
   createdAt: Date | null
@@ -60,7 +60,7 @@ export type CartItemMaxAggregateOutputType = {
 
 export type CartItemCountAggregateOutputType = {
   id: number
-  quality: number
+  quantity: number
   skuId: number
   userId: number
   createdAt: number
@@ -71,21 +71,21 @@ export type CartItemCountAggregateOutputType = {
 
 export type CartItemAvgAggregateInputType = {
   id?: true
-  quality?: true
+  quantity?: true
   skuId?: true
   userId?: true
 }
 
 export type CartItemSumAggregateInputType = {
   id?: true
-  quality?: true
+  quantity?: true
   skuId?: true
   userId?: true
 }
 
 export type CartItemMinAggregateInputType = {
   id?: true
-  quality?: true
+  quantity?: true
   skuId?: true
   userId?: true
   createdAt?: true
@@ -94,7 +94,7 @@ export type CartItemMinAggregateInputType = {
 
 export type CartItemMaxAggregateInputType = {
   id?: true
-  quality?: true
+  quantity?: true
   skuId?: true
   userId?: true
   createdAt?: true
@@ -103,7 +103,7 @@ export type CartItemMaxAggregateInputType = {
 
 export type CartItemCountAggregateInputType = {
   id?: true
-  quality?: true
+  quantity?: true
   skuId?: true
   userId?: true
   createdAt?: true
@@ -199,7 +199,7 @@ export type CartItemGroupByArgs<ExtArgs extends runtime.Types.Extensions.Interna
 
 export type CartItemGroupByOutputType = {
   id: number
-  quality: number
+  quantity: number
   skuId: number
   userId: number
   createdAt: Date
@@ -231,7 +231,7 @@ export type CartItemWhereInput = {
   OR?: Prisma.CartItemWhereInput[]
   NOT?: Prisma.CartItemWhereInput | Prisma.CartItemWhereInput[]
   id?: Prisma.IntFilter<"CartItem"> | number
-  quality?: Prisma.IntFilter<"CartItem"> | number
+  quantity?: Prisma.IntFilter<"CartItem"> | number
   skuId?: Prisma.IntFilter<"CartItem"> | number
   userId?: Prisma.IntFilter<"CartItem"> | number
   createdAt?: Prisma.DateTimeFilter<"CartItem"> | Date | string
@@ -242,7 +242,7 @@ export type CartItemWhereInput = {
 
 export type CartItemOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  quality?: Prisma.SortOrder
+  quantity?: Prisma.SortOrder
   skuId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -257,7 +257,7 @@ export type CartItemWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.CartItemWhereInput | Prisma.CartItemWhereInput[]
   OR?: Prisma.CartItemWhereInput[]
   NOT?: Prisma.CartItemWhereInput | Prisma.CartItemWhereInput[]
-  quality?: Prisma.IntFilter<"CartItem"> | number
+  quantity?: Prisma.IntFilter<"CartItem"> | number
   skuId?: Prisma.IntFilter<"CartItem"> | number
   userId?: Prisma.IntFilter<"CartItem"> | number
   createdAt?: Prisma.DateTimeFilter<"CartItem"> | Date | string
@@ -268,7 +268,7 @@ export type CartItemWhereUniqueInput = Prisma.AtLeast<{
 
 export type CartItemOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  quality?: Prisma.SortOrder
+  quantity?: Prisma.SortOrder
   skuId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -285,7 +285,7 @@ export type CartItemScalarWhereWithAggregatesInput = {
   OR?: Prisma.CartItemScalarWhereWithAggregatesInput[]
   NOT?: Prisma.CartItemScalarWhereWithAggregatesInput | Prisma.CartItemScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"CartItem"> | number
-  quality?: Prisma.IntWithAggregatesFilter<"CartItem"> | number
+  quantity?: Prisma.IntWithAggregatesFilter<"CartItem"> | number
   skuId?: Prisma.IntWithAggregatesFilter<"CartItem"> | number
   userId?: Prisma.IntWithAggregatesFilter<"CartItem"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"CartItem"> | Date | string
@@ -293,7 +293,7 @@ export type CartItemScalarWhereWithAggregatesInput = {
 }
 
 export type CartItemCreateInput = {
-  quality: number
+  quantity: number
   createdAt?: Date | string
   updatedAt?: Date | string
   sku: Prisma.SKUCreateNestedOneWithoutCartItemsInput
@@ -302,7 +302,7 @@ export type CartItemCreateInput = {
 
 export type CartItemUncheckedCreateInput = {
   id?: number
-  quality: number
+  quantity: number
   skuId: number
   userId: number
   createdAt?: Date | string
@@ -310,7 +310,7 @@ export type CartItemUncheckedCreateInput = {
 }
 
 export type CartItemUpdateInput = {
-  quality?: Prisma.IntFieldUpdateOperationsInput | number
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sku?: Prisma.SKUUpdateOneRequiredWithoutCartItemsNestedInput
@@ -319,7 +319,7 @@ export type CartItemUpdateInput = {
 
 export type CartItemUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  quality?: Prisma.IntFieldUpdateOperationsInput | number
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
   skuId?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -328,7 +328,7 @@ export type CartItemUncheckedUpdateInput = {
 
 export type CartItemCreateManyInput = {
   id?: number
-  quality: number
+  quantity: number
   skuId: number
   userId: number
   createdAt?: Date | string
@@ -336,14 +336,14 @@ export type CartItemCreateManyInput = {
 }
 
 export type CartItemUpdateManyMutationInput = {
-  quality?: Prisma.IntFieldUpdateOperationsInput | number
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type CartItemUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  quality?: Prisma.IntFieldUpdateOperationsInput | number
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
   skuId?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -367,7 +367,7 @@ export type CartItemSkuIdUserIdCompoundUniqueInput = {
 
 export type CartItemCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  quality?: Prisma.SortOrder
+  quantity?: Prisma.SortOrder
   skuId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -376,14 +376,14 @@ export type CartItemCountOrderByAggregateInput = {
 
 export type CartItemAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  quality?: Prisma.SortOrder
+  quantity?: Prisma.SortOrder
   skuId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
 }
 
 export type CartItemMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  quality?: Prisma.SortOrder
+  quantity?: Prisma.SortOrder
   skuId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -392,7 +392,7 @@ export type CartItemMaxOrderByAggregateInput = {
 
 export type CartItemMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  quality?: Prisma.SortOrder
+  quantity?: Prisma.SortOrder
   skuId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -401,7 +401,7 @@ export type CartItemMinOrderByAggregateInput = {
 
 export type CartItemSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  quality?: Prisma.SortOrder
+  quantity?: Prisma.SortOrder
   skuId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
 }
@@ -491,7 +491,7 @@ export type CartItemUncheckedUpdateManyWithoutSkuNestedInput = {
 }
 
 export type CartItemCreateWithoutUserInput = {
-  quality: number
+  quantity: number
   createdAt?: Date | string
   updatedAt?: Date | string
   sku: Prisma.SKUCreateNestedOneWithoutCartItemsInput
@@ -499,7 +499,7 @@ export type CartItemCreateWithoutUserInput = {
 
 export type CartItemUncheckedCreateWithoutUserInput = {
   id?: number
-  quality: number
+  quantity: number
   skuId: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -536,7 +536,7 @@ export type CartItemScalarWhereInput = {
   OR?: Prisma.CartItemScalarWhereInput[]
   NOT?: Prisma.CartItemScalarWhereInput | Prisma.CartItemScalarWhereInput[]
   id?: Prisma.IntFilter<"CartItem"> | number
-  quality?: Prisma.IntFilter<"CartItem"> | number
+  quantity?: Prisma.IntFilter<"CartItem"> | number
   skuId?: Prisma.IntFilter<"CartItem"> | number
   userId?: Prisma.IntFilter<"CartItem"> | number
   createdAt?: Prisma.DateTimeFilter<"CartItem"> | Date | string
@@ -544,7 +544,7 @@ export type CartItemScalarWhereInput = {
 }
 
 export type CartItemCreateWithoutSkuInput = {
-  quality: number
+  quantity: number
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutCartItemsInput
@@ -552,7 +552,7 @@ export type CartItemCreateWithoutSkuInput = {
 
 export type CartItemUncheckedCreateWithoutSkuInput = {
   id?: number
-  quality: number
+  quantity: number
   userId: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -586,14 +586,14 @@ export type CartItemUpdateManyWithWhereWithoutSkuInput = {
 
 export type CartItemCreateManyUserInput = {
   id?: number
-  quality: number
+  quantity: number
   skuId: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type CartItemUpdateWithoutUserInput = {
-  quality?: Prisma.IntFieldUpdateOperationsInput | number
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sku?: Prisma.SKUUpdateOneRequiredWithoutCartItemsNestedInput
@@ -601,7 +601,7 @@ export type CartItemUpdateWithoutUserInput = {
 
 export type CartItemUncheckedUpdateWithoutUserInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  quality?: Prisma.IntFieldUpdateOperationsInput | number
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
   skuId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -609,7 +609,7 @@ export type CartItemUncheckedUpdateWithoutUserInput = {
 
 export type CartItemUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  quality?: Prisma.IntFieldUpdateOperationsInput | number
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
   skuId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -617,14 +617,14 @@ export type CartItemUncheckedUpdateManyWithoutUserInput = {
 
 export type CartItemCreateManySkuInput = {
   id?: number
-  quality: number
+  quantity: number
   userId: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type CartItemUpdateWithoutSkuInput = {
-  quality?: Prisma.IntFieldUpdateOperationsInput | number
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutCartItemsNestedInput
@@ -632,7 +632,7 @@ export type CartItemUpdateWithoutSkuInput = {
 
 export type CartItemUncheckedUpdateWithoutSkuInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  quality?: Prisma.IntFieldUpdateOperationsInput | number
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -640,7 +640,7 @@ export type CartItemUncheckedUpdateWithoutSkuInput = {
 
 export type CartItemUncheckedUpdateManyWithoutSkuInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  quality?: Prisma.IntFieldUpdateOperationsInput | number
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -650,7 +650,7 @@ export type CartItemUncheckedUpdateManyWithoutSkuInput = {
 
 export type CartItemSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  quality?: boolean
+  quantity?: boolean
   skuId?: boolean
   userId?: boolean
   createdAt?: boolean
@@ -661,7 +661,7 @@ export type CartItemSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
 
 export type CartItemSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  quality?: boolean
+  quantity?: boolean
   skuId?: boolean
   userId?: boolean
   createdAt?: boolean
@@ -672,7 +672,7 @@ export type CartItemSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
 
 export type CartItemSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  quality?: boolean
+  quantity?: boolean
   skuId?: boolean
   userId?: boolean
   createdAt?: boolean
@@ -683,14 +683,14 @@ export type CartItemSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
 
 export type CartItemSelectScalar = {
   id?: boolean
-  quality?: boolean
+  quantity?: boolean
   skuId?: boolean
   userId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type CartItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "quality" | "skuId" | "userId" | "createdAt" | "updatedAt", ExtArgs["result"]["cartItem"]>
+export type CartItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "quantity" | "skuId" | "userId" | "createdAt" | "updatedAt", ExtArgs["result"]["cartItem"]>
 export type CartItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   sku?: boolean | Prisma.SKUDefaultArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -712,7 +712,7 @@ export type $CartItemPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
-    quality: number
+    quantity: number
     skuId: number
     userId: number
     createdAt: Date
@@ -1143,7 +1143,7 @@ export interface Prisma__CartItemClient<T, Null = never, ExtArgs extends runtime
  */
 export interface CartItemFieldRefs {
   readonly id: Prisma.FieldRef<"CartItem", 'Int'>
-  readonly quality: Prisma.FieldRef<"CartItem", 'Int'>
+  readonly quantity: Prisma.FieldRef<"CartItem", 'Int'>
   readonly skuId: Prisma.FieldRef<"CartItem", 'Int'>
   readonly userId: Prisma.FieldRef<"CartItem", 'Int'>
   readonly createdAt: Prisma.FieldRef<"CartItem", 'DateTime'>

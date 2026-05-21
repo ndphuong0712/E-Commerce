@@ -2,7 +2,7 @@ import z from 'zod'
 
 export const CartItemSchema = z.object({
   id: z.number().int(),
-  quality: z.number().int().min(1),
+  quantity: z.number().int().min(1),
   skuId: z.number().int(),
   userId: z.number().int(),
   createdAt: z.date(),
@@ -11,11 +11,11 @@ export const CartItemSchema = z.object({
 
 export const CreateCartItemSchema = CartItemSchema.pick({
   skuId: true,
-  quality: true
+  quantity: true
 })
 
 export const UpdateCartItemSchema = CartItemSchema.pick({
-  quality: true
+  quantity: true
 })
 
 export const DeleteManyCartItemSchema = z.object({

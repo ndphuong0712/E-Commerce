@@ -7,6 +7,7 @@ import { SkuModule } from '@module/sku/sku.module'
 @Module({
   imports: [SkuModule],
   controllers: [CartItemController],
-  providers: [CartItemService, CartItemRepository]
+  providers: [CartItemService, CartItemRepository],
+  exports: [CartItemService]
 })
 export class CartItemModule {}

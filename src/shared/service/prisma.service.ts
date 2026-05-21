@@ -128,4 +128,16 @@ export class PrismaService {
   get cartItem() {
     return this.client.cartItem
   }
+
+  get order() {
+    return this.client.order
+  }
+
+  get orderItem() {
+    return this.client.orderItem
+  }
+
+  get payment() {
+    return this.client.payment
+  }
 }

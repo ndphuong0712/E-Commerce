@@ -25,6 +25,8 @@ import { ShopModule } from '@module/shop/shop.module'
 import { ShopMemberModule } from '@module/shop-member/shop-member.module'
 import { ProductModule } from './module/product/product.module';
 import { CartItemModule } from '@module/cart-item/cart-item.module'
+import { OrderModule } from '@module/order/order.module'
+import { PaymentModule } from './module/payment/payment.module';
 
 @Module({
   imports: [
@@ -45,7 +47,9 @@ import { CartItemModule } from '@module/cart-item/cart-item.module'
     ShopModule,
     ShopMemberModule,
     ProductModule,
-    CartItemModule
+    CartItemModule,
+    OrderModule,
+    PaymentModule
   ],
   controllers: [AppController],
   providers: [
